@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Алма — казахский язык</title>
+<style>
+@font-face{font-family:"Game";src:url(fonts/inter-Bold.otf) format("opentype");font-weight:700 800}
+@font-face{font-family:"Game";src:url(fonts/inter-ExtraBold.otf) format("opentype");font-weight:900}
+:root{--sky:#2aa3e0;--skyD:#1a7fb3;--sun:#ffc83a;--sunD:#e0a514;--red:#e8423a;--ink:#1f3347;--mut:#6b7c8c;--line:#e3eaf0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#cfe9f7;font-family:"Game",Roboto,Arial,sans-serif;overflow:hidden;color:var(--ink)}
+#wrap{height:100%;display:flex;align-items:center;justify-content:center}
+#app{position:relative;height:100%;width:min(100vw,calc(100vh*9/16));container-type:size;overflow:hidden;
+  background:url(img/bg_soft.jpg) center/cover no-repeat}
+#app::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.15) 0%,rgba(255,255,255,.55) 45%,rgba(255,255,255,.92) 70%)}
+button{font-family:inherit;border:none;cursor:pointer;color:inherit}
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;padding:6cqw 6cqw 7cqw;opacity:0;pointer-events:none;transition:opacity .35s, transform .35s;transform:translateX(6cqw)}
+.scr.on{opacity:1;pointer-events:auto;transform:none}
+.scr.out{transform:translateX(-6cqw)}
+/* top bar */
+.top{display:flex;align-items:center;gap:3cqw;height:9cqw;flex:none}
+.back{width:9cqw;height:9cqw;border-radius:50%;background:rgba(255,255,255,.85);font-size:5cqw;color:var(--mut);display:flex;align-items:center;justify-content:center}
+.prog{flex:1;height:3cqw;border-radius:2cqw;background:rgba(255,255,255,.7);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--sky);border-radius:2cqw;transition:width .4s}
+/* Alma + speech */
+.host{display:flex;align-items:flex-end;gap:2cqw;margin:4cqw 0 4cqw}
+.host img{width:24cqw;flex:none;filter:drop-shadow(0 1.5cqw 1.5cqw rgba(0,0,0,.18))}
+.bub{position:relative;background:#fff;border:0.5cqw solid var(--line);border-radius:4cqw;padding:3.5cqw 4cqw;font-size:4.6cqw;line-height:1.3;margin-bottom:8cqw;box-shadow:0 1cqw 0 var(--line)}
+.bub::before{content:"";position:absolute;left:-2.6cqw;bottom:4cqw;width:4cqw;height:4cqw;background:#fff;border-left:0.5cqw solid var(--line);border-bottom:0.5cqw solid var(--line);transform:rotate(45deg)}
+.bub small{display:block;color:var(--mut);font-size:3.6cqw;margin-top:1cqw}
+h1{font-size:7cqw;margin:2cqw 0 1cqw;font-weight:900;line-height:1.15}
+p.sub{margin:0 0 4cqw;color:var(--mut);font-size:4cqw;line-height:1.35}
+.list{display:flex;flex-direction:column;gap:2.6cqw;overflow:auto;flex:1;padding-bottom:2cqw}
+.opt{display:flex;align-items:center;gap:3.5cqw;background:#fff;border:0.6cqw solid var(--line);border-radius:4cqw;padding:3.6cqw 4cqw;font-size:4.4cqw;font-weight:800;text-align:left;box-shadow:0 1.1cqw 0 var(--line);transition:transform .1s}
+.opt:active{transform:translateY(1cqw);box-shadow:none}
+.opt .ic{font-size:7cqw;width:9cqw;text-align:center;flex:none}
+.opt small{display:block;font-weight:700;color:var(--mut);font-size:3.4cqw;margin-top:.5cqw}
+.opt.sel{border-color:var(--sky);background:#e8f6fd;box-shadow:0 1.1cqw 0 var(--sky)}
+.opt.dis{opacity:.55}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:2.6cqw;align-content:start}
+.grid2 .opt{flex-direction:column;text-align:center;padding:4cqw 2cqw;gap:1.5cqw}
+.btn{width:100%;padding:4.2cqw;border-radius:4cqw;font-size:4.8cqw;font-weight:900;letter-spacing:.03em;text-transform:uppercase;background:var(--sky);color:#fff;box-shadow:0 1.3cqw 0 var(--skyD);flex:none;margin-top:3cqw}
+.btn:active{transform:translateY(1.3cqw);box-shadow:none}
+.btn[disabled]{background:#dfe6ec;color:#a3b0bb;box-shadow:0 1.3cqw 0 #c9d3db}
+.btn.ghost{background:#fff;color:var(--sky);box-shadow:0 1.3cqw 0 var(--line);border:0.6cqw solid var(--line)}
+.btn.sun{background:var(--sun);color:#5a3d00;box-shadow:0 1.3cqw 0 var(--sunD)}
+.field{width:100%;padding:4cqw;border-radius:4cqw;border:0.6cqw solid var(--line);font:inherit;font-size:4.6cqw;background:#fff;outline:none;margin-bottom:2.6cqw}
+.field:focus{border-color:var(--sky)}
+.or{display:flex;align-items:center;gap:3cqw;color:var(--mut);font-size:3.6cqw;margin:3cqw 0}
+.or::before,.or::after{content:"";flex:1;height:0.4cqw;background:var(--line)}
+.soc{display:flex;align-items:center;justify-content:center;gap:3cqw;text-transform:none;letter-spacing:0}
+.soc b{font-size:5.4cqw}
+.fine{font-size:3cqw;color:var(--mut);text-align:center;margin-top:3cqw;line-height:1.4}
+.fine a{color:var(--sky);text-decoration:none}
+.spacer{flex:1}
+/* splash */
+#s0{align-items:center;justify-content:center;text-align:center;background:linear-gradient(180deg,#5cc0ef 0%,#2aa3e0 60%,#1d8fca 100%);transform:none}
+#s0 .sunb{position:absolute;top:-30cqw;left:50%;translate:-50% 0;width:120cqw;height:120cqw;border-radius:50%;background:radial-gradient(circle,rgba(255,215,80,.55) 0%,rgba(255,215,80,0) 60%)}
+#s0 img{width:46cqw;position:relative;animation:pop .9s cubic-bezier(.2,1.6,.4,1) both, bob 2.4s 1s ease-in-out infinite}
+.logo{position:relative;font-size:16cqw;font-weight:900;color:#fff;letter-spacing:-.02em;text-shadow:0 1.2cqw 0 rgba(0,0,0,.15);margin-top:2cqw;animation:fade .6s .4s both}
+.tag{position:relative;color:#eaf7ff;font-size:4.4cqw;margin-top:1cqw;animation:fade .6s .7s both}
+.studio{position:absolute;bottom:7cqw;left:0;right:0;color:rgba(255,255,255,.75);font-size:3.2cqw;letter-spacing:.25em;animation:fade .6s 1s both}
+.dots{position:absolute;bottom:15cqw;left:0;right:0;display:flex;justify-content:center;gap:2cqw}
+.dots i{width:2.2cqw;height:2.2cqw;border-radius:50%;background:#fff;opacity:.4;animation:blink 1s infinite}
+.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+@keyframes pop{from{transform:scale(.2) translateY(30cqw);opacity:0}to{transform:none;opacity:1}}
+@keyframes bob{50%{transform:translateY(-2.5cqw) rotate(-2deg)}}
+@keyframes fade{from{opacity:0;transform:translateY(3cqw)}to{opacity:1;transform:none}}
+@keyframes blink{50%{opacity:1}}
+/* hero alma on welcome */
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:6cqw}
+.hero img{width:44cqw;animation:bob 2.6s ease-in-out infinite;filter:drop-shadow(0 2cqw 2cqw rgba(0,0,0,.2))}
+.hero .bub{margin:0 0 3cqw;font-size:5cqw}
+.hero .bub::before{left:50%;bottom:-2.6cqw;translate:-50% 0;transform:rotate(-45deg)}
+/* placement */
+.qcard{background:#fff;border-radius:4cqw;border:0.6cqw solid var(--line);padding:5cqw;font-size:6cqw;font-weight:900;text-align:center;margin-bottom:4cqw}
+.qcard small{display:block;font-size:3.6cqw;color:var(--mut);font-weight:700;margin-bottom:2cqw}
+.opt.ok{border-color:#58b947;background:#eaf8e6;box-shadow:0 1.1cqw 0 #58b947}
+.opt.bad{border-color:var(--red);background:#fdecea;box-shadow:0 1.1cqw 0 var(--red)}
+/* final */
+.conf{position:absolute;width:2.4cqw;height:3.6cqw;top:-5cqw;border-radius:.5cqw;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(190cqh) rotate(720deg)}}
+.badge{display:inline-flex;gap:2cqw;align-items:center;background:#fff;border:0.6cqw solid var(--line);border-radius:10cqw;padding:2cqw 4cqw;font-size:3.8cqw;margin:1cqw}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="app">
+
+<!-- 0 splash -->
+<section class="scr on" id="s0">
+  <div class="sunb"></div>
+  <img src="img/alma.png" alt="">
+  <div class="logo">Алма</div>
+  <div class="tag">Қазақ тілі — ойнап үйрен!</div>
+  <div class="dots"><i></i><i></i><i></i></div>
+  <div class="studio">SHEBY STUDIO</div>
+</section>
+
+<!-- 1 welcome -->
+<section class="scr" id="s1">
+  <div class="hero">
+    <div class="bub">Сәлем! Я — Алма 🍎<small>Давай вместе выучим казахский — играючи!</small></div>
+    <img src="img/alma.png" alt="">
+  </div>
+  <div class="spacer"></div>
+  <button class="btn" onclick="go('s2')">Начать</button>
+  <button class="btn ghost" onclick="go('s2b')">У меня уже есть аккаунт</button>
+</section>
+
+<!-- 2 registration -->
+<section class="scr" id="s2">
+  <div class="top"><button class="back" onclick="back()">←</button><div class="prog"><i style="width:14%"></i></div></div>
+  <h1>Создай профиль</h1>
+  <p class="sub">Чтобы прогресс, звёзды и твой двор сохранились на любом телефоне.</p>
+  <input class="field" id="nm" placeholder="Как тебя зовут?" maxlength="20" oninput="chk()">
+  <input class="field" id="em" placeholder="Email или телефон" oninput="chk()">
+  <button class="btn" id="regBtn" disabled onclick="reg('email')">Продолжить</button>
+  <div class="or">или</div>
+  <button class="btn ghost soc" onclick="reg('google')"><b>G</b> Войти через Google</button>
+  <div class="spacer"></div>
+  <div class="fine">Продолжая, ты соглашаешься с <a href="#">Условиями</a> и <a href="#">Политикой конфиденциальности</a></div>
+</section>
+
+<!-- 2b login -->
+<section class="scr" id="s2b">
+  <div class="top"><button class="back" onclick="back()">←</button></div>
+  <h1>С возвращением! 👋</h1>
+  <p class="sub">Войди, и мы вернём весь твой прогресс.</p>
+  <input class="field" placeholder="Email или телефон">
+  <button class="btn" onclick="login()">Войти</button>
+  <div class="or">или</div>
+  <button class="btn ghost soc" onclick="login()"><b>G</b> Войти через Google</button>
+</section>
+
+<!-- 3 language -->
+<section class="scr" id="s3">
+  <div class="top"><button class="back" onclick="back()">←</button><div class="prog"><i style="width:28%"></i></div></div>
+  <div class="host"><img src="img/alma.png" alt=""><div class="bub" id="hi3">Приятно познакомиться! Что будем учить?</div></div>
+  <div class="list">
+    <button class="opt" onclick="pickOne(this,'lang','kk')"><span class="ic">🇰🇿</span><span>Казахский язык<small>для тех, кто говорит по-русски</small></span></button>
+    <button class="opt dis" onclick="soon()"><span class="ic">🇷🇺</span><span>Орыс тілі<small>қазақша сөйлейтіндерге · жақында</small></span></button>
+  </div>
+  <button class="btn" disabled data-need="lang" onclick="go('s4')">Дальше</button>
+</section>
+
+<!-- 4 reason -->
+<section class="scr" id="s4">
+  <div class="top"><button class="back" onclick="back()">←</button><div class="prog"><i style="width:42%"></i></div></div>
+  <div class="host"><img src="img/alma.png" alt=""><div class="bub">Зачем тебе казахский?</div></div>
+  <div class="list grid2">
+    <button class="opt" onclick="pickOne(this,'why','kaztest')"><span class="ic">📝</span>Сдать КАЗТЕСТ</button>
+    <button class="opt" onclick="pickOne(this,'why','work')"><span class="ic">💼</span>Для работы</button>
+    <button class="opt" onclick="pickOne(this,'why','school')"><span class="ic">🎒</span>Школа, учёба</button>
+    <button class="opt" onclick="pickOne(this,'why','family')"><span class="ic">👨‍👩‍👧</span>Семья и друзья</button>
+    <button class="opt" onclick="pickOne(this,'why','travel')"><span class="ic">✈️</span>Путешествия</button>
+    <button class="opt" onclick="pickOne(this,'why','fun')"><span class="ic">🎉</span>Для себя</button>
+  </div>
+  <button class="btn" disabled data-need="why" onclick="go('s5')">Дальше</button>
+</section>
+
+<!-- 5 level -->
+<section class="scr" id="s5">
+  <div class="top"><button class="back" onclick="back()">←</button><div class="prog"><i style="width:57%"></i></div></div>
+  <div class="host"><img src="img/alma.png" alt=""><div class="bub">Ты уже знаешь казахский?</div></div>
+  <div class="list">
+    <button class="opt" onclick="pickOne(this,'lvl','zero')"><span class="ic">🌱</span><span>Я новичок<small>Начну с самого начала</small></span></button>
+    <button class="opt" onclick="pickOne(this,'lvl','some')"><span class="ic">🌿</span><span>Знаю немного слов<small>Пройду короткую проверку — 5 вопросов</small></span></button>
+  </div>
+  <button class="btn" disabled data-need="lvl" onclick="afterLevel()">Дальше</button>
+</section>
+
+<!-- 5b placement -->
+<section class="scr" id="s5b">
+  <div class="top"><button class="back" onclick="back()">←</button><div class="prog"><i id="pq" style="width:0"></i></div></div>
+  <div class="spacer" style="flex:.3"></div>
+  <div class="qcard" id="qT"></div>
+  <div class="list" id="qO"></div>
+</section>
+
+<!-- 6 goal -->
+<section class="scr" id="s6">
+  <div class="top"><button class="back" onclick="back()">←</button><div class="prog"><i style="width:71%"></i></div></div>
+  <div class="host"><img src="img/alma.png" alt=""><div class="bub">Сколько времени в день будем заниматься?</div></div>
+  <div class="list">
+    <button class="opt" onclick="pickOne(this,'goal',5)"><span class="ic">☕</span><span>5 минут<small>Легко · 1 урок</small></span></button>
+    <button class="opt" onclick="pickOne(this,'goal',10)"><span class="ic">🙂</span><span>10 минут<small>Обычно · 2 урока</small></span></button>
+    <button class="opt" onclick="pickOne(this,'goal',15)"><span class="ic">💪</span><span>15 минут<small>Серьёзно · 3 урока</small></span></button>
+    <button class="opt" onclick="pickOne(this,'goal',20)"><span class="ic">🔥</span><span>20 минут<small>Интенсив · 4 урока</small></span></button>
+  </div>
+  <button class="btn" disabled data-need="goal" onclick="go('s7')">Дальше</button>
+</section>
+
+<!-- 7 reminder -->
+<section class="scr" id="s7">
+  <div class="top"><button class="back" onclick="back()">←</button><div class="prog"><i style="width:86%"></i></div></div>
+  <div class="host"><img src="img/alma.png" alt=""><div class="bub">Напоминать тебе о занятиях? Я не буду надоедать — один раз в день 🔔</div></div>
+  <div class="list">
+    <button class="opt" onclick="pickOne(this,'rem','09:00')"><span class="ic">🌅</span><span>Утром<small>09:00</small></span></button>
+    <button class="opt" onclick="pickOne(this,'rem','13:00')"><span class="ic">☀️</span><span>Днём<small>13:00</small></span></button>
+    <button class="opt" onclick="pickOne(this,'rem','19:00')"><span class="ic">🌙</span><span>Вечером<small>19:00</small></span></button>
+    <button class="opt" onclick="pickOne(this,'rem','off')"><span class="ic">🔕</span><span>Не напоминать</span></button>
+  </div>
+  <button class="btn" disabled data-need="rem" onclick="final()">Дальше</button>
+</section>
+
+<!-- 8 ready -->
+<section class="scr" id="s8">
+  <div class="hero">
+    <div class="bub" id="fin">Всё готово!</div>
+    <img src="img/alma.png" alt="">
+  </div>
+  <div style="text-align:center;margin-top:4cqw" id="badges"></div>
+  <div class="spacer"></div>
+  <button class="btn sun" onclick="toMap()">Начать первый урок ▶</button>
+</section>
+
+</div></div>
+<script>
+const $=id=>document.getElementById(id);
+const U={}; const hist=[]; let cur='s0';
+let AC; function tone(f,d=.08,v=.05){ try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); const o=AC.createOscillator(),g=AC.createGain(); o.frequency.value=f; g.gain.value=v; o.connect(g); g.connect(AC.destination); o.start(); g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d); o.stop(AC.currentTime+d);}catch(e){} }
+function show(id){ const a=$(cur); a.classList.remove('on'); a.classList.add('out'); setTimeout(()=>a.classList.remove('out'),400); $(id).classList.add('on'); cur=id; }
+function go(id){ tone(660); hist.push(cur); show(id); }
+function back(){ tone(440); if(hist.length) show(hist.pop()); }
+function chk(){ $('regBtn').disabled=!($('nm').value.trim() && $('em').value.trim().length>3); }
+function reg(how){
+  let n=$('nm').value.trim();
+  if(how==='google' && !n){ $('nm').focus(); $('nm').placeholder='Сначала напиши своё имя 🙂'; return; }
+  U.name=n; U.auth=how; U.contact=$('em').value.trim();
+  $('hi3').innerHTML='Приятно познакомиться, '+esc(n)+'! 🤝<small>Что будем учить?</small>';
+  go('s3');
+}
+function login(){ try{ localStorage.setItem('almaUser',JSON.stringify({name:'',auth:'login'})); }catch(e){} location.href='index.html'; }
+function esc(s){ return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function pickOne(el,key,val){ tone(780,.06); el.parentElement.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel')); el.classList.add('sel'); U[key]=val;
+  const b=el.closest('.scr').querySelector('[data-need="'+key+'"]'); if(b) b.disabled=false; }
+function soon(){ tone(300); $("hi3").innerHTML="Орыс тілі — жақында! Скоро добавим 🙂<small>А пока — казахский 🇰🇿</small>"; }
+/* placement */
+const PQ=[
+ ['Что значит <b>«Сәлем!»</b>?',['Привет!','Спасибо','Пока'],0],
+ ['Как сказать <b>«хлеб»</b>?',['сүт','нан','май'],1],
+ ['<b>«Рақмет»</b> — это…',['пожалуйста','спасибо','извините'],1],
+ ['<b>«Екі жүз»</b> — это…',['200','2000','20'],0],
+ ['<b>«Сүт бар ма?»</b>',['Молоко есть?','Где молоко?','Молоко вкусное'],0]];
+let qi=0, qok=0;
+function afterLevel(){ if(U.lvl==='some'){ qi=0; qok=0; renderQ(); go('s5b'); } else go('s6'); }
+function renderQ(){ const [t,o,ok]=PQ[qi]; $('pq').style.width=(qi/PQ.length*100)+'%';
+  $('qT').innerHTML='<small>Проверка '+(qi+1)+' из '+PQ.length+'</small>'+t; const box=$('qO'); box.innerHTML='';
+  o.forEach((x,i)=>{ const b=document.createElement('button'); b.className='opt'; b.textContent=x; b.onclick=()=>{ box.querySelectorAll('.opt').forEach(z=>z.onclick=null);
+    if(i===ok){ qok++; b.classList.add('ok'); tone(880); } else { b.classList.add('bad'); box.children[ok].classList.add('ok'); tone(220,.15); }
+    setTimeout(()=>{ qi++; if(qi<PQ.length) renderQ(); else { U.place=qok; go('s6'); } },850); }; box.appendChild(b); }); }
+function final(){
+  const n=U.name?', '+esc(U.name):'';
+  const skip=U.place>=4;
+  $('fin').innerHTML=(skip?'Ого, ты много знаешь'+n+'! 🌟<small>Первая тема «Магазин» открыта для повторения, а начнём со «Двора и соседей».</small>'
+                          :'Всё готово'+n+'! 🎉<small>Наш путь начинается в маленьком магазине у дома. Пошли за хлебом?</small>');
+  const why={kaztest:'📝 Цель: КАЗТЕСТ',work:'💼 Для работы',school:'🎒 Учёба',family:'👨‍👩‍👧 Семья и друзья',travel:'✈️ Путешествия',fun:'🎉 Для себя'}[U.why]||'';
+  $('badges').innerHTML=`<span class="badge">${why}</span><span class="badge">⏱️ ${U.goal} мин в день</span><span class="badge">💧💧💧 3 капли</span>`;
+  go('s8'); confetti();
+  try{ localStorage.setItem('almaUser',JSON.stringify(U)); if(skip && !(+localStorage.getItem('almaMapDone')>10)) localStorage.setItem('almaMapDone','10'); }catch(e){}
+}
+function confetti(){ const C=['#ffc83a','#2aa3e0','#e8423a','#58b947','#fff']; for(let i=0;i<60;i++){ const d=document.createElement('i'); d.className='conf';
+  d.style.left=Math.random()*100+'%'; d.style.background=C[i%C.length]; d.style.animationDuration=(2+Math.random()*2)+'s'; d.style.animationDelay=Math.random()*.8+'s'; $('app').appendChild(d); setTimeout(()=>d.remove(),5000);} tone(988,.12); setTimeout(()=>tone(1318,.2),130); }
+function toMap(){ tone(880); location.href=(U.place>=4)?'index.html':'index.html?first=1'; }
+/* start */
+try{ sessionStorage.setItem('splashed','1'); }catch(e){}
+let seen=false; try{ seen=!!localStorage.getItem('almaUser'); }catch(e){}
+setTimeout(()=>{ if(seen && !location.search.includes('again')) location.replace('index.html'); else show('s1'); },2200);
+</script>
+</body>
+</html>
