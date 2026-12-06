@@ -53,6 +53,9 @@ button{font-family:inherit;border:none;background:none;padding:0;cursor:pointer;
 .go:active{transform:translateY(0.8cqw);box-shadow:0 0.2cqw 0 #8a5a0c}
 
 
+#iaImg{position:absolute;left:6%;width:30%;bottom:34cqw;opacity:0;transform:translateY(8cqw);transition:opacity .5s,transform .6s cubic-bezier(.3,1.3,.5,1);filter:drop-shadow(0 1.5cqw 1.2cqw rgba(0,0,0,.3))}
+#iaImg.in{opacity:1;transform:none;animation:softbob 3s .7s ease-in-out infinite}
+@keyframes softbob{50%{transform:translateY(-1.5cqw)}}
 #intro{inset:0;z-index:50;display:none}
 #intro.on{display:block}
 #ia{position:absolute;left:8%;width:26%;top:104%;transform-origin:50% 100%;filter:drop-shadow(0 1cqw 0.8cqw rgba(0,0,0,.35));transition:top .35s cubic-bezier(.3,1.5,.5,1)}
@@ -109,7 +112,7 @@ button{font-family:inherit;border:none;background:none;padding:0;cursor:pointer;
 </div>
   <div id="title" class="abs"><b>Глава 1 · Первые шаги</b></div>
     <div id="pts" class="abs">⭐ <span id="ptsN">0</span></div>
-  <div id="intro" class="abs"><div id="ia"></div><div id="ib"></div><button class="go" id="ibtn">Идём! 🛒</button></div>
+  <div id="intro" class="abs"><div id="ia" style="display:none"></div><img id="iaImg" src="img/alma.png" alt=""><div id="ib"></div><button class="go" id="ibtn">Идём! 🛒</button></div>
   <div id="whiteout" class="abs"></div>
   <div id="toast" class="abs"></div>
   <button id="demo" class="abs">тест: урок пройден ✓</button>
@@ -175,21 +178,14 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 
 function growlSnd(){ const c=ac(); if(!c) return; [0,.35].forEach(d=>{ const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+d; o.type='sawtooth'; o.frequency.setValueAtTime(95,t); o.frequency.exponentialRampToValueAtTime(55,t+.4); g.gain.setValueAtTime(.07,t); g.gain.exponentialRampToValueAtTime(.001,t+.45); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+.5); }); }
 async function intro(){
-  const I=$('intro'), A=$('ia'), B=$('ib'), btn=$('ibtn');
-  I.classList.add('on'); A.className='rig'; A.style.cssText=''; IA.reset(); B.classList.remove('on'); btn.classList.remove('on');
-  await wait(300);
-  A.style.top='calc(100% - 30cqw)'; tone(500,.08); await wait(500);            // peek: only the top of her head
-  A.classList.add('look'); await wait(1000); A.classList.remove('look');
-  tone(400,.06); tone(800,.12,'triangle',.1,.08);
-  A.style.top='calc(100% - 56cqw)'; await wait(380); A.classList.add('squash'); tone(300,.08); await wait(400); A.classList.remove('squash');
-  growlSnd(); IA.mood('hungry'); await wait(1000);
-  B.innerHTML='Урррр… 😳 Это мой животик!<small>Я так проголодалась… Пойдём в магазин за хлебом?</small>'; B.classList.add('on');
-  await wait(500); btn.classList.add('on');
-  await new Promise(r=>btn.onclick=()=>{ ac(); tone(880); r(); });
+  const I=$('intro'), A=$('iaImg'), B=$('ib'), btn=$('ibtn');
+  I.classList.add('on'); B.classList.remove('on'); btn.classList.remove('on'); A.classList.remove('in');
+  await wait(150); A.classList.add('in'); await wait(650);
+  B.innerHTML='Сәлем! 👋 Я — Алма.<small>Хочу свежего хлеба 🍞 Пойдём со мной в магазин?</small>'; B.classList.add('on');
+  await wait(400); btn.classList.add('on');
+  await new Promise(r=>btn.onclick=()=>{ ac(); tone(660,.06); r(); });
   btn.classList.remove('on'); B.classList.remove('on');
-  IA.walk(true); A.classList.add('run'); A.style.top='30%'; A.style.left='45%'; A.style.width='8%';
-  for(let i=0;i<5;i++) setTimeout(()=>tone(300+i*40,.05),i*150);
-  await wait(650); $('whiteout').style.opacity=1; await wait(450);
+  $('whiteout').style.opacity=1; await wait(450);
   location.href='t1.html?l=1';
 }
 if((()=>{try{return localStorage.getItem('almaJustDone')==='1'}catch(e){return false}})()){ try{localStorage.removeItem('almaJustDone')}catch(e){}; setTimeout(()=>toast(done>=10?'Тема пройдена! Сундук ждёт 🎁':(done%10===9?'Урок '+done+' пройден! Дальше — тест ⭐':'Урок '+done+' пройден! Дальше — урок '+(done+1)+' 🎉')),400); }
