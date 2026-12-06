@@ -108,18 +108,13 @@ p.sub{margin:0 0 4cqw;color:var(--mut);font-size:4cqw;line-height:1.35}
   <button class="btn ghost" onclick="go('s2b')">У меня уже есть аккаунт</button>
 </section>
 
-<!-- 2 registration -->
+<!-- 2 name -->
 <section class="scr" id="s2">
-  <div class="top"><button class="back" onclick="back()">←</button><div class="prog"><i style="width:14%"></i></div></div>
-  <h1>Создай профиль</h1>
-  <p class="sub">Чтобы прогресс, звёзды и твой двор сохранились на любом телефоне.</p>
-  <input class="field" id="nm" placeholder="Как тебя зовут?" maxlength="20" oninput="chk()">
-  <input class="field" id="em" placeholder="Email или телефон" oninput="chk()">
-  <button class="btn" id="regBtn" disabled onclick="reg('email')">Продолжить</button>
-  <div class="or">или</div>
-  <button class="btn ghost soc" onclick="reg('google')"><b>G</b> Войти через Google</button>
+  <div class="top"><button class="back" onclick="back()">←</button></div>
+  <div class="host"><img src="img/alma.png" alt=""><div class="bub">Давай познакомимся! Как тебя зовут?</div></div>
+  <input class="field" id="nm" placeholder="Твоё имя" maxlength="20" oninput="chk()" onkeydown="if(event.key==='Enter'&&!$('regBtn').disabled)reg()">
   <div class="spacer"></div>
-  <div class="fine">Продолжая, ты соглашаешься с <a href="#">Условиями</a> и <a href="#">Политикой конфиденциальности</a></div>
+  <button class="btn" id="regBtn" disabled onclick="reg()">Начать учиться ▶</button>
 </section>
 
 <!-- 2b login -->
@@ -127,10 +122,11 @@ p.sub{margin:0 0 4cqw;color:var(--mut);font-size:4cqw;line-height:1.35}
   <div class="top"><button class="back" onclick="back()">←</button></div>
   <h1>С возвращением! 👋</h1>
   <p class="sub">Войди, и мы вернём весь твой прогресс.</p>
-  <input class="field" placeholder="Email или телефон">
-  <button class="btn" onclick="login()">Войти</button>
-  <div class="or">или</div>
-  <button class="btn ghost soc" onclick="login()"><b>G</b> Войти через Google</button>
+  <button class="btn ghost soc" onclick="login('google')"><b>G</b> Войти через Google</button>
+  <div class="or">или по email</div>
+  <input class="field" id="lem" type="email" placeholder="Твой email">
+  <button class="btn" onclick="login('email')">Получить ссылку для входа</button>
+  <div class="fine">Мы пришлём письмо со ссылкой — без паролей</div>
 </section>
 
 <!-- 3 language -->
@@ -223,15 +219,11 @@ let AC; function tone(f,d=.08,v=.05){ try{ AC=AC||new (window.AudioContext||wind
 function show(id){ const a=$(cur); a.classList.remove('on'); a.classList.add('out'); setTimeout(()=>a.classList.remove('out'),400); $(id).classList.add('on'); cur=id; }
 function go(id){ tone(660); hist.push(cur); show(id); }
 function back(){ tone(440); if(hist.length) show(hist.pop()); }
-function chk(){ $('regBtn').disabled=!($('nm').value.trim() && $('em').value.trim().length>3); }
-function reg(how){
-  let n=$('nm').value.trim();
-  if(how==='google' && !n){ $('nm').focus(); $('nm').placeholder='Сначала напиши своё имя 🙂'; return; }
-  U.name=n; U.auth=how; U.contact=$('em').value.trim();
-  $('hi3').innerHTML='Приятно познакомиться, '+esc(n)+'! 🤝<small>Что будем учить?</small>';
-  go('s3');
-}
-function login(){ try{ localStorage.setItem('almaUser',JSON.stringify({name:'',auth:'login'})); }catch(e){} location.href='index.html'; }
+function chk(){ $('regBtn').disabled=!$('nm').value.trim(); }
+function reg(){ U.name=$('nm').value.trim(); U.saved=false; U.lang='kk';
+  try{ localStorage.setItem('almaUser',JSON.stringify(U)); localStorage.setItem('almaFirst','1'); }catch(e){}
+  tone(880); $('app').style.transition='opacity .4s'; $('app').style.opacity=0; setTimeout(()=>location.href='index.html?first=1#first',400); }
+function login(how){ if(how==='email' && !/.+@.+\..+/.test($('lem').value)){ $('lem').focus(); return; } try{ localStorage.setItem('almaUser',JSON.stringify({name:'',saved:true,auth:how})); }catch(e){} location.href='index.html'; }
 function esc(s){ return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 function pickOne(el,key,val){ tone(780,.06); el.parentElement.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel')); el.classList.add('sel'); U[key]=val;
   const b=el.closest('.scr').querySelector('[data-need="'+key+'"]'); if(b) b.disabled=false; }
@@ -262,7 +254,7 @@ function final(){
 }
 function confetti(){ const C=['#ffc83a','#2aa3e0','#e8423a','#58b947','#fff']; for(let i=0;i<60;i++){ const d=document.createElement('i'); d.className='conf';
   d.style.left=Math.random()*100+'%'; d.style.background=C[i%C.length]; d.style.animationDuration=(2+Math.random()*2)+'s'; d.style.animationDelay=Math.random()*.8+'s'; $('app').appendChild(d); setTimeout(()=>d.remove(),5000);} tone(988,.12); setTimeout(()=>tone(1318,.2),130); }
-function toMap(){ tone(880); location.href=(U.place>=4)?'index.html':'index.html?first=1'; }
+function toMap(){ tone(880); try{ if(!(U.place>=4)) localStorage.setItem('almaFirst','1'); }catch(e){} location.href=(U.place>=4)?'index.html':'index.html?first=1'; }
 /* start */
 try{ sessionStorage.setItem('splashed','1'); }catch(e){}
 let seen=false; try{ seen=!!localStorage.getItem('almaUser'); }catch(e){}
