@@ -506,7 +506,7 @@ function next(){
 }
 function adv(){ LS.i++; next(); }
 function whoHtml(s){ const alma=s.who==='alma';
-  const face=alma?`<img class="face" src="img/alma_${s.f||'happy'}.png" alt="">`:`<div class="face ava">${APA.face}</div>`;
+  const face=alma?`<img class="face" src="img/alma_${s.f||'happy'}.png" alt="">`:`<div class="face ava" style="background:url(img/apa_av.jpg) center/cover"></div>`;
   return `<div class="who">${face}<div style="flex:1"><div class="nm">${alma?'Алма':APA.name}</div><div class="bubble"><span class="kk">${s.kk}</span>${s.a?`<button class="spk" onclick="play('${s.a}',${alma})">🔊</button>`:''}${s.ru?`<small>${s.ru}</small>`:''}</div></div></div>`; }
 function say(s,B){ B.innerHTML=whoHtml(s); play(s.a,s.who==='alma'); btn('Понятно 👍',0,'',adv); }
 function read(s,B){ B.innerHTML=`<div class="qt">Прочитай сообщение</div><div class="card" style="background:#eaf6ff;border-color:#bfe3fa"><div class="nm" style="font-weight:900;color:var(--sky);margin-bottom:2cqw">${s.title}</div><div class="kk" style="line-height:1.4">${s.kk}</div><details style="margin-top:3cqw;color:var(--mut);font-size:3.8cqw"><summary>Показать перевод</summary>${s.ru}</details></div>`; btn('Прочитала 👍',0,'',adv); }
