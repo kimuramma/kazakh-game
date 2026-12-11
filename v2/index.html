@@ -368,7 +368,7 @@ L['1-9']=[
  {t:'card',ic:'🏪',pairs:[['Дүкен','магазин'],['Ал','купи, возьми'],['Анаң','твоя мама']]},
  {t:'choice',q:'Что мама просит купить?',o:['Хлеб, молоко, яйца','Хлеб, сыр, грушу','Молоко и айран'],ok:0,why:['','Перечитай SMS: нан, сүт, жұмыртқа 😉','Айрана в списке нет']},
  {t:'pic',q:'Положи в корзину: <b>нан</b>',o:[['🧀','ірімшік'],['🍞','нан'],['🍐','алмұрт'],['🥤','?']],ok:1},
- {t:'pic',q:'Положи в корзину: <b>сүт</b>',o:[['🥛','сүт'],['🍐','алмұрт'],['🥣','айран'],['🧀','ірімшік']],ok:0},
+ {t:'pic',q:'Положи в корзину: <b>сүт</b>',o:[['🥛','сүт'],['🍐','алмұрт'],['ayran','айран'],['🧀','ірімшік']],ok:0},
  {t:'pic',q:'Положи в корзину: <b>жұмыртқа</b>',o:[['🍇','жүзім'],['🧈','сары май'],['🥚','жұмыртқа'],['🍞','нан']],ok:2},
  {t:'card',ic:'🧾',pairs:[['Барлығы','всё, всего'],['Барлығы қанша?','Сколько всего?']]},
  {t:'card',ic:'➕',pairs:[['Мың бес жүз','тысяча пятьсот']],note:'нан 200 + сүт 700 + жұмыртқа 600 = 1 500'},
@@ -388,6 +388,8 @@ L['1-10']=[
  {t:'type',q:'9/10 · ✍️ Напиши по-казахски: <b>молоко</b>',ans:['сүт']},
  {t:'type',q:'10/10 · ✍️ Напиши по-казахски: <b>спасибо</b>',ans:['рақмет','рахмет']}];
 
+const PIMG={'🍞':'bread','🥛':'milk','🧈':'butter','🧀':'cheese','🥚':'eggs','🥣':'smetana','⚪':'kurt','🍐':'pear','🍇':'grapes','🍊':'orange','🥤':'juice','ayran':'ayran'};
+function ico(e,big){ const f=PIMG[e]; return f?`<img src="img/p/${f}.png" alt="" style="height:${big?'26cqw':'20cqw'};width:auto;max-width:100%;object-fit:contain;display:block;margin:0 auto">`:e; }
 /* ===== state ===== */
 const ST={name:store.get('name',''),done:store.get('done',0),stars:store.get('stars',0),streak:store.get('streak',0),last:store.get('last','')}; // done = lessons completed in order (global)
 function save(){['name','done','stars','streak','last'].forEach(k=>store.set(k,ST[k]))}
@@ -508,7 +510,7 @@ function whoHtml(s){ const alma=s.who==='alma';
   return `<div class="who">${face}<div style="flex:1"><div class="nm">${alma?'Алма':APA.name}</div><div class="bubble"><span class="kk">${s.kk}</span>${s.a?`<button class="spk" onclick="play('${s.a}',${alma})">🔊</button>`:''}${s.ru?`<small>${s.ru}</small>`:''}</div></div></div>`; }
 function say(s,B){ B.innerHTML=whoHtml(s); play(s.a,s.who==='alma'); btn('Понятно 👍',0,'',adv); }
 function read(s,B){ B.innerHTML=`<div class="qt">Прочитай сообщение</div><div class="card" style="background:#eaf6ff;border-color:#bfe3fa"><div class="nm" style="font-weight:900;color:var(--sky);margin-bottom:2cqw">${s.title}</div><div class="kk" style="line-height:1.4">${s.kk}</div><details style="margin-top:3cqw;color:var(--mut);font-size:3.8cqw"><summary>Показать перевод</summary>${s.ru}</details></div>`; btn('Прочитала 👍',0,'',adv); }
-function card(s,B){ B.innerHTML=`<div class="card"><div class="ic">${s.ic||''}</div><span class="new">${s.title||'Новое'}</span>${s.pairs.map(([k,r])=>`<div class="pair"><b>${k}</b><span>— ${r}</span></div>`).join('')}${s.note?`<div class="note">💡 ${s.note}</div>`:''}</div>`; btn('Понятно 👍',0,'',adv); }
+function card(s,B){ B.innerHTML=`<div class="card"><div class="ic">${ico(s.ic||'',1)}</div><span class="new">${s.title||'Новое'}</span>${s.pairs.map(([k,r])=>`<div class="pair"><b>${k}</b><span>— ${r}</span></div>`).join('')}${s.note?`<div class="note">💡 ${s.note}</div>`:''}</div>`; btn('Понятно 👍',0,'',adv); }
 function judge(ok,correctTxt,why){ LS.checks++; if(ok){ sfx.ok(); foot('ok',['Верно! 🎉','Отлично!','Молодец!','Так держать!'][LS.i%4],'', 'happy'); btn('Дальше',0,'ok',adv); }
   else { LS.mist++; sfx.bad(); foot('bad','Не совсем…',(why?why+'<br>':'')+'Правильно: <b>'+correctTxt+'</b>','think'); btn('Понятно',0,'bad',adv); } }
 function choiceUI(s,B,head,grid,render){
@@ -520,7 +522,7 @@ function choiceUI(s,B,head,grid,render){
     const ctext=Array.isArray(s.o[s.ok])?s.o[s.ok][1]:s.o[s.ok]; judge(sel===s.ok,ctext,s.why&&s.why[sel]); }
 }
 function choice(s,B){ choiceUI(s,B,`<div class="qt">${s.q}</div>`,false,o=>o); }
-function pic(s,B){ choiceUI(s,B,`<div class="qt">${s.q}</div>`,true,o=>o[0]); }
+function pic(s,B){ choiceUI(s,B,`<div class="qt">${s.q}</div>`,true,o=>ico(o[0])); }
 function listen(s,B){ choiceUI(s,B,`<div class="qt">${s.q} <button class="spk" style="width:12cqw;height:12cqw;font-size:6cqw" onclick="play('${s.a}',${!!s.alma})">🔊</button></div>`,false,o=>o); setTimeout(()=>play(s.a,!!s.alma),300); }
 function build(s,B){
   B.innerHTML=`<div class="qt">${s.q}</div><div class="slot"></div><div class="bank"></div>`;
