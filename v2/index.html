@@ -281,6 +281,113 @@ L['1-2']=[
  {t:'choice',q:'Попрощайся с Апой вежливо:',o:['Сау бол!','Сау болыңыз!'],ok:1,why:['Это для ровесников 🙂','']},
  {t:'say',who:'alma',f:'happy',kk:'Сау болыңыз!',ru:'До свидания!',a:'sau_bolynyz'}];
 
+L['1-3']=[
+ {t:'say',who:'alma',f:'happy',kk:'Мама печёт блины 🥞',ru:'Нужны масло и сметана!'},
+ {t:'say',who:'apa',kk:'Не керек?',ru:'Что нужно?'},
+ {t:'card',ic:'❔',pairs:[['Не?','что?'],['Керек','нужно'],['Не керек?','Что нужно?']]},
+ {t:'card',ic:'🧈',pairs:[['Май','масло'],['Сары','жёлтый'],['Сары май','сливочное масло']],note:'«Жёлтое масло» — так по-казахски называют сливочное масло.'},
+ {t:'card',ic:'🥣',pairs:[['Қаймақ','сметана']]},
+ {t:'pic',q:'Где <b>қаймақ</b>?',o:[['🥛','сүт'],['🥣','қаймақ'],['🧀','ірімшік'],['🧈','сары май']],ok:1},
+ {t:'pic',q:'Где <b>сары май</b>?',o:[['🧀','ірімшік'],['🥚','жұмыртқа'],['🧈','сары май'],['🍞','нан']],ok:2,why:['Это сыр — тоже жёлтый, но с дырками 🧀','Жұмыртқа — яйца','','Нан — хлеб']},
+ {t:'card',ic:'🙋',pairs:[['Маған','мне'],['Маған … керек','мне нужно …']]},
+ {t:'build',q:'Скажи: «Мне нужно сливочное масло»',tiles:['керек','Маған','май','сары','нан'],ans:['Маған','сары','май','керек']},
+ {t:'type',q:'Напиши по-казахски: <b>сметана</b>',ans:['қаймақ'],hint:'Буква «қ» — на панели'},
+ {t:'card',ic:'💰',pairs:[['Мың','тысяча'],['Екі мың','две тысячи (2 × 1000)']]},
+ {t:'say',who:'apa',kk:'Екі мың теңге.',ru:'Две тысячи тенге.'},
+ {t:'choice',q:'Сколько стоят масло и сметана?',o:['200 ₸','2 000 ₸','20 000 ₸'],ok:1,why:['Это «екі жүз». А тут «мың» — тысяча 😉','','Блины из золота? 💰']},
+ {t:'say',who:'alma',f:'happy',kk:'Рақмет!',ru:'Спасибо! Будут самые вкусные блины 🥞',a:'rakhmet'}];
+L['1-4']=[
+ {t:'say',who:'alma',f:'wow',kk:'Будем печь торт! 🎂',ru:'Нужны яйца.'},
+ {t:'card',ic:'🥚',pairs:[['Жұмыртқа','яйца, яйцо']]},
+ {t:'say',who:'apa',kk:'Қанша жұмыртқа керек?',ru:'Сколько яиц нужно?'},
+ {t:'card',ic:'🔢',pairs:[['Бір','один'],['Бес','пять'],['Он','десять']]},
+ {t:'choice',q:'Тебе нужно десять яиц. Что ответишь?',o:['Бір жұмыртқа','Он жұмыртқа','Бес жұмыртқа'],ok:1,why:['Одно яйцо? Торт размером с монетку 😄','','Бес — пять. Нужно больше!']},
+ {t:'card',ic:'🤲',pairs:[['Бер','дай'],['… беріңізші','дайте, пожалуйста …']],note:'бер + іңіз (вежливо) + ші (пожалуйста)'},
+ {t:'build',q:'Попроси: «Дайте, пожалуйста, десять яиц»',tiles:['беріңізші','жұмыртқа','сүт','Он'],ans:['Он','жұмыртқа','беріңізші']},
+ {t:'say',who:'apa',kk:'Абайла! 🥚💥',ru:'Осторожно!'},
+ {t:'choice',q:'Что значит «Абайла!»?',o:['Спасибо','Осторожно!','Привет'],ok:1,why:['Спасибо — «Рақмет» 😉','','Привет — «Сәлем» 👋']},
+ {t:'type',q:'Напиши по-казахски: <b>десять</b>',ans:['он']},
+ {t:'card',ic:'6️⃣',pairs:[['Алты','шесть'],['Алты жүз','шестьсот (6 × 100)']]},
+ {t:'choice',q:'Апа: «Алты жүз теңге». Сколько это?',o:['60 ₸','600 ₸','6 000 ₸'],ok:1,why:['«Жүз» — сотни 😉','','Это «алты мың» — слишком дорого']},
+ {t:'say',who:'alma',f:'wow',kk:'Несу аккуратно… 🥚😬',ru:'очень аккуратно…'}];
+L['1-5']=[
+ {t:'say',who:'alma',f:'wink',kk:'Апа, говорят, у вас самый вкусный курт! 🤩',ru:''},
+ {t:'card',ic:'⚪',pairs:[['Құрт','курт (сушёные сырные шарики)'],['Ірімшік','сыр']]},
+ {t:'say',who:'apa',kk:'Татып көр! 😊',ru:'Попробуй!'},
+ {t:'card',ic:'😝',pairs:[['Тұзды','солёный'],['Тәтті','сладкий']]},
+ {t:'say',who:'alma',f:'think',kk:'Ой! Тұзды! 😝',ru:'Ой! Солёный!'},
+ {t:'choice',q:'Курт какой?',o:['Тәтті — сладкий','Тұзды — солёный'],ok:1,why:['Курт точно не сладкий 😝','']},
+ {t:'pic',q:'Апа угощает и сыром. Где <b>ірімшік</b>?',o:[['⚪','құрт'],['🧀','ірімшік'],['🍞','нан'],['🍬','?']],ok:1},
+ {t:'card',ic:'😋',pairs:[['Өте дәмді','очень вкусно']]},
+ {t:'build',q:'Скажи Апе: «Курт очень вкусный!»',tiles:['дәмді','тұзды','Құрт','өте'],ans:['Құрт','өте','дәмді']},
+ {t:'type',q:'Напиши по-казахски: <b>сладкий</b>',ans:['тәтті'],hint:'Буква «ә» — на панели'},
+ {t:'card',ic:'💰',pairs:[['Бес жүз','пятьсот'],['Екі мың бес жүз','2 000 + 500 = 2 500']]},
+ {t:'choice',q:'Апа: «Екі мың бес жүз теңге». Сколько это?',o:['2 500 ₸','250 ₸','25 000 ₸'],ok:0,why:['','Тут есть «мың» — тысяча 😉','Слишком много!']},
+ {t:'say',who:'alma',f:'happy',kk:'Құрт өте дәмді!',ru:'Курт — в карман, сыр — домой! 🧀'}];
+L['1-6']=[
+ {t:'say',who:'alma',f:'wink',kk:'Хочу фруктов!',ru:'Только не яблоко… это же я 🍎😅'},
+ {t:'card',ic:'🍐',pairs:[['Жеміс','фрукт'],['Алмұрт','груша']]},
+ {t:'card',ic:'🍇',pairs:[['Жүзім','виноград'],['Апельсин','апельсин']]},
+ {t:'choice',q:'Как по-казахски «груша»?',o:['Алма','Алмұрт','Жүзім'],ok:1,why:['Алма — это Я!! 😤🍎','','Жүзім — виноград 🍇']},
+ {t:'say',who:'apa',kk:'Жүзім өте тәтті!',ru:'Виноград очень сладкий!'},
+ {t:'choice',q:'Что сказала Апа?',o:['Виноград очень сладкий','Виноград очень солёный','Винограда нет'],ok:0,why:['','Солёный — «тұзды». Это про курт 😝','Его полно 🍇']},
+ {t:'card',ic:'⚖️',pairs:[['Келі','килограмм'],['Бір келі','один килограмм']]},
+ {t:'build',q:'Попроси: «Дайте, пожалуйста, килограмм винограда»',tiles:['жүзім','беріңізші','Бір','келі','алма'],ans:['Бір','келі','жүзім','беріңізші']},
+ {t:'pic',q:'Положи в пакет: <b>жүзім</b>',o:[['🍐','алмұрт'],['🍊','апельсин'],['🍇','жүзім'],['🍞','нан']],ok:2},
+ {t:'type',q:'Напиши по-казахски: <b>груша</b>',ans:['алмұрт'],hint:'Буква «ұ» — на панели'},
+ {t:'choice',q:'Апа: «Мың теңге». Сколько это?',o:['100 ₸','1 000 ₸','10 ₸'],ok:1,why:['Сто — «жүз» 😉','','Так дёшево не бывает 😄']},
+ {t:'say',who:'alma',f:'happy',kk:'Витамины! 💪🍇',ru:''}];
+L['1-7']=[
+ {t:'say',who:'alma',f:'think',kk:'Апа, у меня вопрос 🤔',ru:'Почему «Нан бар <b>ма</b>?», но «Сүт керек <b>пе</b>?»'},
+ {t:'say',who:'apa',kk:'Хороший вопрос! 😊',ru:'Частица вопроса подстраивается под конец слова.'},
+ {t:'card',ic:'🔍',title:'Секрет 1: ма или ме?',pairs:[['Нан бар ма?','Хлеб есть?'],['Ірімшік дәмді ме?','Сыр вкусный?']],note:'Твёрдое слово (а, о, ұ, ы) → <b>ма</b>. Мягкое (ә, е, і, ө, ү) → <b>ме</b>.'},
+ {t:'choice',q:'Нан тәтті …? <small>«тәтті» — мягкое слово</small>',o:['ма','ме'],ok:1,why:['«Тәтті» мягкое — нужна мягкая частица 😉','']},
+ {t:'choice',q:'Айран бар …? <small>«бар» — твёрдое слово</small>',o:['ма','ме'],ok:0,why:['','«Бар» твёрдое (а) — значит «ма»']},
+ {t:'card',ic:'🔍',title:'Секрет 2: м, б или п?',pairs:[['Нан бар ма?','после гласных и л, р, й, у → ма/ме'],['Айран ба?','после м, н, ң, ж, з → ба/бе'],['Сүт керек пе?','после к, қ, п, т, с, ш → па/пе']],note:'Как в «Сәлеметсіз <b>бе</b>!»'},
+ {t:'choice',q:'Айран …? <small>кончается на «н»</small>',o:['ма','ба','па'],ok:1,why:['После «н» → ба/бе 😉','','«па» — после к, қ, п, т, с, ш']},
+ {t:'choice',q:'Нан керек …? <small>«керек» мягкое, кончается на «к»</small>',o:['ма','ме','пе'],ok:2,why:['','Почти! Слово кончается на «к» → па/пе 😉','']},
+ {t:'card',ic:'✅',pairs:[['Иә','да'],['Жоқ','нет (не имеется)'],['Бар','есть']],note:'Бар ↔ Жоқ — пара: «есть» и «нет».'},
+ {t:'say',who:'alma',f:'wow',kk:'Балмұздақ бар ма? 🍦',ru:'Мороженое есть?'},
+ {t:'say',who:'apa',kk:'Жоқ, балмұздақ жоқ.',ru:'Нет, мороженого нет. Зима же! ❄️'},
+ {t:'choice',q:'Что ответила Апа?',o:['Мороженое есть','Мороженого нет','Мороженое вкусное'],ok:1,why:['«Жоқ» — это «нет» 😉','','Вкусное — «дәмді»']},
+ {t:'build',q:'Спроси: «Молоко нужно?»',tiles:['пе?','керек','Сүт','ма?'],ans:['Сүт','керек','пе?']},
+ {t:'type',q:'Напиши по-казахски: <b>нет</b>',ans:['жоқ'],hint:'Буква «қ» — на панели'}];
+L['1-8']=[
+ {t:'say',who:'alma',f:'happy',kk:'Повторим всё! 💪',ru:'Без новых слов.'},
+ {t:'pic',q:'Где <b>сүт</b>?',o:[['🥛','сүт'],['🧈','сары май'],['🥚','жұмыртқа'],['🍞','нан']],ok:0},
+ {t:'pic',q:'Где <b>жұмыртқа</b>?',o:[['🧀','ірімшік'],['🥚','жұмыртқа'],['🍇','жүзім'],['🥣','қаймақ']],ok:1},
+ {t:'listen',q:'Послушай и выбери перевод:',a:'nan_bar_ma',alma:1,o:['Хлеб есть?','Молоко есть?','Сколько стоит?'],ok:0},
+ {t:'type',q:'Напиши по-казахски: <b>сметана</b>',ans:['қаймақ']},
+ {t:'build',q:'Собери: «Дайте, пожалуйста, десять яиц»',tiles:['жұмыртқа','Он','беріңізші','бар'],ans:['Он','жұмыртқа','беріңізші']},
+ {t:'listen',q:'Послушай: сколько это?',a:'zheti_juz',o:['70 ₸','700 ₸','7 000 ₸'],ok:1},
+ {t:'choice',q:'Ірімшік бар …?',o:['ма','пе'],ok:0},
+ {t:'type',q:'Напиши по-казахски: <b>груша</b>',ans:['алмұрт']}];
+L['1-9']=[
+ {t:'say',who:'alma',f:'wow',kk:'Ой, мама прислала SMS! 📱',ru:'Прочитаем вместе.'},
+ {t:'read',title:'📱 Мама',kk:'Алма, дүкеннен нан, сүт, жұмыртқа ал. Рақмет! Анаң',ru:'Алма, купи в магазине хлеб, молоко, яйца. Спасибо! Твоя мама'},
+ {t:'card',ic:'🏪',pairs:[['Дүкен','магазин'],['Ал','купи, возьми'],['Анаң','твоя мама']]},
+ {t:'choice',q:'Что мама просит купить?',o:['Хлеб, молоко, яйца','Хлеб, сыр, грушу','Молоко и айран'],ok:0,why:['','Перечитай SMS: нан, сүт, жұмыртқа 😉','Айрана в списке нет']},
+ {t:'pic',q:'Положи в корзину: <b>нан</b>',o:[['🧀','ірімшік'],['🍞','нан'],['🍐','алмұрт'],['🥤','?']],ok:1},
+ {t:'pic',q:'Положи в корзину: <b>сүт</b>',o:[['🥛','сүт'],['🍐','алмұрт'],['🥣','айран'],['🧀','ірімшік']],ok:0},
+ {t:'pic',q:'Положи в корзину: <b>жұмыртқа</b>',o:[['🍇','жүзім'],['🧈','сары май'],['🥚','жұмыртқа'],['🍞','нан']],ok:2},
+ {t:'card',ic:'🧾',pairs:[['Барлығы','всё, всего'],['Барлығы қанша?','Сколько всего?']]},
+ {t:'card',ic:'➕',pairs:[['Мың бес жүз','тысяча пятьсот']],note:'нан 200 + сүт 700 + жұмыртқа 600 = 1 500'},
+ {t:'choice',q:'Апа: «Мың бес жүз теңге». Сколько это?',o:['150 ₸','1 500 ₸','15 000 ₸'],ok:1,why:['Тут есть «мың» — тысяча 😉','','Слишком много 😄']},
+ {t:'type',q:'Ответь маме: «Купила!» — напиши <b>Алдым</b>',ans:['алдым'],hint:'Просто перепиши: Алдым'},
+ {t:'say',who:'alma',f:'happy',kk:'Мама, алдым! 🧺💛',ru:'Мама, купила!'}];
+L['1-10']=[
+ {t:'say',who:'alma',f:'wink',kk:'Тест как в КАЗТЕСТ! 💪',ru:'Слушаем, читаем, пишем. Ошибаться можно — это тренировка.'},
+ {t:'listen',q:'1/10 · 🎧 Послушай и выбери:',a:'salemetsiz_be',alma:1,o:['Здравствуйте!','Спасибо!','До свидания!'],ok:0},
+ {t:'listen',q:'2/10 · 🎧 Сколько стоит?',a:'eki_juz',o:['20 ₸','200 ₸','2 000 ₸'],ok:1},
+ {t:'choice',q:'3/10 · 📖 SMS: «Алма, нан мен сүт ал.» Что купить?',o:['Хлеб и молоко','Хлеб и сыр','Молоко и яйца'],ok:0},
+ {t:'choice',q:'4/10 · 📖 Табличка: «Балмұздақ жоқ». Это…',o:['Мороженое есть','Мороженого нет','Мороженое вкусное'],ok:1},
+ {t:'pic',q:'5/10 · Где <b>ірімшік</b>?',o:[['🍞','нан'],['🧀','ірімшік'],['🍐','алмұрт'],['⚪','құрт']],ok:1},
+ {t:'choice',q:'6/10 · Сүт керек …?',o:['ма','ме','пе'],ok:2},
+ {t:'build',q:'7/10 · Собери: «Хлеб есть?»',tiles:['ма?','бар','Нан','керек'],ans:['Нан','бар','ма?']},
+ {t:'choice',q:'8/10 · «Алты жүз теңге» — это…',o:['60 ₸','600 ₸','6 000 ₸'],ok:1},
+ {t:'type',q:'9/10 · ✍️ Напиши по-казахски: <b>молоко</b>',ans:['сүт']},
+ {t:'type',q:'10/10 · ✍️ Напиши по-казахски: <b>спасибо</b>',ans:['рақмет','рахмет']}];
+
 /* ===== state ===== */
 const ST={name:store.get('name',''),done:store.get('done',0),stars:store.get('stars',0),streak:store.get('streak',0),last:store.get('last','')}; // done = lessons completed in order (global)
 function save(){['name','done','stars','streak','last'].forEach(k=>store.set(k,ST[k]))}
@@ -305,7 +412,7 @@ function fxLoop(now){
   if(cv.width!==Math.round(W*dpr)){ cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); }
   const c=cv.getContext('2d'), k=W/1672*dpr; c.setTransform(k,0,0,k,0,0); c.clearRect(0,0,1672,941);
   // spawn: waterfall streaks
-  if(Math.random()<.7*dt){ for(let i=0;i<2;i++){ const x=R(216,266); FX.parts.push({k:'wf',x,y:R(442,456),vx:-0.1,vy:R(.5,.9),l:R(6,11),a:R(.12,.35)}); } }
+  if(Math.random()<.7*dt){ for(let i=0;i<2;i++){ const x=R(222,276); FX.parts.push({k:'wf',x,y:R(444,452),vx:R(-.42,-.28),vy:R(.35,.6),l:R(5,8),a:R(.18,.4)}); } }
   // fountain jet
   for(let i=0;i<2;i++) FX.parts.push({k:'fn',x:1073+R(-1,1),y:433,vx:R(-.45,.45),vy:R(-1.9,-1.4),a:.9});
   // sea / pond twinkles
@@ -315,15 +422,15 @@ function fxLoop(now){
   if(Math.random()<.02*dt){ const P=PONDS[Math.random()<.6?0:1]; FX.rings.push({x:P[0]+R(-P[2],P[2])*.7,y:P[1]+R(-P[3],P[3])*.5,r:1,a:.5}); }
   // draw particles
   for(let i=FX.parts.length-1;i>=0;i--){ const p=FX.parts[i];
-    if(p.k==='wf'){ p.vy+=.06*dt; p.x+=p.vx*dt; p.y+=p.vy*dt;
-      if(p.y>578){ FX.parts.splice(i,1); if(Math.random()<.25) FX.parts.push({k:'sp',x:p.x,y:578,vx:R(-1,1),vy:R(-1.6,-.6),a:.8}); continue; }
-      c.strokeStyle='rgba(255,255,255,'+p.a+')'; c.lineWidth=1.8; c.lineCap='round'; c.beginPath(); c.moveTo(p.x,p.y); c.lineTo(p.x-p.vx*3,p.y-p.l*(.6+p.vy*.15)); c.stroke(); }
+    if(p.k==='wf'){ p.vy+=.055*dt; p.x+=p.vx*dt; p.y+=p.vy*dt;
+      if(p.y>566){ FX.parts.splice(i,1); if(p.x<222 && Math.random()<.35) FX.parts.push({k:'sp',x:p.x,y:584,vx:R(-.6,.3),vy:R(-.7,-.3),a:.7}); continue; }
+      const ang=Math.atan2(p.vy,p.vx); c.fillStyle='rgba(255,255,255,'+p.a+')'; c.beginPath(); c.ellipse(p.x,p.y,p.l*(.7+p.vy*.12),1.3,ang,0,7); c.fill(); }
     else { p.vy+=.07*dt; p.x+=p.vx*dt; p.y+=p.vy*dt; p.a-=.012*dt;
-      const floor=p.k==='fn'?458:590; if(p.y>floor||p.a<=0){ FX.parts.splice(i,1); continue; }
+      const floor=p.k==='fn'?458:592; if(p.y>floor||p.a<=0){ FX.parts.splice(i,1); continue; }
       c.fillStyle=p.k==='fn'?'rgba(225,248,255,'+p.a+')':'rgba(255,255,255,'+p.a+')'; c.beginPath(); c.arc(p.x,p.y,p.k==='fn'?1.6:2.2,0,7); c.fill(); }
   }
   // mist at fall bottom
-  const g=c.createRadialGradient(240,582,2,240,582,48+Math.sin(FX.t*.08)*6); g.addColorStop(0,'rgba(255,255,255,.55)'); g.addColorStop(1,'rgba(255,255,255,0)'); c.fillStyle=g; c.beginPath(); c.ellipse(240,582,62,26,0,0,7); c.fill();
+  const g=c.createRadialGradient(205,588,2,205,588,30+Math.sin(FX.t*.08)*4); g.addColorStop(0,'rgba(255,255,255,.45)'); g.addColorStop(1,'rgba(255,255,255,0)'); c.fillStyle=g; c.beginPath(); c.ellipse(205,588,38,16,0,0,7); c.fill();
   // rings
   for(let i=FX.rings.length-1;i>=0;i--){ const r=FX.rings[i]; r.r+=.35*dt; r.a-=.012*dt; if(r.a<=0){FX.rings.splice(i,1);continue}
     c.strokeStyle='rgba(255,255,255,'+r.a+')'; c.lineWidth=1.4; c.beginPath(); c.ellipse(r.x,r.y,r.r,r.r*.42,0,0,7); c.stroke(); }
@@ -393,14 +500,15 @@ function btn(text,dis,cls,fn){ const b=$('lBtn'); b.textContent=text; b.disabled
 function next(){
   if(LS.i>=LS.steps.length) return finish();
   setBar(); foot(); const s=LS.steps[LS.i], B=$('lBody'); B.className=''; void B.offsetWidth; B.className='anim'; B.innerHTML='';
-  ({say,card,choice,pic,listen,build,type})[s.t](s,B);
+  ({say,card,choice,pic,listen,build,type,read})[s.t](s,B);
 }
 function adv(){ LS.i++; next(); }
 function whoHtml(s){ const alma=s.who==='alma';
   const face=alma?`<img class="face" src="img/alma_${s.f||'happy'}.png" alt="">`:`<div class="face ava">${APA.face}</div>`;
-  return `<div class="who">${face}<div style="flex:1"><div class="nm">${alma?'Алма':APA.name}</div><div class="bubble"><span class="kk">${s.kk}</span>${s.a?`<button class="spk" onclick="play('${s.a}',${alma})">🔊</button>`:''}<small>${s.ru}</small></div></div></div>`; }
+  return `<div class="who">${face}<div style="flex:1"><div class="nm">${alma?'Алма':APA.name}</div><div class="bubble"><span class="kk">${s.kk}</span>${s.a?`<button class="spk" onclick="play('${s.a}',${alma})">🔊</button>`:''}${s.ru?`<small>${s.ru}</small>`:''}</div></div></div>`; }
 function say(s,B){ B.innerHTML=whoHtml(s); play(s.a,s.who==='alma'); btn('Понятно 👍',0,'',adv); }
-function card(s,B){ B.innerHTML=`<div class="card"><div class="ic">${s.ic||''}</div><span class="new">Новое</span>${s.pairs.map(([k,r])=>`<div class="pair"><b>${k}</b><span>— ${r}</span></div>`).join('')}${s.note?`<div class="note">💡 ${s.note}</div>`:''}</div>`; btn('Понятно 👍',0,'',adv); }
+function read(s,B){ B.innerHTML=`<div class="qt">Прочитай сообщение</div><div class="card" style="background:#eaf6ff;border-color:#bfe3fa"><div class="nm" style="font-weight:900;color:var(--sky);margin-bottom:2cqw">${s.title}</div><div class="kk" style="line-height:1.4">${s.kk}</div><details style="margin-top:3cqw;color:var(--mut);font-size:3.8cqw"><summary>Показать перевод</summary>${s.ru}</details></div>`; btn('Прочитала 👍',0,'',adv); }
+function card(s,B){ B.innerHTML=`<div class="card"><div class="ic">${s.ic||''}</div><span class="new">${s.title||'Новое'}</span>${s.pairs.map(([k,r])=>`<div class="pair"><b>${k}</b><span>— ${r}</span></div>`).join('')}${s.note?`<div class="note">💡 ${s.note}</div>`:''}</div>`; btn('Понятно 👍',0,'',adv); }
 function judge(ok,correctTxt,why){ LS.checks++; if(ok){ sfx.ok(); foot('ok',['Верно! 🎉','Отлично!','Молодец!','Так держать!'][LS.i%4],'', 'happy'); btn('Дальше',0,'ok',adv); }
   else { LS.mist++; sfx.bad(); foot('bad','Не совсем…',(why?why+'<br>':'')+'Правильно: <b>'+correctTxt+'</b>','think'); btn('Понятно',0,'bad',adv); } }
 function choiceUI(s,B,head,grid,render){
@@ -431,7 +539,7 @@ function type(s,B){
   inp.oninput(); inp.onkeydown=e=>{ if(e.key==='Enter'&&inp.value.trim()) $('lBtn').click(); };
 }
 function finish(){
-  setBar(); sfx.win(); const perfect=LS.mist===0, earn=10+(perfect?5:0);
+  setBar(); sfx.win(); const perfect=LS.mist===0, isTest=/-10$/.test(LS.id), earn=isTest?50:10+(perfect?5:0);
   const firstTime=LS.g===ST.done; if(firstTime){ ST.done++; ST.stars+=earn; } const newDay=bumpStreak(); save();
   const acc=LS.checks?Math.round((LS.checks-LS.mist)/LS.checks*100):100;
   $('rT').textContent=perfect?'Идеально! 🌟':'Урок пройден! 🎉';
