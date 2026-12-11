@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Алма v2 — казахский язык</title>
+<style>
+@font-face{font-family:"G";src:url(fonts/inter-Bold.otf) format("opentype");font-weight:700 800}
+@font-face{font-family:"G";src:url(fonts/inter-ExtraBold.otf) format("opentype");font-weight:900}
+:root{--sky:#2aa3e0;--skyD:#1a7fb3;--sun:#ffc83a;--sunD:#e0a514;--ok:#58b947;--okD:#3d9130;--bad:#ef5a4c;--badD:#c4382b;--ink:#1f3347;--mut:#6b7c8c;--line:#e3eaf0;--bg:#f3f8fc}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{margin:0;height:100%;background:#0e2233;font-family:"G",Roboto,Arial,sans-serif;color:var(--ink);overflow:hidden}
+#wrap{height:100%;display:flex;justify-content:center}
+#app{position:relative;height:100%;width:min(100vw,calc(100vh*9/16));container-type:size;overflow:hidden;background:var(--bg)}
+button{font-family:inherit;border:none;cursor:pointer;color:inherit;background:none;padding:0}
+.scr{position:absolute;inset:0;display:none}
+.scr.on{display:block}
+.btn{display:block;width:100%;padding:4cqw;border-radius:4cqw;font-size:4.6cqw;font-weight:900;letter-spacing:.03em;text-transform:uppercase;background:var(--sky);color:#fff;box-shadow:0 1.3cqw 0 var(--skyD);transition:transform .08s}
+.btn:active{transform:translateY(1.3cqw);box-shadow:none}
+.btn[disabled]{background:#dfe6ec;color:#a3b0bb;box-shadow:0 1.3cqw 0 #c9d3db}
+.btn.sun{background:var(--sun);color:#5a3d00;box-shadow:0 1.3cqw 0 var(--sunD)}
+.btn.ok{background:var(--ok);box-shadow:0 1.3cqw 0 var(--okD)}
+.btn.bad{background:var(--bad);box-shadow:0 1.3cqw 0 var(--badD)}
+@keyframes bob{50%{transform:translateY(-2cqw)}}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.08)}100%{transform:none;opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(4cqw)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,200,58,.8)}50%{box-shadow:0 0 0 3cqw rgba(255,200,58,0)}}
+@keyframes shake{20%,60%{transform:translateX(-2cqw)}40%,80%{transform:translateX(2cqw)}}
+
+/* ===== splash ===== */
+#splash{background:linear-gradient(180deg,#7fd0f5 0%,#2aa3e0 65%,#1d8fca 100%);text-align:center}
+#splash img{position:absolute;left:50%;top:22%;width:58cqw;translate:-50% 0;animation:pop .8s cubic-bezier(.2,1.5,.4,1) both}
+#splash .logo{position:absolute;left:0;right:0;top:66%;font-size:15cqw;font-weight:900;color:#fff;text-shadow:0 1.2cqw 0 rgba(0,0,0,.15);animation:fadeUp .6s .4s both}
+#splash .tag{position:absolute;left:0;right:0;top:78%;color:#eaf7ff;font-size:4.4cqw;animation:fadeUp .6s .7s both}
+#splash .st{position:absolute;left:0;right:0;bottom:6cqw;color:rgba(255,255,255,.75);font-size:3cqw;letter-spacing:.3em}
+
+/* ===== name ===== */
+#name{background:linear-gradient(180deg,#d6efff 0%,#f3f8fc 55%)}
+#name .in{position:absolute;inset:0;display:flex;flex-direction:column;padding:10cqw 6cqw 7cqw}
+#name img{width:46cqw;align-self:center;animation:bob 3s ease-in-out infinite}
+.bubble{background:#fff;border:0.5cqw solid var(--line);border-radius:4cqw;padding:3.6cqw 4.4cqw;font-size:4.8cqw;line-height:1.3;box-shadow:0 1cqw 0 var(--line);position:relative}
+.bubble small{display:block;color:var(--mut);font-size:3.7cqw;margin-top:1cqw;font-weight:700}
+#name .bubble{margin:0 0 4cqw;text-align:center}
+#name .bubble::after{content:"";position:absolute;left:50%;bottom:-2.4cqw;width:4cqw;height:4cqw;background:#fff;border-right:0.5cqw solid var(--line);border-bottom:0.5cqw solid var(--line);transform:translateX(-50%) rotate(45deg)}
+.field{width:100%;padding:4cqw;border-radius:4cqw;border:0.6cqw solid var(--line);font:inherit;font-size:4.8cqw;background:#fff;outline:none;margin-top:6cqw;text-align:center;user-select:text}
+.field:focus{border-color:var(--sky)}
+
+/* ===== map ===== */
+#map{background:#8fd3f4}
+#mScroll{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#mScroll::-webkit-scrollbar{display:none}
+#mImg{position:relative;height:100%;aspect-ratio:1672/941;background:url(img/map.jpg) center/100% 100% no-repeat}
+.node{position:absolute;translate:-50% -50%;width:11cqh;height:11cqh;max-width:16cqw;max-height:16cqw;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:4.6cqh;border:0.6cqh solid #fff;box-shadow:0 0.8cqh 0 rgba(0,0,0,.25)}
+.node.lock{background:#8995a3;color:#fff;font-size:3.6cqh}
+.node.done{background:var(--ok);color:#fff}
+.node.cur{background:var(--sun);color:#5a3d00;animation:pulse 1.6s infinite;width:13cqh;height:13cqh;max-width:19cqw;max-height:19cqw}
+.ntag{position:absolute;translate:-50% 0;white-space:nowrap;background:#fff;border-radius:2cqh;padding:.8cqh 1.6cqh;font-size:2.3cqh;font-weight:900;box-shadow:0 .6cqh 0 rgba(0,0,0,.15)}
+.ntag.l{opacity:.85;font-size:1.9cqh;color:var(--mut)}
+#mAlma{position:absolute;height:15cqh;translate:-125% -55%;animation:bob 3s ease-in-out infinite;pointer-events:none;filter:drop-shadow(0 1cqh .8cqh rgba(0,0,0,.3))}
+#hud{position:absolute;left:3cqw;right:3cqw;top:3cqw;display:flex;align-items:center;gap:2.5cqw;pointer-events:none}
+.pill{pointer-events:auto;display:flex;align-items:center;gap:2cqw;background:rgba(255,255,255,.94);border-radius:10cqw;padding:1.4cqw 3.6cqw 1.4cqw 1.4cqw;box-shadow:0 1cqw 0 rgba(0,0,0,.15);font-weight:900;font-size:4cqw}
+.pill .av{width:11cqw;height:11cqw;border-radius:50%;background:#ffe8a8 url(img/alma_happy.png) center 40%/86% no-repeat;border:0.6cqw solid #fff}
+.pill small{display:block;font-size:2.9cqw;color:var(--mut)}
+.pill.r{margin-left:auto;padding:2.4cqw 4cqw}
+#hint{position:absolute;left:50%;bottom:4cqw;translate:-50% 0;background:rgba(15,40,60,.75);color:#fff;font-size:3.4cqw;padding:2cqw 4cqw;border-radius:6cqw;pointer-events:none;transition:opacity .6s}
+/* topic sheet */
+#sheet{position:absolute;inset:0;background:rgba(10,25,40,.45);display:none;align-items:flex-end;z-index:20}
+#sheet.on{display:flex}
+#sheet .sh{width:100%;max-height:82%;background:#fff;border-radius:6cqw 6cqw 0 0;padding:5cqw 5cqw 6cqw;display:flex;flex-direction:column;animation:fadeUp .3s}
+#sheet h2{margin:0;font-size:6cqw}
+#sheet .sub{color:var(--mut);font-size:3.6cqw;margin:1cqw 0 3cqw}
+#lessons{overflow:auto;display:flex;flex-direction:column;gap:2.2cqw;padding-bottom:1cqw}
+.les{display:flex;align-items:center;gap:3cqw;padding:3cqw 3.4cqw;border:0.6cqw solid var(--line);border-radius:4cqw;box-shadow:0 1cqw 0 var(--line);text-align:left;font-size:4.2cqw;font-weight:900}
+.les .n{width:9cqw;height:9cqw;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#eef3f7;color:var(--mut);font-size:3.8cqw}
+.les.done .n{background:var(--ok);color:#fff}
+.les.next{border-color:var(--sun);box-shadow:0 1cqw 0 var(--sunD);background:#fffaf0}
+.les.next .n{background:var(--sun);color:#5a3d00}
+.les.soon{opacity:.5}
+.les small{display:block;color:var(--mut);font-size:3.2cqw}
+.les .go{margin-left:auto;font-size:5cqw}
+
+/* ===== lesson ===== */
+#lesson{background:var(--bg)}
+#lTop{position:absolute;left:4cqw;right:4cqw;top:4cqw;display:flex;align-items:center;gap:3cqw}
+#lX{width:9cqw;height:9cqw;font-size:6cqw;color:#9aa8b4;font-weight:900}
+#lBar{flex:1;height:4cqw;border-radius:3cqw;background:#e2e9ef;overflow:hidden}
+#lBar i{display:block;height:100%;width:0;background:linear-gradient(#8ee35a,var(--ok));border-radius:3cqw;transition:width .4s}
+#lBody{position:absolute;left:5cqw;right:5cqw;top:16cqw;bottom:30cqw;display:flex;flex-direction:column}
+#lBody.anim{animation:fadeUp .35s}
+.qt{font-size:5.6cqw;font-weight:900;line-height:1.25;margin-bottom:4cqw}
+.who{display:flex;align-items:flex-end;gap:3cqw;margin-bottom:4cqw}
+.who .face{width:24cqw;flex:none}
+.who .face.ava{width:20cqw;height:20cqw;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12cqw;background:#ffe6cf;border:0.7cqw solid #fff;box-shadow:0 1cqw 0 var(--line)}
+.who .nm{font-size:3.4cqw;color:var(--mut);font-weight:900;margin-bottom:1cqw}
+.who .bubble{flex:1;margin-bottom:5cqw}
+.who .bubble::before{content:"";position:absolute;left:-2.4cqw;bottom:4cqw;width:4cqw;height:4cqw;background:#fff;border-left:0.5cqw solid var(--line);border-bottom:0.5cqw solid var(--line);transform:rotate(45deg)}
+.kk{font-size:5.6cqw;font-weight:900;color:#13507a}
+.spk{display:inline-flex;align-items:center;justify-content:center;width:9cqw;height:9cqw;border-radius:50%;background:var(--sky);color:#fff;font-size:4.4cqw;vertical-align:middle;margin-left:2cqw;box-shadow:0 0.8cqw 0 var(--skyD)}
+/* word card */
+.card{background:#fff;border:0.6cqw solid var(--line);border-radius:5cqw;padding:5cqw;box-shadow:0 1.2cqw 0 var(--line);animation:pop .4s}
+.card .ic{font-size:20cqw;text-align:center;line-height:1.1;margin-bottom:2cqw}
+.card .new{display:inline-block;background:#e8f6fd;color:var(--sky);font-size:3.2cqw;font-weight:900;padding:1cqw 3cqw;border-radius:3cqw;margin-bottom:3cqw;text-transform:uppercase;letter-spacing:.06em}
+.pair{display:flex;align-items:center;gap:3cqw;padding:2.4cqw 0;border-top:0.5cqw solid #f0f4f7;font-size:4.8cqw}
+.pair:first-of-type{border-top:none}
+.pair b{color:#13507a;font-size:5.4cqw}
+.pair span{color:var(--mut);font-weight:700}
+.note{margin-top:3cqw;background:#fff8e1;border-radius:3cqw;padding:3cqw;font-size:3.8cqw;line-height:1.35;color:#6b5200;font-weight:700}
+/* options */
+.opts{display:flex;flex-direction:column;gap:2.8cqw}
+.opts.grid{display:grid;grid-template-columns:1fr 1fr;gap:3cqw}
+.op{background:#fff;border:0.6cqw solid var(--line);border-radius:4cqw;padding:4cqw;font-size:4.8cqw;font-weight:900;box-shadow:0 1.2cqw 0 var(--line);text-align:center}
+.op.pic{font-size:15cqw;padding:5cqw 2cqw;line-height:1}
+.op.pic small{display:block;font-size:3.4cqw;color:var(--mut);margin-top:2cqw}
+.op.sel{border-color:var(--sky);background:#e8f6fd;box-shadow:0 1.2cqw 0 var(--sky)}
+.op.okk{border-color:var(--ok);background:#eaf8e6;box-shadow:0 1.2cqw 0 var(--ok)}
+.op.no{border-color:var(--bad);background:#fdecea;box-shadow:0 1.2cqw 0 var(--bad);animation:shake .4s}
+/* build */
+.slot{min-height:17cqw;border-bottom:0.6cqw solid var(--line);border-top:0.6cqw solid var(--line);display:flex;flex-wrap:wrap;gap:2cqw;padding:2.4cqw 0;margin-bottom:6cqw;align-content:flex-start}
+.bank{display:flex;flex-wrap:wrap;gap:2.4cqw;justify-content:center}
+.tile{background:#fff;border:0.6cqw solid var(--line);border-radius:3cqw;padding:2.6cqw 4cqw;font-size:4.8cqw;font-weight:900;box-shadow:0 1cqw 0 var(--line)}
+.tile.used{visibility:hidden}
+/* type */
+.tin{width:100%;padding:4.4cqw;border-radius:4cqw;border:0.6cqw solid var(--line);font:inherit;font-size:5.4cqw;font-weight:900;background:#fff;outline:none;user-select:text}
+.tin:focus{border-color:var(--sky)}
+.keys{display:flex;flex-wrap:wrap;gap:2cqw;margin-top:3cqw;justify-content:center}
+.keys button{width:10cqw;height:11cqw;border-radius:2.5cqw;background:#fff;border:0.5cqw solid var(--line);box-shadow:0 0.8cqw 0 var(--line);font-size:5cqw;font-weight:900}
+/* footer + feedback */
+#lFoot{position:absolute;left:0;right:0;bottom:0;padding:5cqw 5cqw 7cqw;transition:background .2s}
+#lFoot.ok{background:#d7f5cf}
+#lFoot.bad{background:#fde2df}
+#fb{display:none;align-items:center;gap:3cqw;margin-bottom:4cqw}
+#lFoot.ok #fb,#lFoot.bad #fb{display:flex;animation:fadeUp .25s}
+#fb img{width:16cqw}
+#fb b{display:block;font-size:5.6cqw}
+#lFoot.ok #fb b{color:var(--okD)} #lFoot.bad #fb b{color:var(--badD)}
+#fb span{font-size:4cqw;font-weight:700;color:#4b5b68}
+/* result */
+#result{background:linear-gradient(180deg,#fff6d8,#f3f8fc 60%);text-align:center}
+#result img{width:60cqw;margin-top:14cqw;animation:pop .7s cubic-bezier(.2,1.5,.4,1) both}
+#result h1{font-size:8cqw;margin:4cqw 0 2cqw}
+#result p{color:var(--mut);font-size:4.2cqw;margin:0 8cqw}
+.stats{display:flex;gap:3cqw;justify-content:center;margin:6cqw 6cqw}
+.stat{flex:1;border-radius:4cqw;border:0.6cqw solid;padding:2cqw 0 3cqw;font-weight:900}
+.stat small{display:block;color:#fff;font-size:3.2cqw;padding:1cqw;margin:-2cqw -0.6cqw 2cqw;border-radius:3.4cqw 3.4cqw 0 0}
+.stat b{font-size:6cqw}
+#result .bot{position:absolute;left:6cqw;right:6cqw;bottom:8cqw}
+.conf{position:absolute;width:2.4cqw;height:3.6cqw;top:-5cqw;border-radius:.5cqw;animation:fall linear forwards;z-index:30}
+@keyframes fall{to{transform:translateY(190cqh) rotate(720deg)}}
+/* dialog */
+#dlg{position:absolute;inset:0;background:rgba(10,25,40,.5);display:none;align-items:center;justify-content:center;z-index:40}
+#dlg.on{display:flex}
+#dlg .c{width:84%;background:#fff;border-radius:5cqw;padding:6cqw 5cqw 4cqw;text-align:center;animation:pop .3s}
+#dlg img{width:28cqw}
+#dlg h3{margin:2cqw 0 1cqw;font-size:5.8cqw}
+#dlg p{margin:0 0 4cqw;color:var(--mut);font-size:3.8cqw}
+#dlg .lv{margin-top:3cqw;color:var(--bad);font-size:4.2cqw;font-weight:900;padding:2cqw}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="app">
+
+<section class="scr on" id="splash">
+  <img src="img/alma_wave.png" alt="">
+  <div class="logo">Алма</div>
+  <div class="tag">Қазақ тілі — ойнап үйрен!</div>
+  <div class="st">SHEBY STUDIO</div>
+</section>
+
+<section class="scr" id="name"><div class="in">
+  <div class="bubble">Сәлем! Я — Алма 🍎<small>Давай учить казахский вместе! Как тебя зовут?</small></div>
+  <img src="img/alma_wave.png" alt="">
+  <input class="field" id="nm" placeholder="Твоё имя" maxlength="20" oninput="$('nmGo').disabled=!this.value.trim()" onkeydown="if(event.key==='Enter'&&this.value.trim())saveName()">
+  <div style="flex:1"></div>
+  <button class="btn" id="nmGo" disabled onclick="saveName()">Начать ▶</button>
+</div></section>
+
+<section class="scr" id="map">
+  <div id="mScroll"><div id="mImg"></div></div>
+  <div id="hud">
+    <div class="pill"><div class="av"></div><div>A1<small id="hudL">0 / 100 уроков</small></div></div>
+    <div class="pill r">⭐ <span id="hudS">0</span></div>
+  </div>
+  <div id="hint">← листай карту →</div>
+  <div id="sheet" onclick="if(event.target===this)closeSheet()"><div class="sh">
+    <h2 id="shT"></h2><div class="sub" id="shS"></div>
+    <div id="lessons"></div>
+  </div></div>
+</section>
+
+<section class="scr" id="lesson">
+  <div id="lTop"><button id="lX" onclick="askExit()">✕</button><div id="lBar"><i></i></div></div>
+  <div id="lBody"></div>
+  <div id="lFoot">
+    <div id="fb"><img id="fbI" src="img/alma_happy.png" alt=""><div><b id="fbT"></b><span id="fbS"></span></div></div>
+    <button class="btn" id="lBtn">Проверить</button>
+  </div>
+</section>
+
+<section class="scr" id="result">
+  <img src="img/alma_jump.png" alt="">
+  <h1 id="rT">Урок пройден!</h1>
+  <p id="rS"></p>
+  <div class="stats">
+    <div class="stat" style="border-color:var(--sun)"><small style="background:var(--sun);color:#5a3d00">ЗВЁЗДЫ</small><b id="rStar">+10</b></div>
+    <div class="stat" style="border-color:var(--ok)"><small style="background:var(--ok)">ТОЧНОСТЬ</small><b id="rAcc">100%</b></div>
+  </div>
+  <div class="bot"><button class="btn sun" id="rNext">Дальше</button></div>
+</section>
+
+<div id="dlg"><div class="c">
+  <img src="img/alma_think.png" alt="">
+  <h3>Уже уходишь?</h3><p>Если выйдешь сейчас, урок придётся начать сначала.</p>
+  <button class="btn" onclick="$('dlg').classList.remove('on')">Остаться</button>
+  <button class="lv" onclick="$('dlg').classList.remove('on');openMap()">Выйти из урока</button>
+</div></div>
+
+</div></div>
+<script>
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem('v2_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('v2_'+k,JSON.stringify(v))}catch(e){}}};
+let AC; function tone(f,d=.08,v=.05,t='sine'){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.stop(AC.currentTime+d)}catch(e){}}
+const sfx={tap:()=>tone(620,.05,.04),ok:()=>{tone(880,.1);setTimeout(()=>tone(1175,.14),90)},bad:()=>tone(200,.2,.05,'triangle'),win:()=>[523,659,784,1046].forEach((f,i)=>setTimeout(()=>tone(f,.18,.06),i*110))};
+function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id))}
+function play(file,alma){ if(!file) return; try{const a=new Audio('audio/'+file+'.mp3'); if(alma){a.preservesPitch=false;a.playbackRate=1.15} a.play().catch(()=>{})}catch(e){} }
+
+/* ===== course data ===== */
+const TOPICS=[
+ ['Магазин у дома','🛒',[485,287]],['Двор и соседи','🏡',[730,290]],['Семья','👨‍👩‍👧',[982,237]],['Мой дом','🛋️',[1274,300]],['Мой день','⏰',[968,487]],
+ ['Кафе','☕',[1372,512]],['Парк и погода','🌤️',[1392,708]],['Школа','🎒',[962,797]],['Транспорт','🚌',[518,745]],['Прогулка по городу','🏛️',[628,547]]];
+const T1=['Хлеб','Молоко и айран','Масло и сметана','Яйца','Сыр и курт','Фрукты','Секрет языка','Повторение','SMS от мамы','Тест'];
+const APA={face:'👵',name:'Апа'};
+const L={};
+L['1-1']=[
+ {t:'say',who:'alma',f:'wink',kk:'Ой, животик урчит… 😋',ru:'Хочу свежего хлеба! Зайду в магазин к Апе 🍞'},
+ {t:'card',ic:'👋',pairs:[['Сәлем!','Привет! (ровеснику)'],['Сәлеметсіз бе!','Здравствуйте! (старшему)']],note:'Казахи всегда здороваются со старшими на «Вы».'},
+ {t:'say',who:'apa',kk:'Сәлем, Алма!',ru:'Привет, Алма!',a:'salem_alma'},
+ {t:'choice',q:'Апа старше тебя. Как поздороваться?',o:['Сәлем!','Сәлеметсіз бе!','Рақмет!'],ok:1,why:['«Сәлем» — для ровесников 🙂','','«Рақмет» — это «спасибо»']},
+ {t:'say',who:'alma',f:'happy',kk:'Сәлеметсіз бе, апай!',ru:'Здравствуйте, апай!',a:'salemetsiz_be'},
+ {t:'card',ic:'🍞',pairs:[['Нан','хлеб']]},
+ {t:'pic',q:'Где <b>нан</b>?',o:[['🍞','нан'],['🥛','?'],['🧀','?'],['🍎','?']],ok:0,a:'nan'},
+ {t:'card',ic:'❓',pairs:[['Бар','есть'],['Нан бар ма?','Хлеб есть?']],note:'<b>ма</b> в конце превращает фразу в вопрос.'},
+ {t:'listen',q:'Что спросила Алма?',a:'nan_bar_ma',alma:1,o:['Хлеб есть?','Где хлеб?','Хлеб вкусный?'],ok:0},
+ {t:'say',who:'apa',kk:'Иә, бар!',ru:'Да, есть!',a:'bar'},
+ {t:'build',q:'Спроси: «Хлеб есть?»',tiles:['ма?','Нан','бар','сүт'],ans:['Нан','бар','ма?']},
+ {t:'card',ic:'💰',pairs:[['Қанша тұрады?','Сколько стоит?'],['Екі','два'],['Жүз','сто'],['Екі жүз','двести (2 × 100)']]},
+ {t:'say',who:'apa',kk:'Екі жүз теңге.',ru:'Двести тенге.',a:'eki_juz'},
+ {t:'choice',q:'Сколько стоит хлеб?',o:['20 ₸','200 ₸','2000 ₸'],ok:1,why:['«Жүз» — сто. Екі жүз = 200','','2000 — это «екі мың»']},
+ {t:'card',ic:'🙏',pairs:[['Рақмет!','Спасибо!']]},
+ {t:'type',q:'Напиши по-казахски: <b>спасибо</b>',ans:['рақмет','рахмет'],hint:'Подсказка: буква «қ»'},
+ {t:'say',who:'alma',f:'happy',kk:'Рақмет, апай!',ru:'Спасибо, апай!',a:'rakhmet'}];
+L['1-2']=[
+ {t:'say',who:'alma',f:'wow',kk:'Мама просила молоко! 🥛',ru:'Где же оно в магазине?'},
+ {t:'card',ic:'🧊',pairs:[['Тоңазытқыш','холодильник'],['Тоңазытқышта','в холодильнике (-та = в)']]},
+ {t:'say',who:'apa',kk:'Тоңазытқышта.',ru:'В холодильнике.',a:'tonazytqyshta'},
+ {t:'card',ic:'🥛',pairs:[['Сүт','молоко'],['Айран','айран']]},
+ {t:'pic',q:'Где <b>сүт</b>?',o:[['🍞','?'],['🥛','сүт'],['🧀','?'],['🥚','?']],ok:1,a:'sut'},
+ {t:'listen',q:'Что спросила Алма?',a:'sut_bar_ma',alma:1,o:['Молоко есть?','Хлеб есть?','Айран есть?'],ok:0},
+ {t:'build',q:'Спроси: «Молоко есть?»',tiles:['бар','Сүт','ма?','нан'],ans:['Сүт','бар','ма?']},
+ {t:'card',ic:'7️⃣',pairs:[['Жеті','семь'],['Жеті жүз','семьсот (7 × 100)']]},
+ {t:'say',who:'apa',kk:'Жеті жүз теңге.',ru:'Семьсот тенге.',a:'zheti_juz'},
+ {t:'choice',q:'Сколько стоит молоко?',o:['70 ₸','700 ₸','7000 ₸'],ok:1,why:['Жеті жүз = 7 × 100','','7000 — «жеті мың»']},
+ {t:'type',q:'Напиши по-казахски: <b>молоко</b>',ans:['сүт'],hint:'Буква «ү»'},
+ {t:'card',ic:'👋',pairs:[['Сау бол!','Пока! (ровеснику)'],['Сау болыңыз!','До свидания! (старшему)']]},
+ {t:'choice',q:'Попрощайся с Апой вежливо:',o:['Сау бол!','Сау болыңыз!'],ok:1,why:['Это для ровесников 🙂','']},
+ {t:'say',who:'alma',f:'happy',kk:'Сау болыңыз, апай!',ru:'До свидания, апай!',a:'sau_bolynyz'}];
+
+/* ===== state ===== */
+const ST={name:store.get('name',''),done:store.get('done',0),stars:store.get('stars',0)}; // done = lessons completed in order (global)
+function save(){store.set('name',ST.name);store.set('done',ST.done);store.set('stars',ST.stars)}
+
+/* ===== splash / name ===== */
+setTimeout(()=>{ ST.name?openMap():show('name'); },2000);
+function saveName(){ ST.name=$('nm').value.trim(); save(); sfx.ok(); openMap(true); }
+
+/* ===== map ===== */
+function openMap(first){
+  show('map'); const im=$('mImg'); im.querySelectorAll('.node,.ntag,#mAlma').forEach(e=>e.remove());
+  const cur=Math.floor(ST.done/10);
+  TOPICS.forEach(([t,ic,[x,y]],i)=>{
+    const n=document.createElement('button'); n.className='node '+(i<cur?'done':i===cur?'cur':'lock');
+    n.style.left=(x/1672*100)+'%'; n.style.top=(y/941*100)+'%'; n.textContent=i<cur?'✓':i===cur?ic:'🔒';
+    n.onclick=()=>{ sfx.tap(); if(i>cur){ toast('Сначала пройди тему «'+TOPICS[cur][0]+'» 🔒'); return; } openSheet(i); };
+    im.appendChild(n);
+    const tg=document.createElement('div'); tg.className='ntag'+(i===cur?'':' l'); tg.textContent=(i+1)+'. '+t;
+    tg.style.left=(x/1672*100)+'%'; tg.style.top='calc('+(y/941*100)+'% + '+(i===cur?7.5:6)+'cqh)'; im.appendChild(tg);
+  });
+  const [cx,cy]=TOPICS[Math.min(cur,9)][2];
+  const a=document.createElement('img'); a.id='mAlma'; a.src='img/alma_wave.png'; a.style.left=(cx/1672*100)+'%'; a.style.top=(cy/941*100)+'%'; im.appendChild(a);
+  $('hudL').textContent=ST.done+' / 100 уроков'; $('hudS').textContent=ST.stars;
+  requestAnimationFrame(()=>{ const sc=$('mScroll'); sc.scrollLeft=im.offsetWidth*cx/1672-sc.clientWidth/2; });
+  $('hint').style.opacity=1; setTimeout(()=>$('hint').style.opacity=0,2500);
+  if(first) setTimeout(()=>openSheet(0),600);
+}
+function toast(t){ const h=$('hint'); h.textContent=t; h.style.opacity=1; clearTimeout(h._t); h._t=setTimeout(()=>{h.style.opacity=0;setTimeout(()=>h.textContent='← листай карту →',600)},2200); }
+function openSheet(ti){
+  $('shT').textContent=TOPICS[ti][1]+' '+TOPICS[ti][0]; $('shS').textContent='Тема '+(ti+1)+' · 10 уроков';
+  const box=$('lessons'); box.innerHTML='';
+  const names=ti===0?T1:Array.from({length:10},(_,k)=>k===9?'Тест':'Урок '+(k+1));
+  names.forEach((nm,k)=>{ const g=ti*10+k, id=(ti+1)+'-'+(k+1), has=!!L[id];
+    const st=g<ST.done?'done':g===ST.done?'next':'';
+    const b=document.createElement('button'); b.className='les '+st+(has?'':' soon');
+    b.innerHTML=`<span class="n">${g<ST.done?'✓':k+1}</span><span>${nm}<small>${has?(st==='next'?'Начать урок':st==='done'?'Пройден · повторить':'Закрыт'):'Скоро в версии 2'}</small></span><span class="go">${st==='next'&&has?'▶':''}</span>`;
+    b.onclick=()=>{ sfx.tap(); if(!has){toast('Этот урок ещё переносим в новый стиль 🛠️');return} if(g>ST.done){toast('Сначала пройди предыдущий урок');return} closeSheet(); startLesson(id,g); };
+    box.appendChild(b); });
+  $('sheet').classList.add('on');
+}
+function closeSheet(){ $('sheet').classList.remove('on'); }
+
+/* ===== lesson engine ===== */
+let LS=null;
+function startLesson(id,g){ LS={id,g,steps:L[id],i:0,mist:0,checks:0}; show('lesson'); next(); }
+function askExit(){ sfx.tap(); $('dlg').classList.add('on'); }
+function setBar(){ $('lBar').firstElementChild.style.width=(LS.i/LS.steps.length*100)+'%'; }
+function foot(state,title,sub,face){ const f=$('lFoot'); f.className=state||''; $('fbT').textContent=title||''; $('fbS').innerHTML=sub||''; if(face) $('fbI').src='img/alma_'+face+'.png'; }
+function btn(text,dis,cls,fn){ const b=$('lBtn'); b.textContent=text; b.disabled=!!dis; b.className='btn'+(cls?' '+cls:''); b.onclick=()=>{ sfx.tap(); fn(); }; }
+function next(){
+  if(LS.i>=LS.steps.length) return finish();
+  setBar(); foot(); const s=LS.steps[LS.i], B=$('lBody'); B.className=''; void B.offsetWidth; B.className='anim'; B.innerHTML='';
+  ({say,card,choice,pic,listen,build,type})[s.t](s,B);
+}
+function adv(){ LS.i++; next(); }
+function whoHtml(s){ const alma=s.who==='alma';
+  const face=alma?`<img class="face" src="img/alma_${s.f||'happy'}.png" alt="">`:`<div class="face ava">${APA.face}</div>`;
+  return `<div class="who">${face}<div style="flex:1"><div class="nm">${alma?'Алма':APA.name}</div><div class="bubble"><span class="kk">${s.kk}</span>${s.a?`<button class="spk" onclick="play('${s.a}',${alma})">🔊</button>`:''}<small>${s.ru}</small></div></div></div>`; }
+function say(s,B){ B.innerHTML=whoHtml(s); play(s.a,s.who==='alma'); btn('Понятно 👍',0,'',adv); }
+function card(s,B){ B.innerHTML=`<div class="card"><div class="ic">${s.ic||''}</div><span class="new">Новое</span>${s.pairs.map(([k,r])=>`<div class="pair"><b>${k}</b><span>— ${r}</span></div>`).join('')}${s.note?`<div class="note">💡 ${s.note}</div>`:''}</div>`; btn('Понятно 👍',0,'',adv); }
+function judge(ok,correctTxt,why){ LS.checks++; if(ok){ sfx.ok(); foot('ok',['Верно! 🎉','Отлично!','Молодец!','Так держать!'][LS.i%4],'', 'happy'); btn('Дальше',0,'ok',adv); }
+  else { LS.mist++; sfx.bad(); foot('bad','Не совсем…',(why?why+'<br>':'')+'Правильно: <b>'+correctTxt+'</b>','think'); btn('Понятно',0,'bad',adv); } }
+function choiceUI(s,B,head,grid,render){
+  B.innerHTML=head+`<div class="opts${grid?' grid':''}"></div>`; const box=B.querySelector('.opts'); let sel=-1;
+  s.o.forEach((o,k)=>{ const b=document.createElement('button'); b.className='op'+(grid?' pic':''); b.innerHTML=render(o); b.onclick=()=>{ if(LS.locked) return; sfx.tap(); sel=k; box.querySelectorAll('.op').forEach((x,j)=>x.classList.toggle('sel',j===k)); btn('Проверить',0,'',check); }; box.appendChild(b); });
+  LS.locked=false; btn('Проверить',1,'',()=>{});
+  function check(){ LS.locked=true; const els=box.querySelectorAll('.op'); els[sel].classList.remove('sel');
+    if(sel===s.ok) els[sel].classList.add('okk'); else { els[sel].classList.add('no'); els[s.ok].classList.add('okk'); }
+    const ctext=Array.isArray(s.o[s.ok])?s.o[s.ok][1]:s.o[s.ok]; judge(sel===s.ok,ctext,s.why&&s.why[sel]); }
+}
+function choice(s,B){ choiceUI(s,B,`<div class="qt">${s.q}</div>`,false,o=>o); }
+function pic(s,B){ choiceUI(s,B,`<div class="qt">${s.q}</div>`,true,o=>o[0]); }
+function listen(s,B){ choiceUI(s,B,`<div class="qt">${s.q} <button class="spk" style="width:12cqw;height:12cqw;font-size:6cqw" onclick="play('${s.a}',${!!s.alma})">🔊</button></div>`,false,o=>o); setTimeout(()=>play(s.a,!!s.alma),300); }
+function build(s,B){
+  B.innerHTML=`<div class="qt">${s.q}</div><div class="slot"></div><div class="bank"></div>`;
+  const slot=B.querySelector('.slot'), bank=B.querySelector('.bank'); const picked=[];
+  const tiles=s.tiles.map((w,k)=>{ const t=document.createElement('button'); t.className='tile'; t.textContent=w; bank.appendChild(t);
+    t.onclick=()=>{ if(t.classList.contains('used')) return; sfx.tap(); t.classList.add('used'); const c=document.createElement('button'); c.className='tile'; c.textContent=w; slot.appendChild(c); picked.push([w,c,t]);
+      c.onclick=()=>{ sfx.tap(); c.remove(); t.classList.remove('used'); picked.splice(picked.findIndex(p=>p[1]===c),1); upd(); }; upd(); }; return t; });
+  function upd(){ btn('Проверить',!picked.length,'',()=>{ const got=picked.map(p=>p[0]).join(' '), want=s.ans.join(' '); judge(got===want,want); }); }
+  upd();
+}
+function norm(t){ return t.toLowerCase().replace(/[.!?,«»"]/g,'').replace(/\s+/g,' ').trim(); }
+function type(s,B){
+  B.innerHTML=`<div class="qt">${s.q}</div><input class="tin" id="tin" autocomplete="off" autocapitalize="off" placeholder="Напиши здесь"><div class="keys">${'әғқңөұүһі'.split('').map(c=>`<button>${c}</button>`).join('')}</div>${s.hint?`<div class="note" style="margin-top:4cqw">💡 ${s.hint}</div>`:''}`;
+  const inp=$('tin'); B.querySelectorAll('.keys button').forEach(k=>k.onclick=()=>{ sfx.tap(); inp.value+=k.textContent; inp.focus(); inp.oninput(); });
+  inp.oninput=()=>btn('Проверить',!inp.value.trim(),'',()=>{ inp.blur(); judge(s.ans.map(norm).includes(norm(inp.value)),s.ans[0]); });
+  inp.oninput(); inp.onkeydown=e=>{ if(e.key==='Enter'&&inp.value.trim()) $('lBtn').click(); };
+}
+function finish(){
+  setBar(); sfx.win(); const perfect=LS.mist===0, earn=10+(perfect?5:0);
+  const firstTime=LS.g===ST.done; if(firstTime){ ST.done++; ST.stars+=earn; save(); }
+  const acc=LS.checks?Math.round((LS.checks-LS.mist)/LS.checks*100):100;
+  $('rT').textContent=perfect?'Идеально! 🌟':'Урок пройден! 🎉';
+  $('rS').textContent=ST.name?(ST.name+', '+(perfect?'ни одной ошибки!':'ты молодец, ошибки — это нормально')):'';
+  $('rStar').textContent='+'+(firstTime?earn:0); $('rAcc').textContent=acc+'%';
+  show('result'); confetti();
+  $('rNext').onclick=()=>{ sfx.tap(); openMap(); };
+}
+function confetti(){ const C=['#ffc83a','#2aa3e0','#ef5a4c','#58b947']; for(let i=0;i<50;i++){ const d=document.createElement('i'); d.className='conf'; d.style.left=Math.random()*100+'%'; d.style.background=C[i%4]; d.style.animationDuration=(2+Math.random()*2)+'s'; d.style.animationDelay=Math.random()*.6+'s'; $('app').appendChild(d); setTimeout(()=>d.remove(),5000);} }
+</script>
+</body>
+</html>
