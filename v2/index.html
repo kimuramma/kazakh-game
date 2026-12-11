@@ -140,6 +140,10 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit;background:n
 .tin:focus{border-color:var(--sky)}
 .keys{display:flex;flex-wrap:wrap;gap:2cqw;margin-top:3cqw;justify-content:center}
 .keys button{width:10cqw;height:11cqw;border-radius:2.5cqw;background:#fff;border:0.5cqw solid var(--line);box-shadow:0 0.8cqw 0 var(--line);font-size:5cqw;font-weight:900}
+.hw{border-bottom:0.6cqw dashed #8fb7d3;cursor:pointer;position:relative}
+#tip{position:absolute;z-index:50;background:#13507a;color:#fff;font-weight:900;font-size:4.4cqw;padding:2cqw 3.4cqw;border-radius:2.6cqw;box-shadow:0 1cqw 2cqw rgba(0,0,0,.25);pointer-events:none;opacity:0;transition:opacity .15s;white-space:nowrap}
+#tip.on{opacity:1}
+#tip::after{content:"";position:absolute;left:50%;top:100%;translate:-50% 0;border:1.6cqw solid transparent;border-top-color:#13507a}
 /* footer + feedback */
 #lFoot{position:absolute;left:0;right:0;bottom:0;padding:5cqw 5cqw 7cqw;transition:background .2s}
 #lFoot.ok{background:#d7f5cf}
@@ -224,6 +228,7 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit;background:n
   <div class="bot"><button class="btn sun" id="rNext">Дальше</button></div>
 </section>
 
+<div id="tip"></div>
 <div id="dlg"><div class="c">
   <img src="img/alma_think.png" alt="">
   <h3>Уже уходишь?</h3><p>Если выйдешь сейчас, урок придётся начать сначала.</p>
@@ -390,6 +395,28 @@ L['1-10']=[
 
 const PIMG={'🍞':'bread','🥛':'milk','🧈':'butter','🧀':'cheese','🥚':'eggs','🥣':'smetana','⚪':'kurt','🍐':'pear','🍇':'grapes','🍊':'orange','🥤':'juice','ayran':'ayran'};
 function ico(e,big){ const f=PIMG[e]; return f?`<img src="img/p/${f}.png" alt="" style="height:${big?'26cqw':'20cqw'};width:auto;max-width:100%;object-fit:contain;display:block;margin:0 auto">`:e; }
+
+/* ===== hints (tap a word) ===== */
+const RU2KK=[['дайте, пожалуйста','беріңізші'],['дайте пожалуйста','беріңізші'],['сливочное масло','сары май'],['сколько стоит','қанша тұрады'],['мне нужно','маған керек'],
+ ['привет','сәлем'],['здравствуйте','сәлеметсіз бе'],['спасибо','рақмет'],['хлеб','нан'],['молоко','сүт'],['айран','айран'],['есть','бар'],['нет','жоқ'],['мне','маған'],['нужно','керек'],['нужен','керек'],
+ ['масло','май'],['сметана','қаймақ'],['яиц','жұмыртқа'],['яйца','жұмыртқа'],['десять','он'],['пять','бес'],['один','бір'],['курт','құрт'],['сыр','ірімшік'],['очень','өте'],['вкусный','дәмді'],['вкусно','дәмді'],
+ ['сладкий','тәтті'],['солёный','тұзды'],['килограмм','келі'],['винограда','жүзім'],['виноград','жүзім'],['груша','алмұрт'],['купила','алдым'],['до свидания','сау болыңыз'],['пока','сау бол']];
+const KK2RU={'сәлем':'привет','сәлеметсіз':'здравствуйте','бе':'(вопрос)','апай':'апай (уважительно)','алма':'Алма','нан':'хлеб','бар':'есть','ма':'(вопрос)','ме':'(вопрос)','пе':'(вопрос)','қанша':'сколько','тұрады':'стоит','екі':'два','жүз':'сто','теңге':'тенге','рақмет':'спасибо',
+ 'тоңазытқышта':'в холодильнике','сүт':'молоко','айран':'айран','жеті':'семь','сау':'здоров(а)','бол':'будь','болыңыз':'будьте','не':'что','керек':'нужно','маған':'мне','сары':'жёлтый','май':'масло','қаймақ':'сметана','мың':'тысяча',
+ 'жұмыртқа':'яйца','он':'десять','бес':'пять','бір':'один','беріңізші':'дайте, пожалуйста','абайла':'осторожно','алты':'шесть','татып':'попробуй','көр':'(попробуй)','тұзды':'солёный','тәтті':'сладкий','құрт':'курт','ірімшік':'сыр','өте':'очень','дәмді':'вкусно',
+ 'жүзім':'виноград','жеміс':'фрукт','алмұрт':'груша','келі':'килограмм','балмұздақ':'мороженое','жоқ':'нет','иә':'да','дүкеннен':'из магазина','ал':'купи','анаң':'твоя мама','алдым':'купила','мама':'мама','ой':'ой'};
+function glossRu(html){ const m=html.match(/«([^»]+)»/); if(!m) return html; let inner=m[1];
+  const keys=RU2KK.slice().sort((a,b)=>b[0].length-a[0].length); const used=[];
+  keys.forEach(([ru,kk])=>{ const re=new RegExp('(^|[^а-яё])('+ru.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?=[^а-яё]|$)','i'); if(re.test(inner)&&!used.some(u=>u.toLowerCase().includes(ru))){ let got=''; const idx=used.length; inner=inner.replace(re,(a,p1,w)=>{ got=w; return p1+'\u0001'+idx+'\u0002'; }); used.push(got+'|'+kk); } });
+  inner=inner.replace(/\u0001(\d+)\u0002/g,(a,i)=>{ const [w,kk]=used[+i].split('|'); return `<span class="hw" data-t="${kk}">${w}</span>`; });
+  return html.replace(m[0],'«'+inner+'»'); }
+const PH={'сары май':'сливочное масло','сау бол':'пока','сау болыңыз':'до свидания'};
+function trKk(t){ const k=t.toLowerCase(); if(PH[k]) return PH[k]; return k.split(/\s+/).map(w=>KK2RU[w]||'').filter(Boolean).join(' '); }
+function glossKk(text){ return text.replace(/[A-Za-zА-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІі]+/g,w=>{ const t=KK2RU[w.toLowerCase()]; return t?`<span class="hw" data-t="${t}">${w}</span>`:w; }); }
+document.addEventListener('click',e=>{ const h=e.target.closest('.hw'); const tip=$('tip'); if(!h){ tip.classList.remove('on'); return; }
+  sfx.tap(); tip.textContent=h.dataset.t; tip.classList.add('on'); const r=h.getBoundingClientRect(), a=$('app').getBoundingClientRect();
+  tip.style.left=Math.max(4,Math.min(a.width-tip.offsetWidth-4,r.left-a.left+r.width/2-tip.offsetWidth/2))+'px'; tip.style.top=(r.top-a.top-tip.offsetHeight-10)+'px';
+  clearTimeout(tip._t); tip._t=setTimeout(()=>tip.classList.remove('on'),2200); });
 /* ===== state ===== */
 const ST={name:store.get('name',''),done:store.get('done',0),stars:store.get('stars',0),streak:store.get('streak',0),last:store.get('last','')}; // done = lessons completed in order (global)
 function save(){['name','done','stars','streak','last'].forEach(k=>store.set(k,ST[k]))}
@@ -507,7 +534,7 @@ function next(){
 function adv(){ LS.i++; next(); }
 function whoHtml(s){ const alma=s.who==='alma';
   const face=alma?`<img class="face" src="img/alma_${s.f||'happy'}.png" alt="">`:`<div class="face ava" style="background:url(img/apa_av.jpg) center/cover"></div>`;
-  return `<div class="who">${face}<div style="flex:1"><div class="nm">${alma?'Алма':APA.name}</div><div class="bubble"><span class="kk">${s.kk}</span>${s.a?`<button class="spk" onclick="play('${s.a}',${alma})">🔊</button>`:''}${s.ru?`<small>${s.ru}</small>`:''}</div></div></div>`; }
+  return `<div class="who">${face}<div style="flex:1"><div class="nm">${alma?'Алма':APA.name}</div><div class="bubble"><span class="kk">${glossKk(s.kk)}</span>${s.a?`<button class="spk" onclick="play('${s.a}',${alma})">🔊</button>`:''}${s.ru?`<small>${s.ru}</small>`:''}</div></div></div>`; }
 function say(s,B){ B.innerHTML=whoHtml(s); play(s.a,s.who==='alma'); btn('Понятно 👍',0,'',adv); }
 function read(s,B){ B.innerHTML=`<div class="qt">Прочитай сообщение</div><div class="card" style="background:#eaf6ff;border-color:#bfe3fa"><div class="nm" style="font-weight:900;color:var(--sky);margin-bottom:2cqw">${s.title}</div><div class="kk" style="line-height:1.4">${s.kk}</div><details style="margin-top:3cqw;color:var(--mut);font-size:3.8cqw"><summary>Показать перевод</summary>${s.ru}</details></div>`; btn('Прочитала 👍',0,'',adv); }
 function card(s,B){ B.innerHTML=`<div class="card"><div class="ic">${ico(s.ic||'',1)}</div><span class="new">${s.title||'Новое'}</span>${s.pairs.map(([k,r])=>`<div class="pair"><b>${k}</b><span>— ${r}</span></div>`).join('')}${s.note?`<div class="note">💡 ${s.note}</div>`:''}</div>`; btn('Понятно 👍',0,'',adv); }
@@ -519,13 +546,13 @@ function choiceUI(s,B,head,grid,render){
   LS.locked=false; btn('Проверить',1,'',()=>{});
   function check(){ LS.locked=true; const els=box.querySelectorAll('.op'); els[sel].classList.remove('sel');
     if(sel===s.ok) els[sel].classList.add('okk'); else { els[sel].classList.add('no'); els[s.ok].classList.add('okk'); }
-    const ctext=Array.isArray(s.o[s.ok])?s.o[s.ok][1]:s.o[s.ok]; judge(sel===s.ok,ctext,s.why&&s.why[sel]); }
+    const ctext=Array.isArray(s.o[s.ok])?(s.o[s.ok][1]+(trKk(s.o[s.ok][1])?' — '+trKk(s.o[s.ok][1]):'')):s.o[s.ok]; judge(sel===s.ok,ctext,s.why&&s.why[sel]); }
 }
-function choice(s,B){ choiceUI(s,B,`<div class="qt">${s.q}</div>`,false,o=>o); }
+function choice(s,B){ choiceUI(s,B,`<div class="qt">${glossRu(s.q)}</div>`,false,o=>o); }
 function pic(s,B){ choiceUI(s,B,`<div class="qt">${s.q}</div>`,true,o=>ico(o[0])); }
 function listen(s,B){ choiceUI(s,B,`<div class="qt">${s.q} <button class="spk" style="width:12cqw;height:12cqw;font-size:6cqw" onclick="play('${s.a}',${!!s.alma})">🔊</button></div>`,false,o=>o); setTimeout(()=>play(s.a,!!s.alma),300); }
 function build(s,B){
-  B.innerHTML=`<div class="qt">${s.q}</div><div class="slot"></div><div class="bank"></div>`;
+  B.innerHTML=`<div class="qt">${glossRu(s.q)}</div><div class="slot"></div><div class="bank"></div>`;
   const slot=B.querySelector('.slot'), bank=B.querySelector('.bank'); const picked=[];
   const tiles=s.tiles.map((w,k)=>{ const t=document.createElement('button'); t.className='tile'; t.textContent=w; bank.appendChild(t);
     t.onclick=()=>{ if(t.classList.contains('used')) return; sfx.tap(); t.classList.add('used'); const c=document.createElement('button'); c.className='tile'; c.textContent=w; slot.appendChild(c); picked.push([w,c,t]);
