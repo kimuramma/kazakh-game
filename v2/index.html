@@ -63,6 +63,21 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit;background:n
 .pill small{display:block;font-size:2.9cqw;color:var(--mut)}
 .pill.r{margin-left:auto;padding:2.4cqw 4cqw}
 #hint{position:absolute;left:50%;bottom:4cqw;translate:-50% 0;background:rgba(15,40,60,.75);color:#fff;font-size:3.4cqw;padding:2cqw 4cqw;border-radius:6cqw;pointer-events:none;transition:opacity .6s}
+
+/* map animations */
+.fx{position:absolute;pointer-events:none}
+.wf{background:repeating-linear-gradient(176deg,rgba(255,255,255,0) 0 .9cqh,rgba(255,255,255,.75) .9cqh 1.25cqh,rgba(255,255,255,0) 1.25cqh 2.3cqh);background-size:100% 4.6cqh;animation:wf .55s linear infinite;clip-path:polygon(8% 0,100% 0,88% 100%,0 100%);opacity:.55;mix-blend-mode:screen}
+@keyframes wf{to{background-position:0 4.6cqh}}
+.mist{border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.85),rgba(255,255,255,0));animation:mist 2.2s ease-in-out infinite}
+@keyframes mist{50%{transform:scale(1.25);opacity:.6}}
+.drop{width:.7cqh;height:.7cqh;border-radius:50%;background:#e9fbff;box-shadow:0 0 .4cqh #fff;animation:drop 1.3s ease-in infinite}
+@keyframes drop{0%{transform:translate(0,0);opacity:0}15%{opacity:1}50%{transform:translate(var(--dx),-2.6cqh)}100%{transform:translate(calc(var(--dx)*2),1.4cqh);opacity:0}}
+.cloud{border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.97) 55%,rgba(255,255,255,0));filter:blur(.3cqh)}
+.cl1{animation:drift 9s ease-in-out infinite alternate}.cl2{animation:drift 12s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translateX(4%) translateY(-3%)}}
+.sky{animation:cross 70s linear infinite;opacity:.9}
+@keyframes cross{from{transform:translateX(-30cqh)}to{transform:translateX(330cqh)}}
+.streak{margin-left:0!important}
 /* topic sheet */
 #sheet{position:absolute;inset:0;background:rgba(10,25,40,.45);display:none;align-items:flex-end;z-index:20}
 #sheet.on{display:flex}
@@ -178,7 +193,7 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit;background:n
   <div id="mScroll"><div id="mImg"></div></div>
   <div id="hud">
     <div class="pill"><div class="av"></div><div>A1<small id="hudL">0 / 100 уроков</small></div></div>
-    <div class="pill r">⭐ <span id="hudS">0</span></div>
+    <div class="pill r">🔥 <span id="hudD">0</span></div><div class="pill r streak">⭐ <span id="hudS">0</span></div>
   </div>
   <div id="hint">← листай карту →</div>
   <div id="sheet" onclick="if(event.target===this)closeSheet()"><div class="sh">
@@ -203,6 +218,7 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit;background:n
   <div class="stats">
     <div class="stat" style="border-color:var(--sun)"><small style="background:var(--sun);color:#5a3d00">ЗВЁЗДЫ</small><b id="rStar">+10</b></div>
     <div class="stat" style="border-color:var(--ok)"><small style="background:var(--ok)">ТОЧНОСТЬ</small><b id="rAcc">100%</b></div>
+    <div class="stat" style="border-color:#ff8a3d"><small style="background:#ff8a3d" id="rDayS">ДНЕЙ ПОДРЯД</small><b id="rDay">🔥 1</b></div>
   </div>
   <div class="bot"><button class="btn sun" id="rNext">Дальше</button></div>
 </section>
@@ -235,19 +251,19 @@ L['1-1']=[
  {t:'card',ic:'👋',pairs:[['Сәлем!','Привет! (ровеснику)'],['Сәлеметсіз бе!','Здравствуйте! (старшему)']],note:'Казахи всегда здороваются со старшими на «Вы».'},
  {t:'say',who:'apa',kk:'Сәлем, Алма!',ru:'Привет, Алма!',a:'salem_alma'},
  {t:'choice',q:'Апа старше тебя. Как поздороваться?',o:['Сәлем!','Сәлеметсіз бе!','Рақмет!'],ok:1,why:['«Сәлем» — для ровесников 🙂','','«Рақмет» — это «спасибо»']},
- {t:'say',who:'alma',f:'happy',kk:'Сәлеметсіз бе, апай!',ru:'Здравствуйте, апай!',a:'salemetsiz_be'},
+ {t:'say',who:'alma',f:'happy',kk:'Сәлеметсіз бе!',ru:'Здравствуйте!',a:'salemetsiz_be'},
  {t:'card',ic:'🍞',pairs:[['Нан','хлеб']]},
  {t:'pic',q:'Где <b>нан</b>?',o:[['🍞','нан'],['🥛','?'],['🧀','?'],['🍎','?']],ok:0,a:'nan'},
  {t:'card',ic:'❓',pairs:[['Бар','есть'],['Нан бар ма?','Хлеб есть?']],note:'<b>ма</b> в конце превращает фразу в вопрос.'},
  {t:'listen',q:'Что спросила Алма?',a:'nan_bar_ma',alma:1,o:['Хлеб есть?','Где хлеб?','Хлеб вкусный?'],ok:0},
- {t:'say',who:'apa',kk:'Иә, бар!',ru:'Да, есть!',a:'bar'},
+ {t:'say',who:'apa',kk:'Бар!',ru:'Есть!',a:'bar'},
  {t:'build',q:'Спроси: «Хлеб есть?»',tiles:['ма?','Нан','бар','сүт'],ans:['Нан','бар','ма?']},
  {t:'card',ic:'💰',pairs:[['Қанша тұрады?','Сколько стоит?'],['Екі','два'],['Жүз','сто'],['Екі жүз','двести (2 × 100)']]},
  {t:'say',who:'apa',kk:'Екі жүз теңге.',ru:'Двести тенге.',a:'eki_juz'},
  {t:'choice',q:'Сколько стоит хлеб?',o:['20 ₸','200 ₸','2000 ₸'],ok:1,why:['«Жүз» — сто. Екі жүз = 200','','2000 — это «екі мың»']},
  {t:'card',ic:'🙏',pairs:[['Рақмет!','Спасибо!']]},
  {t:'type',q:'Напиши по-казахски: <b>спасибо</b>',ans:['рақмет','рахмет'],hint:'Подсказка: буква «қ»'},
- {t:'say',who:'alma',f:'happy',kk:'Рақмет, апай!',ru:'Спасибо, апай!',a:'rakhmet'}];
+ {t:'say',who:'alma',f:'happy',kk:'Рақмет!',ru:'Спасибо!',a:'rakhmet'}];
 L['1-2']=[
  {t:'say',who:'alma',f:'wow',kk:'Мама просила молоко! 🥛',ru:'Где же оно в магазине?'},
  {t:'card',ic:'🧊',pairs:[['Тоңазытқыш','холодильник'],['Тоңазытқышта','в холодильнике (-та = в)']]},
@@ -262,19 +278,32 @@ L['1-2']=[
  {t:'type',q:'Напиши по-казахски: <b>молоко</b>',ans:['сүт'],hint:'Буква «ү»'},
  {t:'card',ic:'👋',pairs:[['Сау бол!','Пока! (ровеснику)'],['Сау болыңыз!','До свидания! (старшему)']]},
  {t:'choice',q:'Попрощайся с Апой вежливо:',o:['Сау бол!','Сау болыңыз!'],ok:1,why:['Это для ровесников 🙂','']},
- {t:'say',who:'alma',f:'happy',kk:'Сау болыңыз, апай!',ru:'До свидания, апай!',a:'sau_bolynyz'}];
+ {t:'say',who:'alma',f:'happy',kk:'Сау болыңыз!',ru:'До свидания!',a:'sau_bolynyz'}];
 
 /* ===== state ===== */
-const ST={name:store.get('name',''),done:store.get('done',0),stars:store.get('stars',0)}; // done = lessons completed in order (global)
-function save(){store.set('name',ST.name);store.set('done',ST.done);store.set('stars',ST.stars)}
+const ST={name:store.get('name',''),done:store.get('done',0),stars:store.get('stars',0),streak:store.get('streak',0),last:store.get('last','')}; // done = lessons completed in order (global)
+function save(){['name','done','stars','streak','last'].forEach(k=>store.set(k,ST[k]))}
+function dayKey(d){ d=d||new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+function streakNow(){ const y=new Date(); y.setDate(y.getDate()-1); return (ST.last===dayKey()||ST.last===dayKey(y))?ST.streak:0; }
+function bumpStreak(){ const t=dayKey(); if(ST.last===t) return false; const y=new Date(); y.setDate(y.getDate()-1); ST.streak=(ST.last===dayKey(y))?ST.streak+1:1; ST.last=t; return true; }
 
 /* ===== splash / name ===== */
 setTimeout(()=>{ ST.name?openMap():show('name'); },2000);
 function saveName(){ ST.name=$('nm').value.trim(); save(); sfx.ok(); openMap(true); }
 
 /* ===== map ===== */
+function px(x,y){ return {left:(x/1672*100)+'%',top:(y/941*100)+'%'}; }
+function fxEl(cls,x,y,w,h,extra){ const d=document.createElement('div'); d.className='fx '+cls; Object.assign(d.style,px(x,y),{width:(w/1672*100)+'%',height:(h/941*100)+'%'},extra||{}); return d; }
+function addFx(im){
+  im.appendChild(fxEl('wf',200,442,82,142));
+  im.appendChild(fxEl('mist',180,555,130,70));
+  for(let k=0;k<8;k++){ const d=fxEl('drop',1073,436,0,0); d.style.width=d.style.height=''; d.style.setProperty('--dx',((k%4)-1.5)*0.9+'cqh'); d.style.animationDelay=(k*0.16)+'s'; im.appendChild(d); }
+  im.appendChild(fxEl('mist',1050,425,50,30));
+  im.appendChild(fxEl('sky cloud',0,60,190,70));
+  [[-60,300,190,170,'cl1'],[-70,470,170,150,'cl2'],[-90,790,330,190,'cl1'],[1560,840,200,140,'cl2']].forEach(([x,y,w,h,c])=>im.appendChild(fxEl('cloud '+c,x,y,w,h)));
+}
 function openMap(first){
-  show('map'); const im=$('mImg'); im.querySelectorAll('.node,.ntag,#mAlma').forEach(e=>e.remove());
+  show('map'); const im=$('mImg'); im.querySelectorAll('.node,.ntag,#mAlma,.fx').forEach(e=>e.remove()); addFx(im);
   const cur=Math.floor(ST.done/10);
   TOPICS.forEach(([t,ic,[x,y]],i)=>{
     const n=document.createElement('button'); n.className='node '+(i<cur?'done':i===cur?'cur':'lock');
@@ -282,11 +311,11 @@ function openMap(first){
     n.onclick=()=>{ sfx.tap(); if(i>cur){ toast('Сначала пройди тему «'+TOPICS[cur][0]+'» 🔒'); return; } openSheet(i); };
     im.appendChild(n);
     const tg=document.createElement('div'); tg.className='ntag'+(i===cur?'':' l'); tg.textContent=(i+1)+'. '+t;
-    tg.style.left=(x/1672*100)+'%'; tg.style.top='calc('+(y/941*100)+'% + '+(i===cur?7.5:6)+'cqh)'; im.appendChild(tg);
+    tg.style.left=(x/1672*100)+'%'; tg.style.top='calc('+(y/941*100)+'% '+(i===cur?'- 17cqh':'+ 6cqh')+')'; im.appendChild(tg);
   });
   const [cx,cy]=TOPICS[Math.min(cur,9)][2];
   const a=document.createElement('img'); a.id='mAlma'; a.src='img/alma_wave.png'; a.style.left=(cx/1672*100)+'%'; a.style.top=(cy/941*100)+'%'; im.appendChild(a);
-  $('hudL').textContent=ST.done+' / 100 уроков'; $('hudS').textContent=ST.stars;
+  $('hudL').textContent=ST.done+' / 100 уроков'; $('hudS').textContent=ST.stars; $('hudD').textContent=streakNow();
   requestAnimationFrame(()=>{ const sc=$('mScroll'); sc.scrollLeft=im.offsetWidth*cx/1672-sc.clientWidth/2; });
   $('hint').style.opacity=1; setTimeout(()=>$('hint').style.opacity=0,2500);
   if(first) setTimeout(()=>openSheet(0),600);
@@ -355,11 +384,11 @@ function type(s,B){
 }
 function finish(){
   setBar(); sfx.win(); const perfect=LS.mist===0, earn=10+(perfect?5:0);
-  const firstTime=LS.g===ST.done; if(firstTime){ ST.done++; ST.stars+=earn; save(); }
+  const firstTime=LS.g===ST.done; if(firstTime){ ST.done++; ST.stars+=earn; } const newDay=bumpStreak(); save();
   const acc=LS.checks?Math.round((LS.checks-LS.mist)/LS.checks*100):100;
   $('rT').textContent=perfect?'Идеально! 🌟':'Урок пройден! 🎉';
   $('rS').textContent=ST.name?(ST.name+', '+(perfect?'ни одной ошибки!':'ты молодец, ошибки — это нормально')):'';
-  $('rStar').textContent='+'+(firstTime?earn:0); $('rAcc').textContent=acc+'%';
+  $('rStar').textContent='+'+(firstTime?earn:0); $('rAcc').textContent=acc+'%'; $('rDay').textContent='🔥 '+ST.streak; $('rDayS').textContent=newDay?'+1 день!':'дней подряд';
   show('result'); confetti();
   $('rNext').onclick=()=>{ sfx.tap(); openMap(); };
 }

@@ -3,7 +3,7 @@ android {
     namespace 'kz.sheby.kazakhgame'
     compileSdk 34
     defaultConfig {
-        applicationId 'kz.sheby.kazakhgame'
+        applicationId 'kz.sheby.kazakhgame' + (project.hasProperty('v2') ? '.v2' : '')
         minSdk 24
         targetSdk 34
         versionCode ((System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int)
