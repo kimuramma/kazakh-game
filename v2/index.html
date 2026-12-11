@@ -49,6 +49,7 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit;background:n
 #map{background:#8fd3f4}
 #mScroll{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 #mScroll::-webkit-scrollbar{display:none}
+#fxc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #mImg{position:relative;height:100%;aspect-ratio:1672/941;background:url(img/map.jpg) center/100% 100% no-repeat}
 .node{position:absolute;translate:-50% -50%;width:11cqh;height:11cqh;max-width:16cqw;max-height:16cqw;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:4.6cqh;border:0.6cqh solid #fff;box-shadow:0 0.8cqh 0 rgba(0,0,0,.25)}
 .node.lock{background:#8995a3;color:#fff;font-size:3.6cqh}
@@ -190,7 +191,7 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit;background:n
 </div></section>
 
 <section class="scr" id="map">
-  <div id="mScroll"><div id="mImg"></div></div>
+  <div id="mScroll"><div id="mImg"><canvas id="fxc"></canvas></div></div>
   <div id="hud">
     <div class="pill"><div class="av"></div><div>A1<small id="hudL">0 / 100 уроков</small></div></div>
     <div class="pill r">🔥 <span id="hudD">0</span></div><div class="pill r streak">⭐ <span id="hudS">0</span></div>
@@ -291,14 +292,61 @@ function bumpStreak(){ const t=dayKey(); if(ST.last===t) return false; const y=n
 setTimeout(()=>{ ST.name?openMap():show('name'); },2000);
 function saveName(){ ST.name=$('nm').value.trim(); save(); sfx.ok(); openMap(true); }
 
+/* ===== living map (canvas) ===== */
+const FX={on:false,parts:[],fish:[],rings:[],birds:[],tw:[],t:0,last:0};
+const R=(a,b)=>a+Math.random()*(b-a);
+const PONDS=[[1262,690,70,26],[1385,610,50,20]];
+function fxStart(){ if(FX.on) return; FX.on=true; FX.birds=[0,1,2].map(i=>({x:R(-200,1600),y:R(25,120),v:R(.35,.6),s:R(.8,1.2),p:R(0,6)})); FX.last=performance.now(); requestAnimationFrame(fxLoop); }
+function fxStop(){ FX.on=false; }
+function fxLoop(now){
+  if(!FX.on) return; const cv=$('fxc'); if(!cv||!$('map').classList.contains('on')){ FX.on=false; return; }
+  const dt=Math.min(50,now-FX.last)/16.7; FX.last=now; FX.t+=dt;
+  const dpr=Math.min(2,window.devicePixelRatio||1), W=cv.clientWidth, H=cv.clientHeight;
+  if(cv.width!==Math.round(W*dpr)){ cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); }
+  const c=cv.getContext('2d'), k=W/1672*dpr; c.setTransform(k,0,0,k,0,0); c.clearRect(0,0,1672,941);
+  // spawn: waterfall streaks
+  if(Math.random()<.7*dt){ for(let i=0;i<2;i++){ const x=R(216,266); FX.parts.push({k:'wf',x,y:R(442,456),vx:-0.1,vy:R(.5,.9),l:R(6,11),a:R(.12,.35)}); } }
+  // fountain jet
+  for(let i=0;i<2;i++) FX.parts.push({k:'fn',x:1073+R(-1,1),y:433,vx:R(-.45,.45),vy:R(-1.9,-1.4),a:.9});
+  // sea / pond twinkles
+  if(Math.random()<.25*dt){ const z=Math.random(); const p=z<.5?[R(1500,1672),R(330,900)]:z<.8?[R(0,170),R(600,720)]:(()=>{const P=PONDS[Math.random()<.6?0:1];return [P[0]+R(-P[2],P[2])*.8,P[1]+R(-P[3],P[3])*.6]})(); FX.tw.push({x:p[0],y:p[1],t:0}); }
+  // fish jump
+  if(Math.random()<.012*dt && FX.fish.length<2){ const P=PONDS[Math.random()<.65?0:1]; const dir=Math.random()<.5?-1:1; const x0=P[0]+R(-P[2]*.5,P[2]*.3); FX.fish.push({x0,y0:P[1]+R(-5,5),dx:dir*R(26,38),h:R(18,28),t:0,c:Math.random()<.7?'#ff8a3a':'#ffd23a'}); FX.rings.push({x:x0,y:P[1],r:2,a:.8}); }
+  if(Math.random()<.02*dt){ const P=PONDS[Math.random()<.6?0:1]; FX.rings.push({x:P[0]+R(-P[2],P[2])*.7,y:P[1]+R(-P[3],P[3])*.5,r:1,a:.5}); }
+  // draw particles
+  for(let i=FX.parts.length-1;i>=0;i--){ const p=FX.parts[i];
+    if(p.k==='wf'){ p.vy+=.06*dt; p.x+=p.vx*dt; p.y+=p.vy*dt;
+      if(p.y>578){ FX.parts.splice(i,1); if(Math.random()<.25) FX.parts.push({k:'sp',x:p.x,y:578,vx:R(-1,1),vy:R(-1.6,-.6),a:.8}); continue; }
+      c.strokeStyle='rgba(255,255,255,'+p.a+')'; c.lineWidth=1.8; c.lineCap='round'; c.beginPath(); c.moveTo(p.x,p.y); c.lineTo(p.x-p.vx*3,p.y-p.l*(.6+p.vy*.15)); c.stroke(); }
+    else { p.vy+=.07*dt; p.x+=p.vx*dt; p.y+=p.vy*dt; p.a-=.012*dt;
+      const floor=p.k==='fn'?458:590; if(p.y>floor||p.a<=0){ FX.parts.splice(i,1); continue; }
+      c.fillStyle=p.k==='fn'?'rgba(225,248,255,'+p.a+')':'rgba(255,255,255,'+p.a+')'; c.beginPath(); c.arc(p.x,p.y,p.k==='fn'?1.6:2.2,0,7); c.fill(); }
+  }
+  // mist at fall bottom
+  const g=c.createRadialGradient(240,582,2,240,582,48+Math.sin(FX.t*.08)*6); g.addColorStop(0,'rgba(255,255,255,.55)'); g.addColorStop(1,'rgba(255,255,255,0)'); c.fillStyle=g; c.beginPath(); c.ellipse(240,582,62,26,0,0,7); c.fill();
+  // rings
+  for(let i=FX.rings.length-1;i>=0;i--){ const r=FX.rings[i]; r.r+=.35*dt; r.a-=.012*dt; if(r.a<=0){FX.rings.splice(i,1);continue}
+    c.strokeStyle='rgba(255,255,255,'+r.a+')'; c.lineWidth=1.4; c.beginPath(); c.ellipse(r.x,r.y,r.r,r.r*.42,0,0,7); c.stroke(); }
+  // fish
+  for(let i=FX.fish.length-1;i>=0;i--){ const f=FX.fish[i]; f.t+=dt/55; if(f.t>=1){ FX.rings.push({x:f.x0+f.dx,y:f.y0,r:2,a:.9}); for(let j=0;j<6;j++) FX.parts.push({k:'sp',x:f.x0+f.dx,y:f.y0,vx:R(-.8,.8),vy:R(-1.4,-.5),a:.8}); FX.fish.splice(i,1); continue; }
+    const x=f.x0+f.dx*f.t, y=f.y0-4*f.h*f.t*(1-f.t), ang=Math.atan2(-4*f.h*(1-2*f.t),f.dx);
+    c.save(); c.translate(x,y); c.rotate(ang); if(f.dx<0) c.scale(1,-1);
+    c.fillStyle=f.c; c.beginPath(); c.ellipse(0,0,7,3.6,0,0,7); c.fill();
+    c.beginPath(); c.moveTo(-5,0); c.lineTo(-11,-4); c.lineTo(-11,4); c.closePath(); c.fill();
+    c.fillStyle='rgba(255,255,255,.6)'; c.beginPath(); c.ellipse(1,1.3,4,1.4,0,0,7); c.fill();
+    c.fillStyle='#222'; c.beginPath(); c.arc(4,-1,0.9,0,7); c.fill(); c.restore(); }
+  // twinkles
+  for(let i=FX.tw.length-1;i>=0;i--){ const w=FX.tw[i]; w.t+=dt/40; if(w.t>=1){FX.tw.splice(i,1);continue} const a=Math.sin(w.t*Math.PI), z=2+a*3;
+    c.strokeStyle='rgba(255,255,255,'+a*.9+')'; c.lineWidth=1.2; c.beginPath(); c.moveTo(w.x-z,w.y); c.lineTo(w.x+z,w.y); c.moveTo(w.x,w.y-z); c.lineTo(w.x,w.y+z); c.stroke(); }
+  // birds
+  FX.birds.forEach(b=>{ b.x+=b.v*dt; if(b.x>1720){ b.x=-60; b.y=R(25,120);} const f=Math.sin(FX.t*.25+b.p)*4*b.s, w=9*b.s;
+    c.strokeStyle='rgba(255,255,255,.95)'; c.lineWidth=1.8; c.beginPath(); c.moveTo(b.x-w,b.y-f); c.quadraticCurveTo(b.x-w/2,b.y-f-3,b.x,b.y); c.quadraticCurveTo(b.x+w/2,b.y-f-3,b.x+w,b.y-f); c.stroke(); });
+  requestAnimationFrame(fxLoop);
+}
 /* ===== map ===== */
 function px(x,y){ return {left:(x/1672*100)+'%',top:(y/941*100)+'%'}; }
 function fxEl(cls,x,y,w,h,extra){ const d=document.createElement('div'); d.className='fx '+cls; Object.assign(d.style,px(x,y),{width:(w/1672*100)+'%',height:(h/941*100)+'%'},extra||{}); return d; }
 function addFx(im){
-  im.appendChild(fxEl('wf',200,442,82,142));
-  im.appendChild(fxEl('mist',180,555,130,70));
-  for(let k=0;k<8;k++){ const d=fxEl('drop',1073,436,0,0); d.style.width=d.style.height=''; d.style.setProperty('--dx',((k%4)-1.5)*0.9+'cqh'); d.style.animationDelay=(k*0.16)+'s'; im.appendChild(d); }
-  im.appendChild(fxEl('mist',1050,425,50,30));
   im.appendChild(fxEl('sky cloud',0,60,190,70));
   [[-60,300,190,170,'cl1'],[-70,470,170,150,'cl2'],[-90,790,330,190,'cl1'],[1560,840,200,140,'cl2']].forEach(([x,y,w,h,c])=>im.appendChild(fxEl('cloud '+c,x,y,w,h)));
 }
@@ -317,7 +365,7 @@ function openMap(first){
   const a=document.createElement('img'); a.id='mAlma'; a.src='img/alma_wave.png'; a.style.left=(cx/1672*100)+'%'; a.style.top=(cy/941*100)+'%'; im.appendChild(a);
   $('hudL').textContent=ST.done+' / 100 уроков'; $('hudS').textContent=ST.stars; $('hudD').textContent=streakNow();
   requestAnimationFrame(()=>{ const sc=$('mScroll'); sc.scrollLeft=im.offsetWidth*cx/1672-sc.clientWidth/2; });
-  $('hint').style.opacity=1; setTimeout(()=>$('hint').style.opacity=0,2500);
+  $('hint').style.opacity=1; setTimeout(()=>$('hint').style.opacity=0,2500); FX.on=false; setTimeout(fxStart,50);
   if(first) setTimeout(()=>openSheet(0),600);
 }
 function toast(t){ const h=$('hint'); h.textContent=t; h.style.opacity=1; clearTimeout(h._t); h._t=setTimeout(()=>{h.style.opacity=0;setTimeout(()=>h.textContent='← листай карту →',600)},2200); }
