@@ -174,6 +174,54 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit;background:n
 #dlg h3{margin:2cqw 0 1cqw;font-size:5.8cqw}
 #dlg p{margin:0 0 4cqw;color:var(--mut);font-size:3.8cqw}
 #dlg .lv{margin-top:3cqw;color:var(--bad);font-size:4.2cqw;font-weight:900;padding:2cqw}
+
+/* ===== soft pastel theme ===== */
+#splash{background:linear-gradient(180deg,#d9d8fb 0%,var(--lav) 55%,#a9a7ec 100%)}
+#splash .logo{color:#fff;text-shadow:0 1.2cqw 0 var(--lavD)}
+#splash .tag{color:var(--lavT)}
+#splash .st{color:rgba(54,50,122,.6)}
+:root{--lav:#C2C1F5;--lavD:#9896DE;--lavT:#36327A;--yel:#F6F3C1;--pis:#BCBF7E;--pisD:#8E9150;--pisL:#E7E9C4;--pink:#F6B9D2;--pinkD:#DE8DB2;--pinkL:#FCE3EE;
+ --sky:var(--lav);--skyD:var(--lavD);--sun:var(--pink);--sunD:var(--pinkD);--ok:var(--pis);--okD:var(--pisD);--bg:var(--yel);--ink:#3a3560;--mut:#7d7898;--line:#ebe6c2}
+body{color:var(--ink)}
+.btn{color:var(--lavT);border-radius:5cqw;box-shadow:0 1.4cqw 0 var(--skyD),inset 0 1.2cqw 1.6cqw rgba(255,255,255,.55),0 2.5cqw 4cqw rgba(80,70,140,.18)}
+.btn.sun{color:#6b2a4a}
+.btn.ok{color:#3f4220}
+.btn.bad{color:#fff}
+.btn[disabled]{background:#ece8cf;color:#b2ad8c;box-shadow:0 1.4cqw 0 #d8d3b2}
+#lesson,#map .sh{background:var(--yel)}
+#name{background:linear-gradient(180deg,var(--lav) 0%,var(--yel) 55%)}
+#result{background:linear-gradient(180deg,var(--pinkL),var(--yel) 60%)}
+#lBar{background:#e9e4b8}
+#lBar i{background:linear-gradient(#d6d99c,var(--pis))}
+.op,.tile{background:var(--pinkL);border:none;border-radius:5cqw;box-shadow:0 1.3cqw 0 var(--pink),inset 0 1cqw 1.4cqw rgba(255,255,255,.7),0 2.2cqw 3.5cqw rgba(140,60,100,.12);color:var(--ink)}
+.op.sel{background:var(--lav);box-shadow:0 1.3cqw 0 var(--lavD),inset 0 1cqw 1.4cqw rgba(255,255,255,.55);color:var(--lavT)}
+.op.okk{background:var(--pisL);box-shadow:0 1.3cqw 0 var(--pis),inset 0 1cqw 1.4cqw rgba(255,255,255,.6)}
+.op.no{background:#fde2df;box-shadow:0 1.3cqw 0 var(--bad)}
+.slot{border-color:#e4dfb4}
+.card{background:#fff;border:none;border-radius:6cqw;box-shadow:0 1.6cqw 0 var(--lav),0 3cqw 5cqw rgba(80,70,140,.12)}
+.card .new{background:var(--lav);color:var(--lavT)}
+.pair b,.kk{color:var(--lavT)}
+.note{background:var(--pinkL);color:#7a3357}
+.bubble{border:none;box-shadow:0 1.2cqw 0 var(--lav),0 2cqw 3.5cqw rgba(80,70,140,.12)}
+.who .bubble::before{border:none;box-shadow:-0.4cqw 0.4cqw 0 var(--lav)}
+.spk{background:var(--lav);color:var(--lavT);box-shadow:0 0.8cqw 0 var(--lavD)}
+#tip{background:var(--lav);color:var(--lavT);box-shadow:0 1cqw 0 var(--lavD),0 2cqw 4cqw rgba(80,70,140,.25)}
+#tip::after{border-top-color:var(--lav)}
+.hw{border-bottom-color:var(--lavD)}
+#lFoot.ok{background:var(--pisL)}
+#lFoot.ok #fb b{color:#5f6230}
+#lX{color:var(--lavD)}
+.keys button{background:var(--pinkL);border:none;box-shadow:0 0.9cqw 0 var(--pink)}
+.tin{border-color:var(--lav)}
+.les{border:none;background:var(--pinkL);box-shadow:0 1cqw 0 var(--pink)}
+.les.next{background:var(--lav);box-shadow:0 1cqw 0 var(--lavD)}
+.les.next .n{background:#fff;color:var(--lavT)}
+.les.done .n{background:var(--pis)}
+.node.cur{background:var(--pink);color:#6b2a4a}
+.node.done{background:var(--pis)}
+.node.lock{background:#a9a6c9}
+.pill .av{background-color:var(--pinkL)}
+.stat{border-radius:5cqw}
 </style>
 </head>
 <body>
@@ -222,8 +270,8 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit;background:n
   <p id="rS"></p>
   <div class="stats">
     <div class="stat" style="border-color:var(--sun)"><small style="background:var(--sun);color:#5a3d00">ЗВЁЗДЫ</small><b id="rStar">+10</b></div>
-    <div class="stat" style="border-color:var(--ok)"><small style="background:var(--ok)">ТОЧНОСТЬ</small><b id="rAcc">100%</b></div>
-    <div class="stat" style="border-color:#ff8a3d"><small style="background:#ff8a3d" id="rDayS">ДНЕЙ ПОДРЯД</small><b id="rDay">🔥 1</b></div>
+    <div class="stat" style="border-color:var(--ok)"><small style="background:var(--ok);color:#3f4220">ТОЧНОСТЬ</small><b id="rAcc">100%</b></div>
+    <div class="stat" style="border-color:var(--lav)"><small style="background:var(--lav);color:var(--lavT)" id="rDayS">ДНЕЙ ПОДРЯД</small><b id="rDay">🔥 1</b></div>
   </div>
   <div class="bot"><button class="btn sun" id="rNext">Дальше</button></div>
 </section>
