@@ -176,6 +176,9 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit;background:n
 #dlg .lv{margin-top:3cqw;color:var(--bad);font-size:4.2cqw;font-weight:900;padding:2cqw}
 
 /* ===== soft pastel theme ===== */
+#lBody{overflow-y:auto;overflow-x:hidden;padding:1cqw 1cqw 4cqw;scrollbar-width:none}
+#lBody::-webkit-scrollbar{display:none}
+.posg svg{max-height:11cqh}
 #splash{background:linear-gradient(180deg,#d9d8fb 0%,var(--lav) 55%,#a9a7ec 100%)}
 #splash .logo{color:#fff;text-shadow:0 1.2cqw 0 var(--lavD)}
 #splash .tag{color:var(--lavT)}
@@ -636,7 +639,7 @@ function posSvg(k,big){ const W=big?'100%':'34cqw';
   else if(k==='ishinde') body=floor+`<rect x="24" y="34" width="52" height="36" rx="3" fill="#d6eef7" stroke="#7fb4c9" stroke-width="2"/>`+ball(50,56,11)+`<rect x="24" y="34" width="52" height="36" rx="3" fill="#bfe3f1" opacity=".35"/>`;
   return `<svg viewBox="0 0 100 78" style="width:${W};display:block;margin:0 auto">${body}</svg>`; }
 const POS=[['ustinde','Үстінде','на, сверху'],['astynda','Астында','под'],['ishinde','Ішінде','в, внутри'],['janynda','Жанында','рядом'],['artynda','Артында','сзади, за'],['aldynda','Алдында','впереди, перед']];
-function posCard(s,B){ B.innerHTML=`<div class="card" style="padding:4cqw"><span class="new">${s.title||'Где мяч?'}</span><div style="display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw">${POS.map(([k,kk,ru])=>`<div style="background:var(--yel);border-radius:3.5cqw;padding:2cqw 2cqw 2.4cqw;text-align:center">${posSvg(k,1)}<b style="display:block;color:var(--lavT);font-size:4.4cqw">${kk}</b><span style="color:var(--mut);font-size:3.3cqw;font-weight:700">${ru}</span></div>`).join('')}</div>${s.note?`<div class="note">💡 ${s.note}</div>`:''}</div>`; btn('Понятно 👍',0,'',adv); }
+function posCard(s,B){ B.innerHTML=`<div class="card" style="padding:4cqw"><span class="new">${s.title||'Где мяч?'}</span><div class="posg" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:2cqw">${POS.map(([k,kk,ru])=>`<div style="background:var(--yel);border-radius:3.5cqw;padding:2cqw 2cqw 2.4cqw;text-align:center">${posSvg(k,1)}<b style="display:block;color:var(--lavT);font-size:3.8cqw">${kk}</b><span style="color:var(--mut);font-size:3cqw;font-weight:700">${ru}</span></div>`).join('')}</div>${s.note?`<div class="note">💡 ${s.note}</div>`:''}</div>`; btn('Понятно 👍',0,'',adv); }
 
 function catSvg(k){ const cat=(x,y,w)=>`<image href="img/p/cat.png" x="${x}" y="${y}" width="${w}" height="${w}"/>`; const floor=`<rect x="2" y="72" width="96" height="2" rx="1" fill="#d8d2a6"/>`;
   const bench=`<rect x="12" y="40" width="76" height="6" rx="2" fill="#c08a58"/><rect x="12" y="26" width="76" height="5" rx="2" fill="#c08a58"/><rect x="18" y="31" width="4" height="9" fill="#a8743f"/><rect x="78" y="31" width="4" height="9" fill="#a8743f"/><rect x="18" y="46" width="5" height="26" fill="#a8743f"/><rect x="77" y="46" width="5" height="26" fill="#a8743f"/>`;
