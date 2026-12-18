@@ -876,7 +876,11 @@ L['5-1']=[
 L['5-2']=[
  {t:'say',who:'alma',f:'think',kk:'Сағат неше?',ru:'Который час?',a:'t5_alma_sagat_neshe'},
  {t:'say',who:'mom',kk:'Сағат сегіз.',ru:'Восемь часов.',a:'t5_mom_sagat_segiz'},
- {t:'card',ic:'clk:8',pairs:[['Сағат','час, часы'],['Сағат неше?','который час?'],['Сағат сегіз','восемь часов']],note:'Числа ты уже знаешь: бір, екі, үш… он.'},
+ {t:'card',ic:'clk:8',pairs:[['Сағат','час, часы'],['Сағат неше?','который час?'],['Сағат сегіз','восемь часов']]},
+ {t:'card',ic:'🔢',title:'Числа 1–6',pairs:[['Бір','1'],['Екі','2'],['Үш','3'],['Төрт','4'],['Бес','5'],['Алты','6']],note:'Новые здесь: <b>үш, төрт, алты</b>. Остальные ты уже встречала.'},
+ {t:'card',ic:'🔢',title:'Числа 7–12',pairs:[['Жеті','7'],['Сегіз','8'],['Тоғыз','9'],['Он','10'],['Он бір','11'],['Он екі','12']],note:'11 = он + бір, 12 = он + екі. Просто складываем! 😉'},
+ {t:'choice',q:'«Үш» — это…',o:['3','4','6'],ok:0,why:['','4 — төрт','6 — алты']},
+ {t:'choice',q:'Как сказать «12»?',o:['Он екі','Екі он','Жиырма'],ok:0,why:['','«Екі он» — так не говорят: сначала десятки, потом единицы','Жиырма — это 20']},
  {t:'pic',q:'Где <b>сағат үш</b>?',o:[['clk:8','8'],['clk:3','3'],['clk:6','6'],['clk:11','11']],ok:1},
  {t:'pic',q:'Где <b>сағат жеті</b>?',o:[['clk:1','1'],['clk:4','4'],['clk:7','7'],['clk:10','10']],ok:2},
  {t:'card',ic:'🔑',title:'В котором часу?',pairs:[['Сағат жеті → жетіде','в семь часов'],['Сағат он → онда','в десять часов'],['Сағат үш → үште','в три часа']],note:'Знакомое окончание <b>-да / -де / -та / -те</b> из темы «Мой дом» 🏠'},
@@ -1016,7 +1020,7 @@ function glossKk(text){ if(noHints()) return text;
   for(let k=0;k<toks.length;k++){ const t=toks[k], A=NUMKK[t.w.toLowerCase()], n=toks[k+1], B=n&&NUMKK[n.w.toLowerCase()];
     out+=text.slice(pos,t.i);
     if(n&&/^\s+$/.test(text.slice(t.e,n.i))){ const ph=PH[(t.w+' '+n.w).toLowerCase()]; if(ph){ out+=`<span class="hw" data-t="${ph}">${text.slice(t.i,n.e)}</span>`; pos=n.e; k++; continue; } }
-    if(A&&B&&A[0]>=20&&A[0]%10===0&&B[0]<10&&/^\s+$/.test(text.slice(t.e,n.i))){ out+=`<span class="hw" data-t="${A[0]+B[0]} — ${A[1]} ${B[1]}">${text.slice(t.i,n.e)}</span>`; pos=n.e; k++; continue; }
+    if(A&&B&&A[0]>=10&&A[0]%10===0&&B[0]<10&&/^\s+$/.test(text.slice(t.e,n.i))){ out+=`<span class="hw" data-t="${A[0]+B[0]} — ${A[1]} ${B[1]}">${text.slice(t.i,n.e)}</span>`; pos=n.e; k++; continue; }
     if(A) out+=`<span class="hw" data-t="${A[0]} — ${A[1]}">${t.w}</span>`;
     else { const tr=KK2RU[t.w.toLowerCase()]; out+=tr?`<span class="hw" data-t="${tr}">${t.w}</span>`:t.w; }
     pos=t.e; }
