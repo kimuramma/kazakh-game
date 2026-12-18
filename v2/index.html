@@ -306,6 +306,7 @@ function play(file,alma){ if(!file) return; try{const a=new Audio('audio/'+file+
 const TOPICS=[
  ['Магазин у дома','🛒',[485,287]],['Двор и соседи','🏡',[730,290]],['Семья','👨‍👩‍👧',[982,237]],['Мой дом','🛋️',[1274,300]],['Мой день','⏰',[968,487]],
  ['Кафе','☕',[1372,512]],['Парк и погода','🌤️',[1392,708]],['Школа','🎒',[962,797]],['Транспорт','🚌',[518,745]],['Прогулка по городу','🏛️',[628,547]]];
+const TAG_BELOW=[4,6,8]; // подпись текущей темы под кружком, чтобы не закрывать соседнюю
 const T1=['Хлеб','Молоко и айран','Масло и сметана','Яйца','Сыр и курт','Фрукты','Секрет языка','Повторение','SMS от мамы','Тест'];
 const APA={face:'👵',name:'Апа'};
 const CH={apa:['Апа','img/apa_av.jpg'],mom:['Ана','img/mom_av.jpg'],dad:['Әке','img/dad_av.jpg'],gma:['Әже','img/grandma_av.jpg'],gpa:['Ата','img/grandpa_av.jpg'],nb:['Банан','img/nb_av.jpg'],pear:['Көрші апай','img/pear_av.jpg'],qz:['Қарбыз','img/qarbyz_av.jpg']};
@@ -1277,7 +1278,7 @@ function openMap(first){
     n.onclick=()=>{ sfx.tap(); if(i>cur){ toast('Сначала пройди тему «'+TOPICS[cur][0]+'» 🔒'); return; } openSheet(i); };
     im.appendChild(n);
     const tg=document.createElement('div'); tg.className='ntag'+(i===cur?'':' l'); tg.textContent=(i+1)+'. '+t;
-    tg.style.left=(x/1672*100)+'%'; tg.style.top='calc('+(y/941*100)+'% '+(i===cur?'- 17cqh':'+ 6cqh')+')'; im.appendChild(tg);
+    tg.style.left=(x/1672*100)+'%'; tg.style.top='calc('+(y/941*100)+'% '+(i===cur?(TAG_BELOW.includes(i)?'+ 9cqh':'- 17cqh'):'+ 6cqh')+')'; im.appendChild(tg);
   });
   const [cx,cy]=TOPICS[Math.min(cur,9)][2];
   const a=document.createElement('img'); a.id='mAlma'; a.src='img/alma_wave.png'; a.style.left=(cx/1672*100)+'%'; a.style.top=(cy/941*100)+'%'; im.appendChild(a);
