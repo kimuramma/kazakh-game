@@ -1081,11 +1081,8 @@ function mkPath(pts,closed){ const P=[],n=pts.length; const g=i=>closed?pts[(i+n
   if(!closed) P.push(pts[n-1]); else P.push(P[0]);
   const L=[0]; for(let i=1;i<P.length;i++) L.push(L[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1])); return {P,L,len:L[L.length-1],closed}; }
 function atPath(pa,d){ let i=1; while(i<pa.L.length-1&&pa.L[i]<d) i++; const a=pa.P[i-1],b=pa.P[i],f=(d-pa.L[i-1])/((pa.L[i]-pa.L[i-1])||1); return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,b[0]-a[0],b[1]-a[1]]; }
-const ROADS=[
-  mkPath([[480,312],[560,305],[640,300],[720,302],[790,285],[850,262],[920,252],[1000,258],[1080,262],[1160,270],[1230,295],[1262,310]],false),
-  mkPath([[1380,522],[1300,527],[1220,524],[1150,528],[1050,534],[950,524],[860,503],[780,466],[722,446],[692,436]],false),
-  mkPath([[335,700],[352,735],[400,760],[500,775],[600,790],[700,808],[800,818],[900,812],[1000,790],[1080,765],[1160,752],[1260,748],[1360,742],[1438,738]],false)];
-const CARS=[{r:0,d:0,dir:1,v:.85,w:0,col:['#ff6b5e','#d8443a']},{r:1,d:0,dir:1,v:.8,w:0,col:['#ffd23f','#e0a91c']},{r:2,d:300,dir:-1,v:.9,w:0,col:['#4fc3a1','#2f9a7c']}];
+const ROADS=[mkPath([[508, 309], [528, 308], [549, 306], [569, 304], [590, 304], [610, 305], [631, 307], [651, 307], [671, 302], [691, 296], [711, 292], [730, 300], [750, 303], [770, 298], [790, 296], [810, 290], [828, 281], [847, 273], [867, 267], [887, 263], [906, 257], [926, 251], [946, 248], [967, 249], [987, 247], [1008, 246], [1028, 246], [1049, 246], [1069, 244], [1090, 247], [1109, 255], [1127, 263], [1146, 272], [1162, 284], [1179, 296], [1198, 303], [1219, 304], [1239, 305]],false),mkPath([[1338, 514], [1318, 518], [1298, 522], [1278, 524], [1258, 523], [1238, 519], [1218, 513], [1200, 504], [1181, 496], [1161, 492], [1141, 496], [1122, 501], [1102, 507], [1082, 512], [1062, 515], [1043, 510], [1026, 498], [1010, 485], [992, 476], [972, 476], [952, 480], [932, 477], [913, 471], [893, 466], [873, 466], [852, 469], [833, 475], [815, 484], [796, 478], [779, 467], [765, 452], [753, 436], [737, 423], [719, 417]],false),mkPath([[441, 741], [461, 742], [481, 747], [497, 759], [511, 773], [530, 779], [550, 776], [570, 772], [590, 772], [610, 773], [630, 774], [650, 774], [670, 775], [690, 779], [709, 785], [728, 791], [748, 796], [768, 800], [787, 805], [806, 811], [826, 815], [846, 817], [866, 815], [886, 811], [905, 805], [925, 801], [945, 798], [965, 798], [985, 798], [1005, 798], [1025, 797], [1045, 793], [1065, 789], [1085, 785], [1104, 781], [1124, 779], [1144, 775], [1164, 771], [1183, 765], [1203, 762], [1223, 759], [1243, 757], [1263, 752], [1283, 750], [1303, 751], [1323, 754], [1343, 754], [1363, 751], [1382, 747], [1402, 741], [1420, 732], [1437, 722]],false)];
+const CARS=[{r:0,d:0,dir:1,v:.85,w:0,col:['#ff6b5e','#d8443a']},{r:1,d:0,dir:1,v:.8,w:0,col:['#ffd23f','#e0a91c']},{r:2,d:600,dir:-1,v:.9,w:0,col:['#4fc3a1','#2f9a7c']}];
 const CARIMG={}; function carImg(col){ const key=col[0]; if(CARIMG[key]) return CARIMG[key]; const o=document.createElement('canvas'); o.width=120; o.height=76; const x=o.getContext('2d');
   const rr=(X,Y,W,H,R)=>{x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+W,Y,X+W,Y+H,R);x.arcTo(X+W,Y+H,X,Y+H,R);x.arcTo(X,Y+H,X,Y,R);x.arcTo(X,Y,X+W,Y,R);x.closePath();};
   x.fillStyle='rgba(0,0,0,.18)'; x.beginPath(); x.ellipse(60,66,52,7,0,0,Math.PI*2); x.fill();
@@ -1101,7 +1098,8 @@ const CARIMG={}; function carImg(col){ const key=col[0]; if(CARIMG[key]) return 
 function drawCars(c,dt){ CARS.forEach(k=>{ const pa=ROADS[k.r]; if(k.w>0){ k.w-=dt; } else { k.d+=k.v*dt*k.dir; if(k.d>=pa.len){ k.d=pa.len; k.dir=-1; k.w=90; } else if(k.d<=0){ k.d=0; k.dir=1; k.w=90; } }
   const [x,y,dx0,dy0]=atPath(pa,Math.max(.5,Math.min(pa.len-.5,k.d))); const dx=dx0*k.dir, dy=dy0*k.dir; const right=dx>0; let ang=Math.atan2(dy,Math.abs(dx)); ang=Math.max(-.45,Math.min(.45,ang));
   const bob=k.w>0?0:Math.sin(FX.t*.5+k.r)*.6;
-  c.save(); c.translate(x,y-10+bob); if(!right) c.scale(-1,1); c.rotate(ang); c.drawImage(carImg(k.col),-27,-17,54,34); c.restore(); }); }
+  const bx=Math.max(0,Math.max(560-x,x-730)), byy=Math.max(0,Math.max(735-y,y-810)); const ha=(k.r===2)?Math.min(1,Math.hypot(bx,byy)/25):1; if(ha<=0) return;
+  c.save(); c.globalAlpha=ha; c.translate(x,y-10+bob); if(!right) c.scale(-1,1); c.rotate(ang); c.drawImage(carImg(k.col),-27,-17,54,34); c.restore(); }); }
 function fxLoop(now){
   if(!FX.on) return; const cv=$('fxc'); if(!cv||!$('map').classList.contains('on')){ FX.on=false; return; }
   const dt=Math.min(50,now-FX.last)/16.7; FX.last=now; FX.t+=dt;
