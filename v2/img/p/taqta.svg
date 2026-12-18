@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- legs -->
+  <rect x="44" y="150" width="8" height="40" rx="3" fill="#a0673a"/>
+  <rect x="148" y="150" width="8" height="40" rx="3" fill="#a0673a"/>
+  <!-- wooden frame -->
+  <rect x="14" y="30" width="172" height="124" rx="8" fill="#b97a45"/>
+  <rect x="14" y="30" width="172" height="124" rx="8" fill="none" stroke="#8a5530" stroke-width="2"/>
+  <!-- board -->
+  <rect x="24" y="40" width="152" height="104" rx="4" fill="#2f6b4f"/>
+  <rect x="24" y="40" width="152" height="104" rx="4" fill="none" stroke="#24563f" stroke-width="2"/>
+  <!-- chalk smudge -->
+  <ellipse cx="128" cy="112" rx="34" ry="12" fill="#ffffff" opacity=".07"/>
+  <!-- chalk writing -->
+  <text x="100" y="94" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print',sans-serif" font-size="38" font-weight="700" fill="#f4f4ee" letter-spacing="6">А Ә Б</text>
+  <path d="M48 118 q8-10 16 0 t16 0 t16 0 t16 0" fill="none" stroke="#f4f4ee" stroke-width="3" stroke-linecap="round"/>
+  <!-- chalk tray + chalk + sponge -->
+  <rect x="20" y="146" width="160" height="8" rx="3" fill="#8a5530"/>
+  <rect x="120" y="140" width="22" height="6" rx="3" fill="#ffffff"/>
+  <rect x="148" y="137" width="22" height="9" rx="2" fill="#f2c14e"/>
+</svg>
