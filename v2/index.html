@@ -1229,9 +1229,9 @@ L['8-2']=[
  {t:'card',ic:'🎒',pairs:[['Сөмке','портфель, сумка'],['Кітап','книга'],['Дәптер','тетрадь']]},
  {t:'card',ic:'✏️',pairs:[['Қалам','ручка'],['Қарындаш','карандаш'],['Сызғыш','линейка']]},
  {t:'card',ic:'➕',pairs:[['Және','и']],note:'Помнишь <b>да / де</b> — «тоже»? А <b>және</b> — просто «и» между словами.'},
- {t:'pic',q:'Где <b>дәптер</b>?',o:[['📖','кітап'],['📓','дәптер'],['✏️','қарындаш'],['📏','сызғыш']],ok:1},
- {t:'pic',q:'Где <b>сызғыш</b>?',o:[['🖊️','қалам'],['🎒','сөмке'],['📏','сызғыш'],['📖','кітап']],ok:2},
- {t:'pic',q:'Где <b>қалам</b>?',o:[['🖊️','қалам'],['✏️','қарындаш'],['📓','дәптер'],['🎒','сөмке']],ok:0},
+ {t:'pic',q:'Где <b>дәптер</b>?',o:[['ktp','кітап'],['dpt','дәптер'],['✏️','қарындаш'],['📏','сызғыш']],ok:1},
+ {t:'pic',q:'Где <b>сызғыш</b>?',o:[['🖊️','қалам'],['🎒','сөмке'],['📏','сызғыш'],['ktp','кітап']],ok:2},
+ {t:'pic',q:'Где <b>қалам</b>?',o:[['🖊️','қалам'],['✏️','қарындаш'],['dpt','дәптер'],['🎒','сөмке']],ok:0},
  {t:'choice',q:'Что в портфеле у Алмы?',o:['книга, тетрадь и ручка','мяч и санки','зонт'],ok:0},
  {t:'build',q:'Скажи: «У меня есть карандаш»',tiles:['бар','Менде','қарындаш','жоқ'],ans:['Менде','қарындаш','бар']},
  {t:'type',q:'Напиши по-казахски: <b>книга</b>',ans:['кітап'],hint:'Буква «і» — на панели'}];
@@ -1292,13 +1292,13 @@ L['8-7']=[
  {t:'type',q:'Напиши по-казахски: <b>перемена</b>',ans:['үзіліс'],hint:'Буквы «ү» и «і» — на панели'}];
 L['8-8']=[
  {t:'say',who:'alma',f:'wink',kk:'Повторим! 🔁',ru:'Школа, портфель, уроки, класс.'},
- {t:'pic',q:'Где <b>кітап</b>?',o:[['📓','дәптер'],['📖','кітап'],['✏️','қарындаш'],['🎒','сөмке']],ok:1},
+ {t:'pic',q:'Где <b>кітап</b>?',o:[['dpt','дәптер'],['ktp','кітап'],['✏️','қарындаш'],['🎒','сөмке']],ok:1},
  {t:'choice',q:'«Мұғалім» — это…',o:['учитель','ученик','класс'],ok:0},
  {t:'choice',q:'Как обращаются к учителю-мужчине?',o:['ағай','апай','әке'],ok:0},
  {t:'listen',q:'🎧 Когда начинается урок?',a:'t8_mt_bastalady',o:['в восемь','в час','в девять'],ok:0},
  {t:'choice',q:'Сөмке → …',o:['сөмкем','сөмкеім'],ok:0},
  {t:'choice',q:'Маған сурет …',o:['ұнайды','барамын','ашты'],ok:0},
- {t:'pic',q:'Где <b>сызғыш</b>?',o:[['📏','сызғыш'],['🖊️','қалам'],['📓','дәптер'],['📖','кітап']],ok:0},
+ {t:'pic',q:'Где <b>сызғыш</b>?',o:[['📏','сызғыш'],['🖊️','қалам'],['dpt','дәптер'],['ktp','кітап']],ok:0},
  {t:'build',q:'Скажи: «Мне нравится математика»',tiles:['ұнайды','Маған','математика','керек'],ans:['Маған','математика','ұнайды']},
  {t:'type',q:'Напиши по-казахски: <b>тетрадь</b>',ans:['дәптер']}];
 L['8-9']=[
@@ -1317,7 +1317,7 @@ L['8-10']=[
  {t:'choice',q:'4/10 · 💬 Продолжи диалог:<br>— Сәлеметсіңдер ме, балалар!<br>— …',o:['Сәлеметсіз бе, ағай!','Сау бол!','Рақмет, апай!'],ok:0},
  {t:'choice',q:'5/10 · 💬 Продолжи диалог:<br>— Сөмкеңде не бар?<br>— …',o:['Кітап пен дәптер.','Сағат сегіз.','Күн ашық.'],ok:0},
  {t:'choice',q:'6/10 · 📖 «Сабақ сағат бірде бітеді.» Это…',o:['Уроки заканчиваются в час.','Урок начинается в час.','Сегодня один урок.'],ok:0},
- {t:'pic',q:'7/10 · Где <b>қарындаш</b>?',o:[['🖊️','қалам'],['✏️','қарындаш'],['📏','сызғыш'],['📖','кітап']],ok:1},
+ {t:'pic',q:'7/10 · Где <b>қарындаш</b>?',o:[['🖊️','қалам'],['✏️','қарындаш'],['📏','сызғыш'],['ktp','кітап']],ok:1},
  {t:'choice',q:'8/10 · Дәптер → …',o:['дәптерім','дәптерым','дәптерм'],ok:0},
  {t:'build',q:'9/10 · Собери: «Мне нравится казахский язык»',tiles:['ұнайды','тілі','Маған','қазақ','керек'],ans:['Маған','қазақ','тілі','ұнайды']},
  {t:'type',q:'10/10 · ✍️ Напиши по-казахски: <b>учитель</b>',ans:['мұғалім'],hint:'Буква «ұ» — на панели'}];
@@ -1334,7 +1334,7 @@ function todSvg(k,big){ const W=big?'26cqw':'22cqw';
   if(k==='kesh') b+=`<circle cx="50" cy="74" r="20" fill="#ff5e3a"/>`+hill('#7a5a8c');
   if(k==='tun') b+=`<path d="M60 22 a18 18 0 1 0 14 30 a14 14 0 1 1 -14 -30z" fill="#ffe680"/>`+[[20,22],[32,40],[18,58],[80,20],[86,46],[44,14]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2" fill="#fff"/>`).join('')+hill('#2c3470');
   return `<svg viewBox="0 0 100 100" style="width:${W};height:${W};display:block;margin:0 auto">${b}</svg>`; }
-function ico(e,big){ if(e&&e.startsWith('tod:')) return todSvg(e.slice(4),big); if(e&&e.startsWith('clk:')) return clkSvg(+e.slice(4),big); if(e&&e.startsWith('cat:')) return catSvg(e.slice(4)); if(e&&e.startsWith('pos:')) return posSvg(e.slice(4),0); if(e&&e[0]==='#') return `<span style="display:block;margin:0 auto;width:${big?'24cqw':'18cqw'};height:${big?'24cqw':'18cqw'};border-radius:50%;background:${e};box-shadow:inset 0 -1.2cqw 0 rgba(0,0,0,.15)"></span>`; if(e==='apa') return `<img src="img/apa_av.jpg" alt="" style="height:20cqw;border-radius:50%;display:block;margin:0 auto">`; if(e==='mt') return `<img src="img/teacher_av.jpg" alt="" style="height:${big?'30cqw':'22cqw'};border-radius:50%;display:block;margin:0 auto">`; if(e==='or'||e==='orr') return `<img src="img/${e==='or'?'orik':'orik_rain'}.png" alt="" style="height:${big?'32cqw':'24cqw'};display:block;margin:0 auto">`; if(e==='qz') return `<img src="img/qarbyz.png" alt="" style="height:${big?'30cqw':'20cqw'};display:block;margin:0 auto">`; if(e==='nb') return `<img src="img/nb_av.jpg" alt="" style="height:20cqw;border-radius:50%;display:block;margin:0 auto">`; const f=PIMG[e]; return f?`<img src="img/p/${f}.png" alt="" style="height:${big?'26cqw':'20cqw'};width:auto;max-width:100%;object-fit:contain;display:block;margin:0 auto">`:e; }
+function ico(e,big){ if(e&&e.startsWith('tod:')) return todSvg(e.slice(4),big); if(e&&e.startsWith('clk:')) return clkSvg(+e.slice(4),big); if(e&&e.startsWith('cat:')) return catSvg(e.slice(4)); if(e&&e.startsWith('pos:')) return posSvg(e.slice(4),0); if(e&&e[0]==='#') return `<span style="display:block;margin:0 auto;width:${big?'24cqw':'18cqw'};height:${big?'24cqw':'18cqw'};border-radius:50%;background:${e};box-shadow:inset 0 -1.2cqw 0 rgba(0,0,0,.15)"></span>`; if(e==='dpt'||e==='ktp') return `<img src="img/p/${e==='dpt'?'dapter':'kitap'}.svg" alt="" style="height:${big?'30cqw':'22cqw'};display:block;margin:0 auto">`; if(e==='apa') return `<img src="img/apa_av.jpg" alt="" style="height:20cqw;border-radius:50%;display:block;margin:0 auto">`; if(e==='mt') return `<img src="img/teacher_av.jpg" alt="" style="height:${big?'30cqw':'22cqw'};border-radius:50%;display:block;margin:0 auto">`; if(e==='or'||e==='orr') return `<img src="img/${e==='or'?'orik':'orik_rain'}.png" alt="" style="height:${big?'32cqw':'24cqw'};display:block;margin:0 auto">`; if(e==='qz') return `<img src="img/qarbyz.png" alt="" style="height:${big?'30cqw':'20cqw'};display:block;margin:0 auto">`; if(e==='nb') return `<img src="img/nb_av.jpg" alt="" style="height:20cqw;border-radius:50%;display:block;margin:0 auto">`; const f=PIMG[e]; return f?`<img src="img/p/${f}.png" alt="" style="height:${big?'26cqw':'20cqw'};width:auto;max-width:100%;object-fit:contain;display:block;margin:0 auto">`:e; }
 
 /* ===== hints (tap a word) ===== */
 const RU2KK=[['меня зовут','менің атым'],['как тебя зовут','атың кім'],['а ты как','өзің қалайсың'],['а вы как','өзіңіз қалайсыз'],['а ты откуда','өзің қайдансың'],['как вы','сіз қалайсыз'],['я из алматы','мен алматыданмын'],['мне семь лет','мен жеті жастамын'],['где кот','мысық қайда'],['это кот','бұл мысық'],['дерево зелёное','ағаш жасыл'],['кот','мысық'],['собака','ит'],['дерево','ағаш'],['зелёное','жасыл'],['это','бұл'],['дайте, пожалуйста','беріңізші'],['дайте пожалуйста','беріңізші'],['сливочное масло','сары май'],['сколько стоит','қанша тұрады'],['мне нужно','маған керек'],

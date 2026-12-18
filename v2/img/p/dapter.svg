@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <pattern id="g" width="9" height="9" patternUnits="userSpaceOnUse" x="50" y="34">
+      <path d="M9 0H0V9" fill="none" stroke="#9cc3e6" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <g transform="rotate(-6 100 100)">
+    <!-- thin stack edges: few sheets -->
+    <rect x="45" y="30" width="116" height="150" rx="4" fill="#c9d3dc"/>
+    <rect x="43" y="28" width="116" height="150" rx="4" fill="#e3e9ee"/>
+    <rect x="41" y="26" width="116" height="150" rx="4" fill="#fff" stroke="#b7c4cf" stroke-width="1.5"/>
+    <!-- grid -->
+    <rect x="46" y="31" width="106" height="140" fill="url(#g)"/>
+    <!-- red margin on the right -->
+    <line x1="138" y1="27" x2="138" y2="175" stroke="#e5484d" stroke-width="2"/>
+    <!-- staples at spine -->
+    <rect x="38" y="62" width="7" height="3" rx="1.5" fill="#8a96a3"/>
+    <rect x="38" y="136" width="7" height="3" rx="1.5" fill="#8a96a3"/>
+    <!-- a little handwriting -->
+    <path d="M58 58 q5-8 9 0 t9 0 t9 0 t9 0" fill="none" stroke="#3b5bdb" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M58 76 q5-8 9 0 t9 0 t9 0" fill="none" stroke="#3b5bdb" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+</svg>
