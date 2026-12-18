@@ -273,7 +273,7 @@ body{color:var(--ink)}
 </section>
 
 <section class="scr" id="result">
-  <img src="img/alma_jump.png" alt="">
+  <img id="rImg" src="img/alma_jump.png" alt="">
   <h1 id="rT">Урок пройден!</h1>
   <p id="rS"></p>
   <div class="stats">
@@ -1423,6 +1423,8 @@ let LS=null;
 function startLesson(id,g){ LS={id,g,steps:L[id].slice(),i:0,mist:0,checks:0,redo:[],fixed:0,rd:false}; show('lesson'); next(); }
 function askExit(){ sfx.tap(); $('dlg').classList.add('on'); }
 function setBar(){ $('lBar').firstElementChild.style.width=(LS.i/LS.steps.length*100)+'%'; }
+const OK_FACES=['happy','wink','clap','heart','yes','stars','peace','thumbs','ok'], END_FACES=['jump','trophy','confetti','dance','star','medal'], _lastFace={};
+function pickFace(arr,key){ let f; do{ f=arr[Math.floor(Math.random()*arr.length)]; }while(arr.length>1&&f===_lastFace[key]); _lastFace[key]=f; return f; }
 function foot(state,title,sub,face){ const f=$('lFoot'); f.className=state||''; $('fbT').textContent=title||''; $('fbS').innerHTML=sub||''; if(face) $('fbI').src='img/alma_'+face+'.png'; }
 function btn(text,dis,cls,fn){ const b=$('lBtn'); b.textContent=text; b.disabled=!!dis; b.className='btn'+(cls?' '+cls:''); b.onclick=()=>{ sfx.tap(); fn(); }; }
 function next(){
@@ -1441,7 +1443,7 @@ function whoHtml(s){ const alma=s.who==='alma';
 function say(s,B){ B.innerHTML=whoHtml(s); play(s.a,s.who==='alma'); btn('Понятно 👍',0,'',adv); }
 function read(s,B){ B.innerHTML=`<div class="qt">Прочитай сообщение</div><div class="card" style="background:#eaf6ff;border-color:#bfe3fa"><div class="nm" style="font-weight:900;color:var(--sky);margin-bottom:2cqw">${s.title}</div><div class="kk" style="line-height:1.4">${glossKk(s.kk)}</div><details style="margin-top:3cqw;color:var(--mut);font-size:3.8cqw"><summary>Показать перевод</summary>${s.ru}</details></div>`; btn('Прочитала 👍',0,'',adv); }
 function card(s,B){ B.innerHTML=`<div class="card"><div class="ic">${ico(s.ic||'',1)}</div><span class="new">${s.title||'Новое'}</span>${s.pairs.map(([k,r])=>`<div class="pair"><b>${k}</b><span>— ${r}</span></div>`).join('')}${s.note?`<div class="note">💡 ${s.note}</div>`:''}</div>`; btn('Понятно 👍',0,'',adv); }
-function judge(ok,correctTxt,why){ const st=LS.steps[LS.i]; if(!st._retry) LS.checks++; if(!ok) LS.redo.push(st); else if(st._retry) LS.fixed++; if(ok){ sfx.ok(); foot('ok',['Верно! 🎉','Отлично!','Молодец!','Так держать!'][LS.i%4],'', 'happy'); btn('Дальше',0,'ok',adv); }
+function judge(ok,correctTxt,why){ const st=LS.steps[LS.i]; if(!st._retry) LS.checks++; if(!ok) LS.redo.push(st); else if(st._retry) LS.fixed++; if(ok){ sfx.ok(); foot('ok',['Верно! 🎉','Отлично!','Молодец!','Так держать!','Керемет! 🌟','Жарайсың! 💪'][LS.i%6],'', pickFace(OK_FACES,'ok')); btn('Дальше',0,'ok',adv); }
   else { if(!st._retry) LS.mist++; sfx.bad(); foot('bad','Не совсем…',(why?why+'<br>':'')+'Правильно: <b>'+correctTxt+'</b>','think'); btn('Понятно',0,'bad',adv); } }
 function choiceUI(s,B,head,grid,render){
   B.innerHTML=head+`<div class="opts${grid?' grid':''}"></div>`; const box=B.querySelector('.opts'); let sel=-1;
@@ -1480,7 +1482,7 @@ function finish(){
   $('rStar').textContent='+'+(firstTime?earn:0); $('rAcc').textContent=acc+'%'; $('rDay').textContent='🔥 '+ST.streak; $('rDayS').textContent=newDay?'+1 день!':'дней подряд';
   const [mt,ml]=LS.id.split('-').map(Number), mi=(mt-1)*10+ml-1, M=MAQAL[mi];
   $('rMq').innerHTML=M?`<small>${M[2]?'✍️ '+M[2]:'📜 Мақал'}</small><b>${M[0]}</b><button class="spk" onclick="play('mq_${mi+1}')">🔊</button><p>${M[1]}</p>`:''; $('rMq').style.display=M?'':'none'; if(M) setTimeout(()=>play('mq_'+(mi+1)),900);
-  show('result'); confetti();
+  $('rImg').src='img/alma_'+pickFace(END_FACES,'end')+'.png'; show('result'); confetti();
   $('rNext').onclick=()=>{ sfx.tap(); openMap(); };
 }
 function confetti(){ const C=['#ffc83a','#2aa3e0','#ef5a4c','#58b947']; for(let i=0;i<50;i++){ const d=document.createElement('i'); d.className='conf'; d.style.left=Math.random()*100+'%'; d.style.background=C[i%4]; d.style.animationDuration=(2+Math.random()*2)+'s'; d.style.animationDelay=Math.random()*.6+'s'; $('app').appendChild(d); setTimeout(()=>d.remove(),5000);} }
