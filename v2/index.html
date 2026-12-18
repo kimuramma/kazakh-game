@@ -865,12 +865,12 @@ const T5=['Таң, түс, кеш','Сағат неше?','Таңертең','М
 L['5-1']=[
  {t:'say',who:'gma',kk:'Қайырлы таң, Алма!',ru:'Доброе утро, Алма!',a:'t5_gma_qairly_tan'},
  {t:'say',who:'alma',f:'happy',kk:'Қайырлы таң, әже!',ru:'Доброе утро, бабушка!',a:'t5_alma_qairly_tan'},
- {t:'card',ic:'🌅',pairs:[['Таңертең','утром'],['Түсте','днём']]},
- {t:'card',ic:'🌙',pairs:[['Кешке','вечером'],['Түнде','ночью']]},
- {t:'pic',q:'Где <b>түнде</b>?',o:[['🌅','таңертең'],['☀️','түсте'],['🌆','кешке'],['🌙','түнде']],ok:3},
+ {t:'card',ic:'tod:tan',pairs:[['Таңертең','утром'],['Түсте','днём']]},
+ {t:'card',ic:'tod:tun',pairs:[['Кешке','вечером'],['Түнде','ночью']]},
+ {t:'pic',q:'Где <b>түнде</b>?',o:[['tod:tan','таңертең'],['tod:tus','түсте'],['tod:kesh','кешке'],['tod:tun','түнде']],ok:3},
  {t:'card',ic:'👋',pairs:[['Қайырлы таң!','доброе утро!'],['Қайырлы кеш!','добрый вечер!'],['Қайырлы түн!','спокойной ночи!']]},
  {t:'choice',q:'Вечер. Көрші апай пришла в гости. Что ей скажешь?',o:['Қайырлы кеш!','Қайырлы таң!','Қайырлы түн!'],ok:0,why:['','Қайырлы таң — это утром','Қайырлы түн — это перед сном']},
- {t:'pic',q:'Где <b>таңертең</b>?',o:[['🌙','түнде'],['🌅','таңертең'],['🌆','кешке'],['☀️','түсте']],ok:1},
+ {t:'pic',q:'Где <b>таңертең</b>?',o:[['tod:tun','түнде'],['tod:tan','таңертең'],['tod:kesh','кешке'],['tod:tus','түсте']],ok:1},
  {t:'build',q:'Скажи маме перед сном: «Спокойной ночи, мамочка!»',tiles:['түн,','Қайырлы','анашым!','таң,'],ans:['Қайырлы','түн,','анашым!']},
  {t:'type',q:'Напиши по-казахски: <b>утром</b>',ans:['таңертең'],hint:'Буква «ң» — на панели'}];
 L['5-2']=[
@@ -945,7 +945,7 @@ L['5-7']=[
 L['5-8']=[
  {t:'say',who:'alma',f:'happy',kk:'Повторим мой день! 💪',ru:'Без новых слов.'},
  {t:'listen',q:'🎧 Который час?',a:'t5_mom_sagat_segiz',o:['8','7','10'],ok:0},
- {t:'pic',q:'Где <b>кешке</b>?',o:[['☀️','түсте'],['🌆','кешке'],['🌅','таңертең'],['🌙','түнде']],ok:1},
+ {t:'pic',q:'Где <b>кешке</b>?',o:[['tod:tus','түсте'],['tod:kesh','кешке'],['tod:tan','таңертең'],['tod:tun','түнде']],ok:1},
  {t:'choice',q:'Мектеп → … (в школу)',o:['мектепке','мектепте','мектепқа'],ok:0,why:['','«Мектепте» — это «в школе» (где?)','']},
  {t:'choice',q:'Ол шай …',o:['ішеді','ішемін','ішесің'],ok:0},
  {t:'listen',q:'🎧 Что ответила Алма Банану?',a:'t5_alma_barasyn_iya',o:['Да, иду в школу','Нет, я дома','Сегодня суббота'],ok:0},
@@ -979,7 +979,16 @@ const PIMG={'🍞':'bread','🥛':'milk','🧈':'butter','🧀':'cheese','🥚':
 function clkSvg(h,big){ const W=big?'24cqw':'20cqw'; const a=(h%12)*30*Math.PI/180, hx=50+22*Math.sin(a), hy=50-22*Math.cos(a);
   let t=''; for(let i=0;i<12;i++){ const b=i*30*Math.PI/180; t+=`<circle cx="${50+36*Math.sin(b)}" cy="${50-36*Math.cos(b)}" r="${i%3?1.8:3}" fill="#36327A"/>`; }
   return `<svg viewBox="0 0 100 100" style="width:${W};height:${W};display:block;margin:0 auto"><circle cx="50" cy="50" r="44" fill="#fff" stroke="#9896DE" stroke-width="6"/>${t}<line x1="50" y1="50" x2="50" y2="20" stroke="#DE8DB2" stroke-width="4" stroke-linecap="round"/><line x1="50" y1="50" x2="${hx}" y2="${hy}" stroke="#36327A" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="50" r="4" fill="#36327A"/></svg>`; }
-function ico(e,big){ if(e&&e.startsWith('clk:')) return clkSvg(+e.slice(4),big); if(e&&e.startsWith('cat:')) return catSvg(e.slice(4)); if(e&&e.startsWith('pos:')) return posSvg(e.slice(4),0); if(e&&e[0]==='#') return `<span style="display:block;margin:0 auto;width:${big?'24cqw':'18cqw'};height:${big?'24cqw':'18cqw'};border-radius:50%;background:${e};box-shadow:inset 0 -1.2cqw 0 rgba(0,0,0,.15)"></span>`; if(e==='apa') return `<img src="img/pear_av.jpg" alt="" style="height:20cqw;border-radius:50%;display:block;margin:0 auto">`; if(e==='nb') return `<img src="img/nb_av.jpg" alt="" style="height:20cqw;border-radius:50%;display:block;margin:0 auto">`; const f=PIMG[e]; return f?`<img src="img/p/${f}.png" alt="" style="height:${big?'26cqw':'20cqw'};width:auto;max-width:100%;object-fit:contain;display:block;margin:0 auto">`:e; }
+function todSvg(k,big){ const W=big?'26cqw':'22cqw';
+  const sky={tan:['#ffd9a8','#bfe3ff'],tus:['#7cc8ff','#cdeeff'],kesh:['#ff8a4c','#ffc46b'],tun:['#1b2350','#3b3f8f']}[k];
+  let b=`<defs><linearGradient id="g${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[1]}"/><stop offset="1" stop-color="${sky[0]}"/></linearGradient></defs><rect x="0" y="0" width="100" height="100" rx="22" fill="url(#g${k})"/>`;
+  const hill=c=>`<path d="M0 78 Q30 64 55 74 T100 70 V100 H0Z" fill="${c}"/>`;
+  if(k==='tan') b+=`<circle cx="50" cy="78" r="18" fill="#ffb627"/>`+hill('#8fd16a')+`<g stroke="#ffb627" stroke-width="4" stroke-linecap="round"><line x1="50" y1="48" x2="50" y2="40"/><line x1="28" y1="58" x2="22" y2="52"/><line x1="72" y1="58" x2="78" y2="52"/></g>`;
+  if(k==='tus') b+=`<circle cx="50" cy="34" r="16" fill="#ffd23f"/><g stroke="#ffd23f" stroke-width="4" stroke-linecap="round"><line x1="50" y1="8" x2="50" y2="13"/><line x1="50" y1="55" x2="50" y2="60"/><line x1="24" y1="34" x2="29" y2="34"/><line x1="71" y1="34" x2="76" y2="34"/><line x1="32" y1="16" x2="35" y2="19"/><line x1="65" y1="49" x2="68" y2="52"/><line x1="68" y1="16" x2="65" y2="19"/><line x1="35" y1="49" x2="32" y2="52"/></g>`+hill('#6cc24a');
+  if(k==='kesh') b+=`<circle cx="50" cy="74" r="20" fill="#ff5e3a"/>`+hill('#7a5a8c');
+  if(k==='tun') b+=`<path d="M60 22 a18 18 0 1 0 14 30 a14 14 0 1 1 -14 -30z" fill="#ffe680"/>`+[[20,22],[32,40],[18,58],[80,20],[86,46],[44,14]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2" fill="#fff"/>`).join('')+hill('#2c3470');
+  return `<svg viewBox="0 0 100 100" style="width:${W};height:${W};display:block;margin:0 auto">${b}</svg>`; }
+function ico(e,big){ if(e&&e.startsWith('tod:')) return todSvg(e.slice(4),big); if(e&&e.startsWith('clk:')) return clkSvg(+e.slice(4),big); if(e&&e.startsWith('cat:')) return catSvg(e.slice(4)); if(e&&e.startsWith('pos:')) return posSvg(e.slice(4),0); if(e&&e[0]==='#') return `<span style="display:block;margin:0 auto;width:${big?'24cqw':'18cqw'};height:${big?'24cqw':'18cqw'};border-radius:50%;background:${e};box-shadow:inset 0 -1.2cqw 0 rgba(0,0,0,.15)"></span>`; if(e==='apa') return `<img src="img/pear_av.jpg" alt="" style="height:20cqw;border-radius:50%;display:block;margin:0 auto">`; if(e==='nb') return `<img src="img/nb_av.jpg" alt="" style="height:20cqw;border-radius:50%;display:block;margin:0 auto">`; const f=PIMG[e]; return f?`<img src="img/p/${f}.png" alt="" style="height:${big?'26cqw':'20cqw'};width:auto;max-width:100%;object-fit:contain;display:block;margin:0 auto">`:e; }
 
 /* ===== hints (tap a word) ===== */
 const RU2KK=[['меня зовут','менің атым'],['как тебя зовут','атың кім'],['а ты как','өзің қалайсың'],['а вы как','өзіңіз қалайсыз'],['а ты откуда','өзің қайдансың'],['как вы','сіз қалайсыз'],['я из алматы','мен алматыданмын'],['мне семь лет','мен жеті жастамын'],['где кот','мысық қайда'],['это кот','бұл мысық'],['дерево зелёное','ағаш жасыл'],['кот','мысық'],['собака','ит'],['дерево','ағаш'],['зелёное','жасыл'],['это','бұл'],['дайте, пожалуйста','беріңізші'],['дайте пожалуйста','беріңізші'],['сливочное масло','сары май'],['сколько стоит','қанша тұрады'],['мне нужно','маған керек'],
