@@ -820,7 +820,7 @@ L['4-7']=[
  {t:'say',who:'alma',f:'happy',kk:'Мырза табылды! 🎉',ru:'Мырза нашёлся!',a:'t4_alma_tabyldy'}];
 L['4-8']=[
  {t:'say',who:'alma',f:'happy',kk:'Повторим всё про дом! 💪',ru:'Без новых слов.'},
- {t:'pic',q:'Где <b>үстел</b>?',o:[['🛏️','кереует'],['📺','теледидар'],['🪑','үстел'],['🚪','есік']],ok:2},
+ {t:'pic',q:'Где <b>үстел</b>?',o:[['🛏️','кереует'],['🪑','орындық'],['pos:table','үстел'],['🚪','есік']],ok:2},
  {t:'choice',q:'«Ас үй» — это…',o:['кухня','ванная','спальня'],ok:0},
  {t:'choice',q:'Кереует → … (на кровати)',o:['кереуетде','кереуетте'],ok:1,why:['После «т» → -те','']},
  {t:'listen',q:'🎧 Где мама?',a:'t4_mom_asuidemin',o:['на кухне','в гостиной','в спальне'],ok:0},
@@ -895,12 +895,13 @@ document.addEventListener('click',e=>{ const h=e.target.closest('.hw'); const ti
   clearTimeout(tip._t); tip._t=setTimeout(()=>tip.classList.remove('on'),2200); });
 
 /* ===== position pictures (ball + table) ===== */
-function posSvg(k,big){ const W=big?'100%':'34cqw';
+function posSvg(k,big){ const W=big?'100%':(k==='table'?'26cqw':'34cqw');
   const ball=(cx,cy,r)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#ef5a4c"/><circle cx="${cx-r*.35}" cy="${cy-r*.35}" r="${r*.3}" fill="#fff" opacity=".55"/>`;
   const table=`<rect x="18" y="34" width="64" height="7" rx="2" fill="#c08a58"/><rect x="18" y="34" width="64" height="2.5" rx="1.2" fill="#d9a877"/><rect x="23" y="41" width="5" height="29" fill="#a8743f"/><rect x="72" y="41" width="5" height="29" fill="#a8743f"/>`;
   const floor=`<rect x="4" y="70" width="92" height="2" rx="1" fill="#d8d2a6"/>`;
   let body='';
-  if(k==='ustinde') body=floor+table+ball(50,25,9);
+  if(k==='table') body=floor+table;
+  else if(k==='ustinde') body=floor+table+ball(50,25,9);
   else if(k==='astynda') body=floor+table+ball(50,61,9);
   else if(k==='janynda') body=floor+table+ball(89,61,8);
   else if(k==='artynda') body=floor+ball(50,44,10)+`<rect x="26" y="42" width="48" height="28" rx="2" fill="#c08a58"/><rect x="26" y="42" width="48" height="3" fill="#d9a877"/>`;
