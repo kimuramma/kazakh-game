@@ -252,6 +252,7 @@ body{color:var(--ink)}
 .pill.drp{margin-left:auto;padding:2.4cqw 3.4cqw}
 #hud .pill.r{margin-left:0}
 #hud .pill.drp{margin-left:auto}
+.pill.drp[style*="none"]+.pill.r2{margin-left:auto}
 
 .pill.mnb{padding:2.4cqw 3.6cqw;font-size:5cqw}
 #menu{position:absolute;inset:0;background:rgba(20,20,50,.45);display:none;z-index:30}
@@ -318,7 +319,7 @@ body{color:var(--ink)}
   <div id="mScroll"><div id="mImg"><canvas id="fxc"></canvas></div></div>
   <div id="hud">
     <button class="pill mnb" onclick="openMenu()" aria-label="Мәзір">☰</button><div class="pill"><div class="av"></div><div>A1<small id="hudL">0 / 100 сабақ</small></div></div>
-    <button class="pill r drp" onclick="dropInfo()">💧 <span id="hudW">3</span></button><div class="pill r2">🔥 <span id="hudD">0</span></div><div class="pill r streak" style="display:none">⭐ <span id="hudS">0</span></div>
+    <button class="pill r drp" onclick="dropInfo()" style="display:none">💧 <span id="hudW">3</span></button><div class="pill r2">🔥 <span id="hudD">0</span></div><div class="pill r streak" style="display:none">⭐ <span id="hudS">0</span></div>
   </div>
   <div id="hint">← картаны жылжыт →</div>
   <div id="sheet" onclick="if(event.target===this)closeSheet()"><div class="sh">
@@ -644,8 +645,8 @@ function streakNow(){ const y=new Date(); y.setDate(y.getDate()-1); return (ST.l
 function bumpStreak(){ const t=dayKey(); if(ST.last===t) return false; const y=new Date(); y.setDate(y.getDate()-1); ST.streak=(ST.last===dayKey(y))?ST.streak+1:1; ST.last=t; return true; }
 
 /* ===== капли: 3 новых урока в день бесплатно ===== */
-const DROPS_PER_DAY=3;
-function dropsLeft(){ if(store.get('dev',false)) return 99; const d=store.get('drops',{day:'',used:0}); return d.day===dayKey()?Math.max(0,DROPS_PER_DAY-d.used):DROPS_PER_DAY; }
+const DROPS_PER_DAY=3, DROPS_ON=false; // капли временно выключены (для проверки)
+function dropsLeft(){ if(!DROPS_ON||store.get('dev',false)) return 99; const d=store.get('drops',{day:'',used:0}); return d.day===dayKey()?Math.max(0,DROPS_PER_DAY-d.used):DROPS_PER_DAY; }
 function useDrop(){ const t=dayKey(); const d=store.get('drops',{day:'',used:0}); store.set('drops',d.day===t?{day:t,used:d.used+1}:{day:t,used:1}); }
 function dropInfo(){ try{sfx.tap()}catch(e){} const n=dropsLeft(); $('dwT').textContent=n>0?('Бүгін қалды: '+n+' 💧'):'Бүгінгі тамшылар бітті 💧';
   $('dwS').textContent=n>0?'Бір тамшы = бір жаңа сабақ. Күн сайын — 3 жаңа тамшы. Өткен сабақтарды тегін қайтала!':'Жаңа 3 тамшы ертең болады. Ал өткен сабақтарды тегін қайталауға болады — қайтала, ертең жеңілірек болады! 💪';
@@ -768,7 +769,7 @@ function openSheet(ti){
   names.forEach((nm,k)=>{ const g=ti*10+k, id=(ti+1)+'-'+(k+1), has=!!L[id];
     const st=g<ST.done?'done':g===ST.done?'next':'';
     const b=document.createElement('button'); b.className='les '+st+(has?'':' soon');
-    b.innerHTML=`<span class="n">${g<ST.done?'✓':k+1}</span><span>${nm}<small>${has?(st==='next'?'Сабақты бастау · 💧 1':st==='done'?'Өтілді · қайталау':'Жабық'):'Жақында'}</small></span><span class="go">${st==='next'&&has?'▶':''}</span>`;
+    b.innerHTML=`<span class="n">${g<ST.done?'✓':k+1}</span><span>${nm}<small>${has?(st==='next'?(DROPS_ON?'Сабақты бастау · 💧 1':'Сабақты бастау'):st==='done'?'Өтілді · қайталау':'Жабық'):'Жақында'}</small></span><span class="go">${st==='next'&&has?'▶':''}</span>`;
     b.onclick=()=>{ sfx.tap(); if(!has){toast('Бұл сабақ әзірленіп жатыр 🛠️');return} if(g>ST.done){toast('Алдымен алдыңғы сабақты өт');return} if(g===ST.done&&dropsLeft()<=0){closeSheet();dropInfo();return} closeSheet(); startLesson(id,g); };
     box.appendChild(b); });
   $('sheet').classList.add('on');

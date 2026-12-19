@@ -77,5 +77,6 @@
 "'Режим теста выключен'": "'Тест режимі өшірілді'",
 ">Как тебя зовут?<": ">Атың кім?<",
 ">Сохранить<": ">Сақтау<",
-"placeholder=\"Твоё имя\" onkeydown=\"if(event.key==='Enter')saveName2()\"": "placeholder=\"Атың\" onkeydown=\"if(event.key==='Enter')saveName2()\""
+"placeholder=\"Твоё имя\" onkeydown=\"if(event.key==='Enter')saveName2()\"": "placeholder=\"Атың\" onkeydown=\"if(event.key==='Enter')saveName2()\"",
+"'Начать урок'": "'Сабақты бастау'"
 }
