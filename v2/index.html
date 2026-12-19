@@ -256,7 +256,7 @@ body{color:var(--ink)}
 .pill.mnb{padding:2.4cqw 3.6cqw;font-size:5cqw}
 #menu{position:absolute;inset:0;background:rgba(20,20,50,.45);display:none;z-index:30}
 #menu.on{display:block}
-#menu .pan{position:absolute;left:0;top:0;bottom:0;width:72%;background:var(--yel);padding:6cqw 4cqw;box-shadow:2cqw 0 6cqw rgba(0,0,0,.2);animation:slin .25s ease-out}
+#menu .pan{position:absolute;left:0;top:0;bottom:0;width:72%;background:var(--mbg,#B9E3A8);padding:6cqw 4cqw;box-shadow:2cqw 0 6cqw rgba(0,0,0,.2);animation:slin .25s ease-out}
 @keyframes slin{from{transform:translateX(-100%)}to{transform:none}}
 #menu .mh{display:flex;align-items:center;gap:3cqw;margin-bottom:5cqw}
 #menu .mh .av{width:14cqw;height:14cqw;border-radius:50%;background:var(--pinkL) url(img/alma_happy.png) center 40%/86% no-repeat;border:.6cqw solid #fff;flex:none}
@@ -264,6 +264,7 @@ body{color:var(--ink)}
 #menu .mh small{display:block;font-size:3.2cqw;color:var(--mut);font-weight:800}
 #menu .mi{display:flex;align-items:center;gap:3cqw;width:100%;background:#fff;border-radius:4cqw;padding:3.4cqw 3.6cqw;margin-bottom:2.6cqw;font-weight:900;font-size:4.2cqw;color:var(--lavT);box-shadow:0 1cqw 0 var(--lav);text-align:left}
 #menu .mi span{font-size:5.4cqw}
+#menu .mi.pro{background:linear-gradient(90deg,#fff3c4,#ffe08a)}
 #menu .mi em{margin-left:auto;font-style:normal;font-size:3.6cqw;color:var(--mut)}
 #menu .mv{position:absolute;bottom:5cqw;left:4cqw;font-size:3cqw;color:var(--mut);font-weight:800}
 .dlgW{position:absolute;inset:0;background:rgba(10,25,40,.5);display:none;align-items:center;justify-content:center;z-index:40}
@@ -272,6 +273,18 @@ body{color:var(--ink)}
 .dlgW img{width:28cqw}
 .dlgW h3{margin:2cqw 0 1cqw;font-size:5.6cqw;color:var(--lavT)}
 .dlgW p{margin:0 0 4cqw;color:var(--mut);font-size:3.8cqw}
+.dlgW .btn{width:100%}
+.dlgW .lv2{margin-top:3cqw;color:var(--lavT);font-size:4.2cqw;font-weight:900;padding:2cqw}
+
+#course{background:linear-gradient(180deg,var(--lav) 0%,var(--yel) 55%)}
+#course .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:stretch;padding:10cqw 6cqw 7cqw;gap:4cqw}
+#course img{width:40cqw;align-self:center;animation:bob 3s ease-in-out infinite}
+#course h2{text-align:center;margin:0 0 3cqw;font-size:6.6cqw;color:var(--lavT)}
+#course h2 small{display:block;font-size:4cqw;color:var(--mut);margin-top:1cqw}
+.crs{display:flex;align-items:center;gap:4cqw;background:#fff;border-radius:5cqw;padding:4.5cqw 5cqw;box-shadow:0 1.4cqw 0 var(--lav);text-align:left}
+.crs span{font-size:11cqw;line-height:1}
+.crs b{font-size:5.6cqw;color:var(--lavT)}
+.crs small{display:block;font-size:3.6cqw;color:var(--mut);margin-top:.6cqw}
 </style>
 </head>
 <body>
@@ -283,6 +296,13 @@ body{color:var(--ink)}
   <div class="tag">Қазақ тілі — ойнап үйрен!</div>
   <div class="st">SHEBY STUDIO</div>
 </section>
+
+<section class="scr" id="course"><div class="in">
+  <img src="img/alma_wave.png" alt="">
+  <h2>Қай тілді үйренесің?<small>Какой язык будешь учить?</small></h2>
+  <button class="crs" onclick="chooseCourse('kk')"><span>🇰🇿</span><b>Қазақ тілі<small>Учу казахский язык</small></b></button>
+  <button class="crs" onclick="chooseCourse('ru')"><span>🇷🇺</span><b>Русский язык<small>Орыс тілін үйренемін</small></b></button>
+</div></section>
 
 <section class="scr" id="name"><div class="in">
   <div class="bubble">Сәлем! Я — Алма 🍎<small>Давай учить казахский вместе! Как тебя зовут?</small></div>
@@ -305,10 +325,12 @@ body{color:var(--ink)}
   </div></div>
   <div id="menu" onclick="if(event.target===this)closeMenu()"><div class="pan">
     <div class="mh"><div class="av"></div><div><b id="mnName">Алма</b><small id="mnProg"></small></div></div>
-    <button class="mi" onclick="closeMenu();openMaq()"><span>📜</span>Мақалдар<em id="mnMq"></em></button>
-    <button class="mi" onclick="closeMenu();dropInfo()"><span>💧</span>Капли<em id="mnDr"></em></button>
-    <button class="mi" onclick="closeMenu();toast('🔥 Дней подряд: '+streakNow())"><span>🔥</span>Дни подряд<em id="mnSt"></em></button>
-    <button class="mi" onclick="closeMenu();$('nm').value=ST.name;$('nmGo').disabled=!ST.name;show('name')"><span>✏️</span>Изменить имя</button>
+    <button class="mi" id="mnMqB" onclick="closeMenu();openMaq()"><span>📜</span>Мақалдар<em id="mnMq"></em></button>
+    <button class="mi pro" onclick="closeMenu();openPro()"><span>👑</span>Подписка Premium<em>скоро</em></button>
+    <button class="mi" onclick="switchCourse()"><span>🌐</span>Сменить язык</button>
+    <button class="mi" onclick="closeMenu();openSet()"><span>⚙️</span>Настройки</button>
+    <button class="mi" onclick="closeMenu();toast('Политика конфиденциальности — скоро')"><span>🔒</span>Конфиденциальность</button>
+    <button class="mi" onclick="closeMenu();toast('Напишите нам — скоро')"><span>✉️</span>Написать нам</button>
     <div class="mv">Алма · A1</div>
   </div></div>
 </section>
@@ -344,7 +366,9 @@ body{color:var(--ink)}
 <div id="dlgW" class="dlgW" onclick="if(event.target===this)this.classList.remove('on')"><div class="c">
   <img id="dwI" src="img/alma_think.png" alt="">
   <h3 id="dwT"></h3><p id="dwS"></p>
-  <button class="btn" onclick="$('dlgW').classList.remove('on')">Хорошо</button>
+  <div id="dwMore"><button class="btn sun" onclick="toast('▶ Реклама — скоро')">▶ Посмотреть рекламу · +1 💧</button>
+  <button class="btn" style="margin-top:3cqw" onclick="openPro()">👑 Premium — без ограничений</button></div>
+  <button class="lv2" onclick="$('dlgW').classList.remove('on')">Хорошо</button>
 </div></div>
 <div id="dlg"><div class="c">
   <img src="img/alma_think.png" alt="">
@@ -356,7 +380,9 @@ body{color:var(--ink)}
 </div></div>
 <script>
 const $=id=>document.getElementById(id);
-const store={get(k,d){try{const v=localStorage.getItem('v2_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('v2_'+k,JSON.stringify(v))}catch(e){}}};
+const IS_RU=/ru\.html$/.test(location.pathname), PFX=IS_RU?'v2r_':'v2_', GLOB=['name','dev','drops'], SK=k=>(GLOB.includes(k)?'v2_':PFX)+k;
+const store={get(k,d){try{const v=localStorage.getItem(SK(k));return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(SK(k),JSON.stringify(v))}catch(e){}}};
+(function(){ let c=null; try{c=localStorage.getItem('alma_course')}catch(e){} if(c==='ru'&&!IS_RU) location.replace('ru.html'); else if(c==='kk'&&IS_RU) location.replace('index.html'); })();
 let AC; function tone(f,d=.08,v=.05,t='sine'){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.stop(AC.currentTime+d)}catch(e){}}
 const sfx={tap:()=>tone(620,.05,.04),ok:()=>{tone(880,.1);setTimeout(()=>tone(1175,.14),90)},bad:()=>tone(200,.2,.05,'triangle'),win:()=>[523,659,784,1046].forEach((f,i)=>setTimeout(()=>tone(f,.18,.06),i*110))};
 function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id))}
@@ -1700,10 +1726,12 @@ function dropsLeft(){ if(store.get('dev',false)) return 99; const d=store.get('d
 function useDrop(){ const t=dayKey(); const d=store.get('drops',{day:'',used:0}); store.set('drops',d.day===t?{day:t,used:d.used+1}:{day:t,used:1}); }
 function dropInfo(){ try{sfx.tap()}catch(e){} const n=dropsLeft(); $('dwT').textContent=n>0?('Сегодня осталось '+n+' 💧'):'Капли на сегодня закончились 💧';
   $('dwS').textContent=n>0?'Одна капля = один новый урок. Каждый день — 3 новые капли. Пройденные уроки повторяй бесплатно!':'Новые 3 капли будут завтра. А пройденные уроки можно повторять бесплатно — повтори, и завтра будет легче! 💪';
-  $('dwI').src='img/alma_'+(n>0?'wink':'think')+'.png'; $('dlgW').classList.add('on'); }
+  $('dwI').src='img/alma_'+(n>0?'wink':'think')+'.png'; $('dwMore').style.display=n>0?'none':''; $('dlgW').classList.add('on'); }
 
 /* ===== splash / name ===== */
-setTimeout(()=>{ ST.name?openMap():show('name'); },2000);
+function chooseCourse(c){ try{sfx.tap()}catch(e){} try{localStorage.setItem('alma_course',c)}catch(e){} if(c==='ru'&&!IS_RU){location.replace('ru.html');return} if(c==='kk'&&IS_RU){location.replace('index.html');return} ST.name?openMap():show('name'); }
+function switchCourse(){ try{localStorage.removeItem('alma_course')}catch(e){} closeMenu(); show('course'); }
+setTimeout(()=>{ let c=null; try{c=localStorage.getItem('alma_course')}catch(e){} if(!c){ show('course'); return; } ST.name?openMap():show('name'); },2000);
 function saveName(){ ST.name=$('nm').value.trim(); save(); sfx.ok(); openMap(true); }
 
 /* ===== living map (canvas) ===== */
@@ -1873,7 +1901,7 @@ function build(s,B){
 }
 function norm(t){ return t.toLowerCase().replace(/[.!?,«»"]/g,'').replace(/\s+/g,' ').trim(); }
 function type(s,B){
-  B.innerHTML=`<div class="qt">${glossRu(s.q)}</div><input class="tin" id="tin" autocomplete="off" autocapitalize="off" placeholder="Напиши здесь"><div class="keys">${'әғқңөұүһі'.split('').map(c=>`<button>${c}</button>`).join('')}</div>${s.hint?`<div class="note" style="margin-top:4cqw">💡 ${s.hint}</div>`:''}`;
+  B.innerHTML=`<div class="qt">${glossRu(s.q)}</div><input class="tin" id="tin" autocomplete="off" autocapitalize="off" placeholder="Напиши здесь"><div class="keys">${(IS_RU?'':'әғқңөұүһі').split('').map(c=>`<button>${c}</button>`).join('')}</div>${s.hint?`<div class="note" style="margin-top:4cqw">💡 ${s.hint}</div>`:''}`;
   const inp=$('tin'); B.querySelectorAll('.keys button').forEach(k=>k.onclick=()=>{ sfx.tap(); inp.value+=k.textContent; inp.focus(); inp.oninput(); });
   inp.oninput=()=>btn('Проверить',!inp.value.trim(),'',()=>{ inp.blur(); judge(s.ans.map(norm).includes(norm(inp.value)),s.ans[0]); });
   inp.oninput(); inp.onkeydown=e=>{ if(e.key==='Enter'&&inp.value.trim()) $('lBtn').click(); };
@@ -1891,10 +1919,12 @@ function finish(){
   $('rImg').src='img/alma_'+pickFace(END_FACES,'end')+'.png'; show('result'); confetti();
   $('rNext').onclick=()=>{ sfx.tap(); openMap(); };
 }
-function openMenu(){ try{sfx.tap()}catch(e){} $('mnName').textContent=ST.name||'Алма'; $('mnProg').textContent=ST.done+' / 100 уроков · ⭐ '+ST.stars;
-  $('mnMq').textContent=Math.min(ST.done,MAQAL.length)+' / '+MAQAL.length; const d=dropsLeft(); $('mnDr').textContent=d>9?'∞':d+' / 3'; $('mnSt').textContent=streakNow();
+function openMenu(){ try{sfx.tap()}catch(e){} if(IS_RU) $('mnMqB').style.display='none'; $('mnName').textContent=ST.name||'Алма'; $('mnProg').textContent=ST.done+' / 100 уроков · ⭐ '+ST.stars;
+  $('mnMq').textContent=Math.min(ST.done,MAQAL.length)+' / '+MAQAL.length; 
   $('menu').classList.add('on'); }
 function closeMenu(){ $('menu').classList.remove('on'); }
+function openPro(){ toast('👑 Premium — скоро: без ограничений по каплям'); }
+function openSet(){ $('nm').value=ST.name; $('nmGo').disabled=!ST.name; show('name'); }
 function openMaq(){ try{sfx.tap()}catch(e){}
   const n=Math.min(ST.done,MAQAL.length); $('maqS').textContent='Собрано '+n+' из '+MAQAL.length;
   $('maqList').innerHTML=MAQAL.map((M,i)=>{ const t=Math.floor(i/10), l=i%10+1;
