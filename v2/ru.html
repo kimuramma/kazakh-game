@@ -258,7 +258,9 @@ body{color:var(--ink)}
 #menu.on{display:block}
 #menu .pan{position:absolute;left:0;top:0;bottom:0;width:72%;background:var(--mbg,#B9E3A8);padding:6cqw 4cqw;box-shadow:2cqw 0 6cqw rgba(0,0,0,.2);animation:slin .25s ease-out}
 @keyframes slin{from{transform:translateX(-100%)}to{transform:none}}
-#menu .mh{display:flex;align-items:center;gap:3cqw;margin-bottom:5cqw}
+#menu .mh{display:flex;align-items:center;gap:3cqw;margin-bottom:5cqw;cursor:pointer}
+#menu .mh .ed{font-size:3.8cqw;opacity:.8}
+#dlgN .field{width:100%;box-sizing:border-box}
 #menu .mh .av{width:14cqw;height:14cqw;border-radius:50%;background:var(--pinkL) url(img/alma_happy.png) center 40%/86% no-repeat;border:.6cqw solid #fff;flex:none}
 #menu .mh b{display:block;font-size:5.4cqw;color:var(--lavT)}
 #menu .mh small{display:block;font-size:3.2cqw;color:var(--mut);font-weight:800}
@@ -324,7 +326,7 @@ body{color:var(--ink)}
     <div id="lessons"></div>
   </div></div>
   <div id="menu" onclick="if(event.target===this)closeMenu()"><div class="pan">
-    <div class="mh"><div class="av"></div><div><b id="mnName">Алма</b><small id="mnProg"></small></div></div>
+    <div class="mh" onclick="editName()"><div class="av"></div><div><b><span id="mnName">Алма</span> <span class="ed">✏️</span></b><small id="mnProg"></small></div></div>
     <button class="mi" id="mnMqB" onclick="closeMenu();openMaq()"><span>📜</span>Мақалдар<em id="mnMq"></em></button>
     <button class="mi pro" onclick="closeMenu();openPro()"><span>👑</span>Premium жазылым<em>жақында</em></button>
     <button class="mi" onclick="switchCourse()"><span>🌐</span>Тілді ауыстыру</button>
@@ -363,6 +365,12 @@ body{color:var(--ink)}
 </section>
 
 <div id="tip"></div>
+<div id="dlgN" class="dlgW" onclick="if(event.target===this)this.classList.remove('on')"><div class="c">
+  <img src="img/alma_wave.png" alt="">
+  <h3>Атың кім?</h3>
+  <input class="field" id="nm2" maxlength="20" placeholder="Атың" onkeydown="if(event.key==='Enter')saveName2()">
+  <button class="btn" style="margin-top:4cqw" onclick="saveName2()">Сақтау</button>
+</div></div>
 <div id="dlgW" class="dlgW" onclick="if(event.target===this)this.classList.remove('on')"><div class="c">
   <img id="dwI" src="img/alma_think.png" alt="">
   <h3 id="dwT"></h3><p id="dwS"></p>
@@ -842,6 +850,8 @@ function openPro(){ toast('👑 Premium — жақында: тамшылар ш�
 function openSet(){ $('nm').value=ST.name; $('nmGo').disabled=!ST.name; show('name'); }
 let _devN=0,_devT=0;
 function devTap(){ const t=Date.now(); if(t-_devT>1500) _devN=0; _devT=t; _devN++; if(_devN>=7){ _devN=0; const on=!store.get('dev',false); store.set('dev',on); toast(on?'🧪 Тест режимі: тамшылар шексіз':'Тест режимі өшірілді'); try{openMap()}catch(e){} } }
+function editName(){ try{sfx.tap()}catch(e){} $('nm2').value=ST.name||''; $('dlgN').classList.add('on'); setTimeout(()=>$('nm2').focus(),100); }
+function saveName2(){ const v=$('nm2').value.trim(); if(!v){ $('nm2').focus(); return; } ST.name=v; save(); $('dlgN').classList.remove('on'); $('mnName').textContent=v; try{sfx.ok()}catch(e){} toast('✅ '+v); }
 function openMaq(){ try{sfx.tap()}catch(e){}
   const n=Math.min(ST.done,MAQAL.length); $('maqS').textContent='Собрано '+n+' из '+MAQAL.length;
   $('maqList').innerHTML=MAQAL.map((M,i)=>{ const t=Math.floor(i/10), l=i%10+1;
