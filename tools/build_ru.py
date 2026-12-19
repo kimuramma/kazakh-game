@@ -56,6 +56,7 @@ s = replace_const(s, 'PH', json.dumps(g['phrases'], ensure_ascii=False))
 s = replace_const(s, 'RUW', json.dumps(g['words'], ensure_ascii=False))
 s = replace_const(s, 'NUMKK', json.dumps(g['numbers'], ensure_ascii=False))
 s = replace_const(s, 'MAQAL', '[]')
+s = replace_const(s, 'STRESS', json.dumps(g.get('stress',{}), ensure_ascii=False))
 k = s.index('const PIMG='); s = s[:k] + data + s[k:]
 # names array for topics without data yet
 for n in range(2, 11):

@@ -331,7 +331,7 @@ body{color:var(--ink)}
     <button class="mi" onclick="closeMenu();openSet()"><span>⚙️</span>Баптаулар</button>
     <button class="mi" onclick="closeMenu();toast('Құпиялылық саясаты — жақында')"><span>🔒</span>Құпиялылық</button>
     <button class="mi" onclick="closeMenu();toast('Бізге жазу — жақында')"><span>✉️</span>Бізге жазу</button>
-    <div class="mv">Алма · A1</div>
+    <div class="mv" onclick="devTap()">Алма · A1</div>
   </div></div>
 </section>
 
@@ -582,16 +582,18 @@ function glossRu(html){ if(noHints()) return html;
 const PH={"до свидания": "сау болыңыз", "сколько стоит": "қанша тұрады", "что нужно": "не керек", "мне нужно": "маған керек", "сливочное масло": "сары май", "очень вкусный": "өте дәмді", "две тысячи": "екі мың", "в холодильнике": "тоңазытқышта", "в магазине": "дүкенде", "я купила": "сатып алдым"};
 function trKk(t){ const k=t.toLowerCase(); if(PH[k]) return PH[k]; return k.split(/\s+/).map(w=>KK2RU[w]||'').filter(Boolean).join(' '); }
 const NUMKK={"один": [1, "бір"], "два": [2, "екі"], "три": [3, "үш"], "четыре": [4, "төрт"], "пять": [5, "бес"], "шесть": [6, "алты"], "семь": [7, "жеті"], "восемь": [8, "сегіз"], "девять": [9, "тоғыз"], "десять": [10, "он"], "двадцать": [20, "жиырма"], "тридцать": [30, "отыз"], "сорок": [40, "қырық"], "пятьдесят": [50, "елу"], "шестьдесят": [60, "алпыс"], "семьдесят": [70, "жетпіс"], "восемьдесят": [80, "сексен"], "девяносто": [90, "тоқсан"], "сто": [100, "жүз"]};
-function glossKk(text){ if(noHints()) return text;
+const STRESS={"привет": "приве́т", "здравствуйте": "здра́вствуйте", "спасибо": "спаси́бо", "сколько": "ско́лько", "стоит": "сто́ит", "двести": "две́сти", "тенге": "тенге́", "холодильник": "холоди́льник", "холодильнике": "холоди́льнике", "молоко": "молоко́", "молока": "молока́", "айран": "айра́н", "семьсот": "семьсо́т", "пока": "пока́", "свидания": "свида́ния", "нужно": "ну́жно", "нужен": "ну́жен", "масло": "ма́сло", "сливочное": "сли́вочное", "сметана": "смета́на", "тысяча": "ты́сяча", "тысячи": "ты́сячи", "яйцо": "яйцо́", "яйца": "я́йца", "яиц": "яи́ц", "один": "оди́н", "одно": "одно́", "десять": "де́сять", "дайте": "да́йте", "пожалуйста": "пожа́луйста", "осторожно": "осторо́жно", "шестьсот": "шестьсо́т", "попробуй": "попро́буй", "сладкий": "сла́дкий", "очень": "о́чень", "вкусный": "вку́сный", "вкусное": "вку́сное", "пятьсот": "пятьсо́т", "груша": "гру́ша", "виноград": "виногра́д", "винограда": "виногра́да", "апельсин": "апельси́н", "килограмм": "килогра́мм", "яблоко": "я́блоко", "мороженое": "моро́женое", "мороженого": "моро́женого", "она": "она́", "оно": "оно́", "магазин": "магази́н", "магазине": "магази́не", "купи": "купи́", "купить": "купи́ть", "купила": "купи́ла", "купил": "купи́л", "мама": "ма́ма", "всего": "всего́", "свежий": "све́жий", "свежая": "све́жая", "свежее": "све́жее", "хлеба": "хле́ба", "сыра": "сы́ра", "это": "э́то", "тебя": "тебя́", "зовут": "зову́т", "меня": "меня́"};
+function ACC(t){ if(!t||!IS_RU||typeof t!=='string') return t; return t.replace(/[А-Яа-яЁё]+/g,w=>{ const r=STRESS[w.toLowerCase()]; if(!r) return w; return (w[0]!==w[0].toLowerCase())? r[0].toUpperCase()+r.slice(1) : r; }); }
+function glossKk(text){ if(noHints()) return ACC(text);
   const re=/[A-Za-zА-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІі]+/g, toks=[]; let m;
   while(m=re.exec(text)) toks.push({w:m[0],i:m.index,e:m.index+m[0].length});
   let out='', pos=0;
   for(let k=0;k<toks.length;k++){ const t=toks[k], A=NUMKK[t.w.toLowerCase()], n=toks[k+1], B=n&&NUMKK[n.w.toLowerCase()];
     out+=text.slice(pos,t.i);
-    if(n&&/^\s+$/.test(text.slice(t.e,n.i))){ const ph=PH[(t.w+' '+n.w).toLowerCase()]; if(ph){ out+=`<span class="hw" data-t="${ph}">${text.slice(t.i,n.e)}</span>`; pos=n.e; k++; continue; } }
-    if(A&&B&&A[0]>=10&&A[0]%10===0&&B[0]<10&&/^\s+$/.test(text.slice(t.e,n.i))){ out+=`<span class="hw" data-t="${A[0]+B[0]} — ${A[1]} ${B[1]}">${text.slice(t.i,n.e)}</span>`; pos=n.e; k++; continue; }
-    if(A) out+=`<span class="hw" data-t="${A[0]} — ${A[1]}">${t.w}</span>`;
-    else { const tr=KK2RU[t.w.toLowerCase()]; out+=tr?`<span class="hw" data-t="${tr}">${t.w}</span>`:t.w; }
+    if(n&&/^\s+$/.test(text.slice(t.e,n.i))){ const ph=PH[(t.w+' '+n.w).toLowerCase()]; if(ph){ out+=`<span class="hw" data-t="${ph}">${ACC(text.slice(t.i,n.e))}</span>`; pos=n.e; k++; continue; } }
+    if(A&&B&&A[0]>=10&&A[0]%10===0&&B[0]<10&&/^\s+$/.test(text.slice(t.e,n.i))){ out+=`<span class="hw" data-t="${A[0]+B[0]} — ${A[1]} ${B[1]}">${ACC(text.slice(t.i,n.e))}</span>`; pos=n.e; k++; continue; }
+    if(A) out+=`<span class="hw" data-t="${A[0]} — ${A[1]}">${ACC(t.w)}</span>`;
+    else { const tr=KK2RU[t.w.toLowerCase()]; out+=tr?`<span class="hw" data-t="${tr}">${ACC(t.w)}</span>`:ACC(t.w); }
     pos=t.e; }
   return out+text.slice(pos); }
 document.addEventListener('click',e=>{ const h=e.target.closest('.hw'); const tip=$('tip'); if(!h){ tip.classList.remove('on'); return; }
@@ -614,7 +616,7 @@ function posSvg(k,big){ const W=big?'100%':(k==='table'?'26cqw':'34cqw');
   else if(k==='ishinde') body=floor+`<rect x="24" y="34" width="52" height="36" rx="3" fill="#d6eef7" stroke="#7fb4c9" stroke-width="2"/>`+ball(50,56,11)+`<rect x="24" y="34" width="52" height="36" rx="3" fill="#bfe3f1" opacity=".35"/>`;
   return `<svg viewBox="0 0 100 78" style="width:${W};display:block;margin:0 auto">${body}</svg>`; }
 const POS=[['ustinde','Үстінде','на, сверху'],['astynda','Астында','под'],['ishinde','Ішінде','в, внутри'],['janynda','Жанында','рядом'],['artynda','Артында','сзади, за'],['aldynda','Алдында','впереди, перед']];
-function posCard(s,B){ B.innerHTML=`<div class="card" style="padding:4cqw"><span class="new">${s.title||'Где мяч?'}</span><div class="posg" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:2cqw">${POS.map(([k,kk,ru])=>`<div style="background:var(--yel);border-radius:3.5cqw;padding:2cqw 2cqw 2.4cqw;text-align:center">${posSvg(k,1)}<b style="display:block;color:var(--lavT);font-size:3.8cqw">${kk}</b><span style="color:var(--mut);font-size:3cqw;font-weight:700">${ru}</span></div>`).join('')}</div>${s.note?`<div class="note">💡 ${s.note}</div>`:''}</div>`; btn('Түсінікті 👍',0,'',adv); }
+function posCard(s,B){ B.innerHTML=`<div class="card" style="padding:4cqw"><span class="new">${s.title||'Где мяч?'}</span><div class="posg" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:2cqw">${POS.map(([k,kk,ru])=>`<div style="background:var(--yel);border-radius:3.5cqw;padding:2cqw 2cqw 2.4cqw;text-align:center">${posSvg(k,1)}<b style="display:block;color:var(--lavT);font-size:3.8cqw">${kk}</b><span style="color:var(--mut);font-size:3cqw;font-weight:700">${ru}</span></div>`).join('')}</div>${s.note?`<div class="note">💡 ${ACC(s.note)}</div>`:''}</div>`; btn('Түсінікті 👍',0,'',adv); }
 
 function catSvg(k){ const cat=(x,y,w)=>`<image href="img/p/cat.png" x="${x}" y="${y}" width="${w}" height="${w}"/>`; const floor=`<rect x="2" y="72" width="96" height="2" rx="1" fill="#d8d2a6"/>`;
   const bench=`<rect x="12" y="40" width="76" height="6" rx="2" fill="#c08a58"/><rect x="12" y="26" width="76" height="5" rx="2" fill="#c08a58"/><rect x="18" y="31" width="4" height="9" fill="#a8743f"/><rect x="78" y="31" width="4" height="9" fill="#a8743f"/><rect x="18" y="46" width="5" height="26" fill="#a8743f"/><rect x="77" y="46" width="5" height="26" fill="#a8743f"/>`;
@@ -789,12 +791,12 @@ function whoHtml(s){ const alma=s.who==='alma';
   return `<div class="who">${face}<div style="flex:1"><div class="nm">${alma?'Алма':ch[0]}</div><div class="bubble"><span class="kk">${glossKk(s.kk)}</span>${s.a?`<button class="spk" onclick="play('${s.a}',${alma})">🔊</button>`:''}${s.ru?`<small>${s.ru}</small>`:''}</div></div></div>`; }
 function say(s,B){ B.innerHTML=whoHtml(s); play(s.a,s.who==='alma'); btn('Түсінікті 👍',0,'',adv); }
 function read(s,B){ B.innerHTML=`<div class="qt">Хабарламаны оқы</div><div class="card" style="background:#eaf6ff;border-color:#bfe3fa"><div class="nm" style="font-weight:900;color:var(--sky);margin-bottom:2cqw">${s.title}</div><div class="kk" style="line-height:1.4">${glossKk(s.kk)}</div><details style="margin-top:3cqw;color:var(--mut);font-size:3.8cqw"><summary>Аудармасын көрсету</summary>${s.ru}</details></div>`; btn('Оқыдым 👍',0,'',adv); }
-function card(s,B){ B.innerHTML=`<div class="card"><div class="ic">${ico(s.ic||'',1)}</div><span class="new">${s.title||'Жаңа'}</span>${s.pairs.map(([k,r])=>`<div class="pair"><b>${k}</b><span>— ${r}</span></div>`).join('')}${s.note?`<div class="note">💡 ${s.note}</div>`:''}</div>`; btn('Түсінікті 👍',0,'',adv); }
+function card(s,B){ B.innerHTML=`<div class="card"><div class="ic">${ico(s.ic||'',1)}</div><span class="new">${s.title||'Жаңа'}</span>${s.pairs.map(([k,r])=>`<div class="pair"><b>${ACC(k)}</b><span>— ${r}</span></div>`).join('')}${s.note?`<div class="note">💡 ${s.note}</div>`:''}</div>`; btn('Түсінікті 👍',0,'',adv); }
 function judge(ok,correctTxt,why){ const st=LS.steps[LS.i]; if(!st._retry) LS.checks++; if(!ok) LS.redo.push(st); else if(st._retry) LS.fixed++; if(ok){ sfx.ok(); foot('ok',['Дұрыс! 🎉','Тамаша!','Жарайсың!','Солай жалғастыр!','Керемет! 🌟','Жарайсың! 💪'][LS.i%6],'', pickFace(OK_FACES,'ok')); btn('Жалғастыру',0,'ok',adv); }
-  else { if(!st._retry) LS.mist++; sfx.bad(); foot('bad','Онша емес…',(why?why+'<br>':'')+'Дұрысы: <b>'+correctTxt+'</b>','think'); btn('Түсінікті',0,'bad',adv); } }
+  else { if(!st._retry) LS.mist++; sfx.bad(); foot('bad','Онша емес…',(why?why+'<br>':'')+'Дұрысы: <b>'+ACC(correctTxt)+'</b>','think'); btn('Түсінікті',0,'bad',adv); } }
 function choiceUI(s,B,head,grid,render){
   B.innerHTML=head+`<div class="opts${grid?' grid':''}"></div>`; const box=B.querySelector('.opts'); let sel=-1;
-  s.o.forEach((o,k)=>{ const b=document.createElement('button'); b.className='op'+(grid?' pic':''); b.innerHTML=render(o); b.onclick=()=>{ if(LS.locked) return; sfx.tap(); sel=k; box.querySelectorAll('.op').forEach((x,j)=>x.classList.toggle('sel',j===k)); btn('Тексеру',0,'',check); }; box.appendChild(b); });
+  s.o.forEach((o,k)=>{ const b=document.createElement('button'); b.className='op'+(grid?' pic':''); b.innerHTML=ACC(render(o)); b.onclick=()=>{ if(LS.locked) return; sfx.tap(); sel=k; box.querySelectorAll('.op').forEach((x,j)=>x.classList.toggle('sel',j===k)); btn('Тексеру',0,'',check); }; box.appendChild(b); });
   LS.locked=false; btn('Тексеру',1,'',()=>{});
   function check(){ LS.locked=true; const els=box.querySelectorAll('.op'); els[sel].classList.remove('sel');
     if(sel===s.ok) els[sel].classList.add('okk'); else { els[sel].classList.add('no'); els[s.ok].classList.add('okk'); }
@@ -806,8 +808,8 @@ function listen(s,B){ choiceUI(s,B,`<div class="qt">${s.q} <button class="spk" s
 function build(s,B){
   B.innerHTML=`<div class="qt">${glossRu(s.q)}</div><div class="slot"></div><div class="bank"></div>`;
   const slot=B.querySelector('.slot'), bank=B.querySelector('.bank'); const picked=[];
-  const tiles=s.tiles.map((w,k)=>{ const t=document.createElement('button'); t.className='tile'; t.textContent=w; bank.appendChild(t);
-    t.onclick=()=>{ if(t.classList.contains('used')) return; sfx.tap(); t.classList.add('used'); const c=document.createElement('button'); c.className='tile'; c.textContent=w; slot.appendChild(c); picked.push([w,c,t]);
+  const tiles=s.tiles.map((w,k)=>{ const t=document.createElement('button'); t.className='tile'; t.textContent=ACC(w); bank.appendChild(t);
+    t.onclick=()=>{ if(t.classList.contains('used')) return; sfx.tap(); t.classList.add('used'); const c=document.createElement('button'); c.className='tile'; c.textContent=ACC(w); slot.appendChild(c); picked.push([w,c,t]);
       c.onclick=()=>{ sfx.tap(); c.remove(); t.classList.remove('used'); picked.splice(picked.findIndex(p=>p[1]===c),1); upd(); }; upd(); }; return t; });
   function upd(){ btn('Тексеру',!picked.length,'',()=>{ const got=picked.map(p=>p[0]).join(' '), want=s.ans.join(' '); judge(got===want,want); }); }
   upd();
@@ -838,6 +840,8 @@ function openMenu(){ try{sfx.tap()}catch(e){} if(IS_RU) $('mnMqB').style.display
 function closeMenu(){ $('menu').classList.remove('on'); }
 function openPro(){ toast('👑 Premium — жақында: тамшылар шектеусіз'); }
 function openSet(){ $('nm').value=ST.name; $('nmGo').disabled=!ST.name; show('name'); }
+let _devN=0,_devT=0;
+function devTap(){ const t=Date.now(); if(t-_devT>1500) _devN=0; _devT=t; _devN++; if(_devN>=7){ _devN=0; const on=!store.get('dev',false); store.set('dev',on); toast(on?'🧪 Тест режимі: тамшылар шексіз':'Тест режимі өшірілді'); try{openMap()}catch(e){} } }
 function openMaq(){ try{sfx.tap()}catch(e){}
   const n=Math.min(ST.done,MAQAL.length); $('maqS').textContent='Собрано '+n+' из '+MAQAL.length;
   $('maqList').innerHTML=MAQAL.map((M,i)=>{ const t=Math.floor(i/10), l=i%10+1;
