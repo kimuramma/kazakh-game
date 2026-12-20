@@ -57,6 +57,30 @@ s = replace_const(s, 'RUW', json.dumps(g['words'], ensure_ascii=False))
 s = replace_const(s, 'NUMKK', json.dumps(g['numbers'], ensure_ascii=False))
 s = replace_const(s, 'MAQAL', '[]')
 s = replace_const(s, 'STRESS', json.dumps(g.get('stress',{}), ensure_ascii=False))
+
+# Kazakh -> Russian hints for words shown in Kazakh in task questions
+def _clean(x):
+    x=re.sub(r'<[^>]+>','',x); x=re.sub(r'\s*\([^)]*\)','',x); return x.strip()
+KZW={}
+_pairs=''.join(re.findall(r"pairs:\[(.*?)\]\]", data))+']'
+for ru_,kz_ in re.findall(r"\['([^'\]]+)','([^'\]]+)'\]", '['+_pairs if False else _pairs.replace("],[","]\n[") if _pairs.startswith('[') else '['+_pairs):
+    r=_clean(ru_); 
+    if '→' in r or not re.search('[А-Яа-яЁё]', r): continue
+    for k in re.split(r'\s*[,;]\s*', _clean(kz_)):
+        k=k.lower().strip(' .!?')
+        if k and k not in KZW: KZW[k]=r
+for ru_,kz_ in g['phrases'].items():
+    for k in re.split(r'\s*[,;]\s*', _clean(kz_)):
+        if k and '…' not in k: KZW.setdefault(k.lower(), ru_)
+for w,(n,kk) in g['numbers'].items():
+    KZW.setdefault(kk.lower(), w+' — '+str(n))
+for ru_,kz_ in g['words'].items():
+    for k in re.split(r'\s*[,;]\s*', _clean(kz_)):
+        k=k.lower()
+        if k and not k.startswith('-'): KZW.setdefault(k, ru_)
+KZW.update({'алма':'яблоко','менің әжем':'моя бабушка','аға, іні':'брат','менің':'мой, моя','сенің':'твой, твоя','бұл':'это','мен':'я','сен':'ты','сіз':'Вы','ол':'он, она'})
+KZW={k:(v[0].lower()+v[1:] if v[:1].isupper() and not v[1:2].isupper() else v) for k,v in KZW.items()}
+s = replace_const(s, 'KZW', json.dumps(KZW, ensure_ascii=False))
 k = s.index('const PIMG='); s = s[:k] + data + s[k:]
 # names array for topics without data yet
 for n in range(2, 11):
