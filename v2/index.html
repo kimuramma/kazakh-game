@@ -397,7 +397,10 @@ const store={get(k,d){try{const v=localStorage.getItem(SK(k));return v===null?d:
 let AC; function tone(f,d=.08,v=.05,t='sine'){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.stop(AC.currentTime+d)}catch(e){}}
 const sfx={tap:()=>tone(620,.05,.04),ok:()=>{tone(880,.1);setTimeout(()=>tone(1175,.14),90)},bad:()=>tone(200,.2,.05,'triangle'),win:()=>[523,659,784,1046].forEach((f,i)=>setTimeout(()=>tone(f,.18,.06),i*110))};
 function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id))}
-function play(file,alma){ if(!file) return; try{const a=new Audio('audio/'+file+'.mp3'); if(alma){a.preservesPitch=false;a.playbackRate=1.15} a.play().catch(()=>{})}catch(e){} }
+window.RP=window.RP||{}; const RPL={};
+function loadPack(id){ const m=/^(\d+)-/.exec(id||''); if(!IS_RU||!m||RPL[m[1]]) return; RPL[m[1]]=1; const sc=document.createElement('script'); sc.src='audio/rpack_'+m[1]+'.js'; sc.onerror=()=>{}; document.head.appendChild(sc); }
+if(IS_RU) setTimeout(()=>{for(let t=1;t<=10;t++) loadPack(t+'-1');},1500);
+function play(file,alma){ if(!file) return; try{const a=new Audio(RP[file]?'data:audio/mpeg;base64,'+RP[file]:'audio/'+file+'.mp3'); if(alma){a.preservesPitch=false;a.playbackRate=1.15} a.play().catch(()=>{})}catch(e){} }
 
 /* ===== course data ===== */
 const TOPICS=[
@@ -1867,7 +1870,7 @@ function closeSheet(){ $('sheet').classList.remove('on'); }
 
 /* ===== lesson engine ===== */
 let LS=null;
-function startLesson(id,g){ LS={id,g,steps:L[id].slice(),i:0,mist:0,checks:0,redo:[],fixed:0,rd:false}; show('lesson'); next(); }
+function startLesson(id,g){ loadPack(id); LS={id,g,steps:L[id].slice(),i:0,mist:0,checks:0,redo:[],fixed:0,rd:false}; show('lesson'); next(); }
 function askExit(){ sfx.tap(); $('dlg').classList.add('on'); }
 function setBar(){ $('lBar').firstElementChild.style.width=(LS.i/LS.steps.length*100)+'%'; }
 const OK_FACES=['happy','wink','clap','heart','yes','stars','peace','thumbs','ok'], END_FACES=['jump','trophy','confetti','dance','star','medal'], _lastFace={};
