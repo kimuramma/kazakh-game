@@ -55,7 +55,7 @@ s = replace_const(s, 'KK2RU', json.dumps(g['words'], ensure_ascii=False))
 s = replace_const(s, 'PH', json.dumps(g['phrases'], ensure_ascii=False))
 s = replace_const(s, 'RUW', json.dumps(g['words'], ensure_ascii=False))
 s = replace_const(s, 'NUMKK', json.dumps(g['numbers'], ensure_ascii=False))
-s = replace_const(s, 'MAQAL', '[]')
+s = replace_const(s, 'MAQAL', json.dumps(json.load(open(os.path.join(RU, 'maqal.json'), encoding='utf-8')), ensure_ascii=False))
 s = replace_const(s, 'STRESS', json.dumps(g.get('stress',{}), ensure_ascii=False))
 
 # Kazakh -> Russian hints for words shown in Kazakh in task questions
