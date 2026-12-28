@@ -112,5 +112,995 @@
 "text": "В девять",
 "who": "narr",
 "voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_12_1_2",
+"text": "Сколько комнат в твоей квартире?",
+"who": "nb",
+"voice": "Omin"
+},
+{
+"key": "a2r_12_1_7",
+"text": "На пятом этаже",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_12_2_0",
+"text": "Это кухня, а это спальня.",
+"who": "mom",
+"voice": "Kari"
+},
+{
+"key": "a2r_12_2_7",
+"text": "На кухне",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_12_3_0",
+"text": "Мы привезли мебель!",
+"who": "dad",
+"voice": "Alexander"
+},
+{
+"key": "a2r_12_3_7",
+"text": "Мягкая подушка",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_12_4_3",
+"text": "Книга на столе!",
+"who": "alma",
+"voice": "Nastya"
+},
+{
+"key": "a2r_12_4_6",
+"text": "Лампа у окна",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_12_5_0",
+"text": "Сегодня суббота. Убираем дом!",
+"who": "mom",
+"voice": "Kari"
+},
+{
+"key": "a2r_12_5_8",
+"text": "Выношу мусор",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_12_6_0",
+"text": "Вы сдаёте квартиру?",
+"who": "nb",
+"voice": "Omin"
+},
+{
+"key": "a2r_12_6_5",
+"text": "Мы снимаем квартиру",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_12_7_11",
+"text": "Папа на работе",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_12_8_3",
+"text": "Мы живём на третьем этаже",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_12_8_8",
+"text": "Тебе нравится наш новый дом?",
+"who": "dad",
+"voice": "Alexander"
+},
+{
+"key": "a2r_12_9_1",
+"text": "Мы переехали в новую квартиру. Квартира на пятом этаже, в ней три комнаты.   В моей комнате есть стол, стул и мягкий ковёр. У окна стоит большая полка.   В субботу мы убираем дом: я вытираю пыль, папа выносит мусор.",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_12_9_4",
+"text": "Папа выносит мусор",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_12_10_3",
+"text": "Книга на столе",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_13_1_2",
+"text": "У тебя температура?",
+"who": "mom",
+"voice": "Kari"
+},
+{
+"key": "a2r_13_1_6",
+"text": "Я заболела",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_13_2_6",
+"text": "Ухо",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_13_2_8",
+"text": "Помой руки!",
+"who": "dad",
+"voice": "Alexander"
+},
+{
+"key": "a2r_13_3_0",
+"text": "Что у тебя болит?",
+"who": "mom",
+"voice": "Kari"
+},
+{
+"key": "a2r_13_3_5",
+"text": "У меня болит зуб",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_13_4_0",
+"text": "Здравствуйте! Что случилось?",
+"who": "doc",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_13_4_6",
+"text": "Я простудилась",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_13_5_3",
+"text": "Принимайте это лекарство три раза в день.",
+"who": "sel",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_13_5_5",
+"text": "Два раза в день",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_13_6_0",
+"text": "Надо пить много воды.",
+"who": "doc",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_13_6_6",
+"text": "Нельзя есть мороженое",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_13_7_11",
+"text": "У тебя болит ухо?",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_13_8_0",
+"text": "Я выздоровела!",
+"who": "alma",
+"voice": "Nastya"
+},
+{
+"key": "a2r_13_8_5",
+"text": "Я здорова",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_13_9_1",
+"text": "Вчера Банан долго играл на улице и простудился.   Сегодня у него болят голова и горло, есть температура. Пришёл врач.   Врач сказал: «Надо отдыхать дома и пить много воды. Мороженое есть нельзя!»   Алма позвонила другу: «Выздоравливай!»",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_13_9_4",
+"text": "Мороженое есть нельзя",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_13_10_2",
+"text": "У меня болит живот",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_14_1_0",
+"text": "Что ты делаешь в свободное время?",
+"who": "nb",
+"voice": "Omin"
+},
+{
+"key": "a2r_14_1_7",
+"text": "Я читаю книги",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_14_2_0",
+"text": "Я люблю плавать!",
+"who": "alma",
+"voice": "Nastya"
+},
+{
+"key": "a2r_14_2_7",
+"text": "Люблю готовить",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_14_3_0",
+"text": "Ты умеешь плавать?",
+"who": "nb",
+"voice": "Omin"
+},
+{
+"key": "a2r_14_3_7",
+"text": "Я умею петь",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_14_4_0",
+"text": "Давай поиграем в мяч во дворе!",
+"who": "nb",
+"voice": "Omin"
+},
+{
+"key": "a2r_14_4_6",
+"text": "Ничья",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_14_5_0",
+"text": "Сегодня тренировка! Будем бегать!",
+"who": "coach",
+"voice": "Maxim - Conversational & Natural"
+},
+{
+"key": "a2r_14_5_7",
+"text": "Мы быстро бегаем",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_14_6_0",
+"text": "В какую секцию ты ходишь?",
+"who": "mom",
+"voice": "Kari"
+},
+{
+"key": "a2r_14_6_6",
+"text": "Каждую субботу",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_14_7_12",
+"text": "Он не умеет бегать",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_14_8_0",
+"text": "Завтра соревнование!",
+"who": "coach",
+"voice": "Maxim - Conversational & Natural"
+},
+{
+"key": "a2r_14_8_6",
+"text": "Мы заняли первое место",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_14_9_1",
+"text": "В свободное время я рисую и танцую.   Я умею плавать, но не умею кататься на лыжах.   Каждую субботу я хожу на танцы. Вчера мы заняли первое место на соревновании!   А Банан любит играть в мяч.",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_14_9_4",
+"text": "Банан любит играть в мяч",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_14_10_2",
+"text": "Три раза в неделю",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_15_1_0",
+"text": "Летом поедем в путешествие!",
+"who": "dad",
+"voice": "Alexander"
+},
+{
+"key": "a2r_15_1_7",
+"text": "Летом поедем на море",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_15_2_0",
+"text": "Собери свои вещи!",
+"who": "mom",
+"voice": "Kari"
+},
+{
+"key": "a2r_15_2_6",
+"text": "Не забудь паспорт",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_15_3_0",
+"text": "Поезд отправляется в десять.",
+"who": "kas",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_15_3_6",
+"text": "Поезд прибывает в восемь",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_15_4_0",
+"text": "Я впервые полечу на самолёте!",
+"who": "alma",
+"voice": "Nastya"
+},
+{
+"key": "a2r_15_4_6",
+"text": "Мы полетим на самолёте",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_15_5_0",
+"text": "Добро пожаловать!",
+"who": "gid",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_15_5_7",
+"text": "Завтрак в семь",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_15_6_0",
+"text": "Какое красивое море!",
+"who": "alma",
+"voice": "Nastya"
+},
+{
+"key": "a2r_15_6_6",
+"text": "Я купаюсь в море",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_15_7_12",
+"text": "Завтра куплю подарок",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_15_8_0",
+"text": "Завтра вернёмся домой.",
+"who": "mom",
+"voice": "Kari"
+},
+{
+"key": "a2r_15_8_5",
+"text": "Куплю подарок бабушке",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_15_8_8",
+"text": "Вы приехали! Я по вам соскучилась!",
+"who": "gma",
+"voice": "Grandma Titina - Relaxed and Reassuring"
+},
+{
+"key": "a2r_15_9_1",
+"text": "На следующей неделе мы поедем на море. Сначала поедем на поезде в Алматы, потом полетим на самолёте.   Мы будем жить в гостинице пять дней. Я буду купаться каждый день и играть на песке.   Бабушке я куплю сувенир. Потом мы вернёмся домой. В добрый путь!",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_15_9_4",
+"text": "Куплю сувенир бабушке",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_15_10_2",
+"text": "Поезд опаздывает",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_16_1_6",
+"text": "Моя мама учитель",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_16_1_8",
+"text": "Мой папа — строитель.",
+"who": "nb",
+"voice": "Omin"
+},
+{
+"key": "a2r_16_2_0",
+"text": "Кем вы работаете?",
+"who": "alma",
+"voice": "Nastya"
+},
+{
+"key": "a2r_16_2_4",
+"text": "Папа работает водителем",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_16_3_0",
+"text": "Я работаю в больнице.",
+"who": "mom",
+"voice": "Kari"
+},
+{
+"key": "a2r_16_3_5",
+"text": "Строитель работает на стройке",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_16_4_2",
+"text": "Пожарные помогают людям.",
+"who": "dr",
+"voice": "Maxim - Conversational & Natural"
+},
+{
+"key": "a2r_16_4_5",
+"text": "Это очень опасно",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_16_5_0",
+"text": "Я ищу работу.",
+"who": "nb",
+"voice": "Omin"
+},
+{
+"key": "a2r_16_5_5",
+"text": "Завтра собеседование",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_16_6_0",
+"text": "Завтра получу зарплату.",
+"who": "dad",
+"voice": "Alexander"
+},
+{
+"key": "a2r_16_6_7",
+"text": "Зарплата маленькая",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_16_7_12",
+"text": "Я хочу стать поваром",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_16_8_0",
+"text": "Алма, кем ты хочешь стать?",
+"who": "gpa",
+"voice": "Ivan - New Year Storyteller"
+},
+{
+"key": "a2r_16_8_5",
+"text": "Я хочу стать лётчиком",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_16_9_1",
+"text": "Мой папа работает в офисе. Мама работает врачом в больнице.   Дедушка раньше был строителем, сейчас он на пенсии. Бабушка готовит дома.   А я пока ученица. Я хочу стать врачом, как мама!",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_16_9_4",
+"text": "Дедушка раньше был строителем",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_16_10_2",
+"text": "Я увольняюсь",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_17_1_0",
+"text": "Какая красивая природа!",
+"who": "gpa",
+"voice": "Ivan - New Year Storyteller"
+},
+{
+"key": "a2r_17_1_6",
+"text": "Мы гуляем в лесу",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_17_2_0",
+"text": "В саду много цветов.",
+"who": "gma",
+"voice": "Grandma Titina - Relaxed and Reassuring"
+},
+{
+"key": "a2r_17_2_7",
+"text": "Я сажаю дерево",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_17_3_0",
+"text": "В этом заповеднике живут дикие животные.",
+"who": "gid",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_17_3_6",
+"text": "Медведь живёт в лесу",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_17_4_0",
+"text": "В деревне у нас есть корова и овцы.",
+"who": "gpa",
+"voice": "Ivan - New Year Storyteller"
+},
+{
+"key": "a2r_17_4_6",
+"text": "Курица несёт яйца",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_17_5_1",
+"text": "Море больше, чем озеро.",
+"who": "gpa",
+"voice": "Ivan - New Year Storyteller"
+},
+{
+"key": "a2r_17_5_5",
+"text": "Медведь больше зайца",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_17_6_0",
+"text": "Это самая высокая гора.",
+"who": "gid",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_17_6_5",
+"text": "Самый быстрый зверь",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_17_7_11",
+"text": "Сегодня теплее, чем вчера",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_17_8_0",
+"text": "Природу надо беречь!",
+"who": "mt",
+"voice": "Ivan - The Educator"
+},
+{
+"key": "a2r_17_8_5",
+"text": "Не разжигай костёр в лесу!",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_17_9_1",
+"text": "В воскресенье мы с дедушкой ходили в горы. В горах свежий воздух, холоднее, чем в городе.   Мы видели большой водопад и глубокое озеро. В лесу гуляли заяц и олень.   Дедушка сказал: «Это самое красивое место в нашем краю». Мусор мы забрали с собой.",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_17_9_4",
+"text": "Мусор мы забрали с собой",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_17_10_2",
+"text": "Гора выше дома",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_18_1_0",
+"text": "Что ты делала вчера?",
+"who": "nb",
+"voice": "Omin"
+},
+{
+"key": "a2r_18_1_5",
+"text": "Вчера я была дома",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_18_2_0",
+"text": "Мы катались на колесе обозрения!",
+"who": "alma",
+"voice": "Nastya"
+},
+{
+"key": "a2r_18_2_7",
+"text": "Мы ели мороженое",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_18_3_0",
+"text": "Мы катались на лодке.",
+"who": "dad",
+"voice": "Alexander"
+},
+{
+"key": "a2r_18_3_6",
+"text": "Дедушка ловил рыбу",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_18_4_0",
+"text": "В воскресенье мы ходили в гости к бабушке.",
+"who": "mom",
+"voice": "Kari"
+},
+{
+"key": "a2r_18_4_5",
+"text": "Мы пили чай",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_18_5_0",
+"text": "Вчера был день рождения Банана!",
+"who": "alma",
+"voice": "Nastya"
+},
+{
+"key": "a2r_18_5_6",
+"text": "Банан нас пригласил",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_18_6_0",
+"text": "Как прошли выходные?",
+"who": "mom",
+"voice": "Kari"
+},
+{
+"key": "a2r_18_6_6",
+"text": "Мне не понравилось",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_18_7_12",
+"text": "Мы вчера играли в мяч",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_18_8_0",
+"text": "Давайте сфотографируемся!",
+"who": "dad",
+"voice": "Alexander"
+},
+{
+"key": "a2r_18_8_4",
+"text": "Мы сфотографировались вместе",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_18_9_1",
+"text": "В субботу мы ходили в парк. Катались на колесе обозрения, ели мороженое.   Потом катались на лодке по озеру. Дедушка поймал большую рыбу!   В воскресенье мы ходили в гости к бабушке. Бабушка испекла вкусный пирог. Выходные прошли очень весело!",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_18_9_4",
+"text": "Бабушка испекла вкусный пирог",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_18_10_2",
+"text": "Вчера мы ходили на озеро",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_19_1_0",
+"text": "Банан — мой самый лучший друг.",
+"who": "alma",
+"voice": "Nastya"
+},
+{
+"key": "a2r_19_1_5",
+"text": "Он мой друг",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_19_2_0",
+"text": "Я позвоню другу.",
+"who": "alma",
+"voice": "Nastya"
+},
+{
+"key": "a2r_19_2_6",
+"text": "Позвоню маме",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_19_3_0",
+"text": "Я написал тебе сообщение.",
+"who": "nb",
+"voice": "Omin"
+},
+{
+"key": "a2r_19_3_5",
+"text": "Жду твоё сообщение",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_19_4_0",
+"text": "Давай встретимся завтра!",
+"who": "nb",
+"voice": "Omin"
+},
+{
+"key": "a2r_19_4_5",
+"text": "Давай встретимся в три",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_19_5_0",
+"text": "Банан, помоги мне!",
+"who": "alma",
+"voice": "Nastya"
+},
+{
+"key": "a2r_19_5_5",
+"text": "Сумка очень тяжёлая",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_19_6_0",
+"text": "Банан, я на тебя обиделась.",
+"who": "alma",
+"voice": "Nastya"
+},
+{
+"key": "a2r_19_6_7",
+"text": "Мы помирились",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_19_7_12",
+"text": "Я сделала подарок папе",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_19_8_0",
+"text": "Здравствуйте! Что будете заказывать?",
+"who": "qz",
+"voice": "Eugene"
+},
+{
+"key": "a2r_19_8_5",
+"text": "Мне чай, а Алме сок",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_19_9_1",
+"text": "Мой лучший друг — Банан. Мы живём по соседству.   Вчера я написала ему сообщение: «Давай встретимся!» Мы встретились в кафе. Банан купил мне сок, а я ему — мороженое.   Иногда мы ссоримся, но быстро миримся. Друг — это большое богатство!",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_19_9_4",
+"text": "Банан купил мне сок",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_19_10_1",
+"text": "Позвоню другу",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_20_1_0",
+"text": "Мы идём в торговый центр.",
+"who": "mom",
+"voice": "Kari"
+},
+{
+"key": "a2r_20_1_6",
+"text": "Что нам нужно?",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_20_2_0",
+"text": "Мне нужна новая одежда.",
+"who": "alma",
+"voice": "Nastya"
+},
+{
+"key": "a2r_20_2_5",
+"text": "Мне нужна тёплая шапка",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_20_3_0",
+"text": "Какой цвет вы хотите?",
+"who": "sel",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_20_3_7",
+"text": "Есть размер побольше?",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_20_4_0",
+"text": "Можно примерить?",
+"who": "alma",
+"voice": "Nastya"
+},
+{
+"key": "a2r_20_4_5",
+"text": "Это платье тесное",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_20_5_0",
+"text": "Смотри! Сегодня скидка!",
+"who": "alma",
+"voice": "Nastya"
+},
+{
+"key": "a2r_20_5_6",
+"text": "Со скидкой десять тысяч",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_20_6_0",
+"text": "Закажем продукты по телефону.",
+"who": "dad",
+"voice": "Alexander"
+},
+{
+"key": "a2r_20_6_6",
+"text": "Доставка бесплатная",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_20_7_10",
+"text": "Я ждала тебя",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_20_8_0",
+"text": "Я хочу обменять это платье.",
+"who": "alma",
+"voice": "Nastya"
+},
+{
+"key": "a2r_20_8_5",
+"text": "Хочу обменять это платье",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_20_9_1",
+"text": "В субботу мы с мамой ходили в торговый центр. Мне нужны были тёплые сапоги и красная шапка.   В магазине была скидка! Я примерила сапоги, они подошли. Но шапка была велика, мы взяли размер поменьше.   Очередь была длинная, но мы не устали. Вечером папа заказал продукты.",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_20_9_4",
+"text": "Папа заказал продукты",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_20_10_2",
+"text": "У меня болит горло",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_20_10_4",
+"text": "Завтра поедем на море",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_20_10_14",
+"text": "Молодец! Уровень A2 пройден!",
+"who": "alma",
+"voice": "Nastya"
 }
 ]

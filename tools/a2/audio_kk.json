@@ -112,5 +112,995 @@
 "text": "Сағат тоғызда",
 "who": "narr",
 "voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_12_1_2",
+"text": "Пәтерің неше бөлмелі?",
+"who": "nb",
+"voice": "Yersultan - Casual"
+},
+{
+"key": "a2k_12_1_7",
+"text": "Бесінші қабатта",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_12_2_0",
+"text": "Мынау — ас үй, ал мынау — жатын бөлме.",
+"who": "mom",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_12_2_7",
+"text": "Ас үйде",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_12_3_0",
+"text": "Жиһаз әкелдік!",
+"who": "dad",
+"voice": "Yersultan - Casual"
+},
+{
+"key": "a2k_12_3_7",
+"text": "Жұмсақ жастық",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_12_4_3",
+"text": "Кітап үстелдің үстінде!",
+"who": "alma",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_12_4_6",
+"text": "Шам терезенің жанында",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_12_5_0",
+"text": "Бүгін сенбі. Үй жинаймыз!",
+"who": "mom",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_12_5_8",
+"text": "Қоқыс шығарамын",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_12_6_0",
+"text": "Пәтерді жалға бересіз бе?",
+"who": "nb",
+"voice": "Yersultan - Casual"
+},
+{
+"key": "a2k_12_6_5",
+"text": "Пәтерді жалға аламыз",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_12_7_3",
+"text": "Әкем жұмыста",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_12_8_3",
+"text": "Біз үшінші қабатта тұрамыз",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_12_8_8",
+"text": "Жаңа үйіміз ұнады ма?",
+"who": "dad",
+"voice": "Yersultan - Casual"
+},
+{
+"key": "a2k_12_9_1",
+"text": "Біз жаңа пәтерге көштік. Пәтер бесінші қабатта, үш бөлмелі.   Менің бөлмемде үстел, орындық және жұмсақ кілем бар. Терезенің жанында үлкен сөре тұр.   Сенбі күні біз үй жинаймыз: мен шаң сүртемін, әкем қоқыс шығарады.",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_12_9_4",
+"text": "Әкем қоқыс шығарады",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_12_10_3",
+"text": "Кітап үстелдің үстінде",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_13_1_2",
+"text": "Қызуың бар ма?",
+"who": "mom",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_13_1_6",
+"text": "Мен ауырып қалдым",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_13_2_6",
+"text": "Құлақ",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_13_2_8",
+"text": "Қолыңды жу!",
+"who": "dad",
+"voice": "Yersultan - Casual"
+},
+{
+"key": "a2k_13_3_0",
+"text": "Қай жерің ауырады?",
+"who": "mom",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_13_3_5",
+"text": "Тісім ауырады",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_13_4_0",
+"text": "Сәлеметсіз бе! Не болды?",
+"who": "doc",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_13_4_6",
+"text": "Маған суық тиді",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_13_5_3",
+"text": "Бұл дәріні күніне үш рет ішіңіз.",
+"who": "sel",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_13_5_5",
+"text": "Күніне екі рет",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_13_6_0",
+"text": "Көп су ішу керек.",
+"who": "doc",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_13_6_6",
+"text": "Балмұздақ жеуге болмайды",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_13_7_3",
+"text": "Сенің құлағың ауыра ма?",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_13_8_0",
+"text": "Мен жазылдым!",
+"who": "alma",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_13_8_5",
+"text": "Мен саумын",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_13_9_1",
+"text": "Кеше Банан далада ұзақ ойнады, суық тиді.   Бүгін оның басы мен тамағы ауырады, қызуы бар. Дәрігер келді.   Дәрігер айтты: «Үйде демалу керек, көп су ішу керек. Балмұздақ жеуге болмайды!»   Алма досына қоңырау шалды: «Тез жазыл!»",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_13_9_4",
+"text": "Балмұздақ жеуге болмайды",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_13_10_2",
+"text": "Ішім ауырады",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_14_1_0",
+"text": "Бос уақытта не істейсің?",
+"who": "nb",
+"voice": "Yersultan - Casual"
+},
+{
+"key": "a2k_14_1_7",
+"text": "Мен кітап оқимын",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_14_2_0",
+"text": "Мен жүзуді ұнатамын!",
+"who": "alma",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_14_2_7",
+"text": "Тамақ пісіруді ұнатамын",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_14_3_0",
+"text": "Сен жүзе аласың ба?",
+"who": "nb",
+"voice": "Yersultan - Casual"
+},
+{
+"key": "a2k_14_3_7",
+"text": "Мен ән айта аламын",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_14_4_0",
+"text": "Аулада доп ойнайық!",
+"who": "nb",
+"voice": "Yersultan - Casual"
+},
+{
+"key": "a2k_14_4_6",
+"text": "Тең ойын",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_14_5_0",
+"text": "Бүгін жаттығу бар! Жүгіреміз!",
+"who": "coach",
+"voice": "Yersultan - Casual"
+},
+{
+"key": "a2k_14_5_7",
+"text": "Біз жылдам жүгіреміз",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_14_6_0",
+"text": "Сен қай үйірмеге барасың?",
+"who": "mom",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_14_6_6",
+"text": "Сенбі сайын",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_14_7_4",
+"text": "Ол жүгіре алмайды",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_14_8_0",
+"text": "Ертең жарыс болады!",
+"who": "coach",
+"voice": "Yersultan - Casual"
+},
+{
+"key": "a2k_14_8_6",
+"text": "Біз бірінші орын алдық",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_14_9_1",
+"text": "Бос уақытта мен сурет саламын және би билеймін.   Мен жүзе аламын, бірақ шаңғы тебе алмаймын.   Сенбі сайын би үйірмесіне барамын. Кеше біз жарыста бірінші орын алдық!   Ал Банан доп ойнауды ұнатады.",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_14_9_4",
+"text": "Банан доп ойнауды ұнатады",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_14_10_2",
+"text": "Аптасына үш рет",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_15_1_0",
+"text": "Жазда саяхатқа барамыз!",
+"who": "dad",
+"voice": "Yersultan - Casual"
+},
+{
+"key": "a2k_15_1_7",
+"text": "Жазда теңізге барамыз",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_15_2_0",
+"text": "Заттарыңды жина!",
+"who": "mom",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_15_2_6",
+"text": "Төлқұжатты ұмытпа",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_15_3_0",
+"text": "Пойыз сағат онда жүреді.",
+"who": "kas",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_15_3_6",
+"text": "Пойыз сағат сегізде келеді",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_15_4_0",
+"text": "Мен бірінші рет ұшақпен ұшамын!",
+"who": "alma",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_15_4_6",
+"text": "Біз ұшақпен ұшамыз",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_15_5_0",
+"text": "Қош келдіңіздер!",
+"who": "gid",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_15_5_7",
+"text": "Таңғы ас сағат жетіде",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_15_6_0",
+"text": "Теңіз қандай әдемі!",
+"who": "alma",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_15_6_6",
+"text": "Мен теңізде шомыламын",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_15_7_4",
+"text": "Келесі жылы Алматыға бармақпын",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_15_8_0",
+"text": "Ертең үйге қайтамыз.",
+"who": "mom",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_15_8_5",
+"text": "Әжеме сыйлық аламын",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_15_8_8",
+"text": "Келдіңдер ме! Мен сендерді сағындым!",
+"who": "gma",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_15_9_1",
+"text": "Келесі аптада біз теңізге барамыз. Әуелі пойызбен Алматыға барамыз, сосын ұшақпен ұшамыз.   Қонақүйде бес күн тұрамыз. Мен күнде шомыламын және құмда ойнаймын.   Әжеме кәдесый аламын. Сосын үйге қайтамыз. Жолымыз болсын!",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_15_9_4",
+"text": "Әжеме кәдесый аламын",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_15_10_2",
+"text": "Пойыз кешігеді",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_16_1_6",
+"text": "Менің анам мұғалім",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_16_1_8",
+"text": "Менің әкем — құрылысшы.",
+"who": "nb",
+"voice": "Yersultan - Casual"
+},
+{
+"key": "a2k_16_2_0",
+"text": "Сіз кім болып жұмыс істейсіз?",
+"who": "alma",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_16_2_4",
+"text": "Әкем жүргізуші болып жұмыс істейді",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_16_3_0",
+"text": "Мен ауруханада жұмыс істеймін.",
+"who": "mom",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_16_3_5",
+"text": "Құрылысшы құрылыста жұмыс істейді",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_16_4_2",
+"text": "Өрт сөндірушілер адамдарға көмектеседі.",
+"who": "dr",
+"voice": "Yersultan - Casual"
+},
+{
+"key": "a2k_16_4_5",
+"text": "Бұл өте қауіпті",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_16_5_0",
+"text": "Мен жұмыс іздеп жүрмін.",
+"who": "nb",
+"voice": "Yersultan - Casual"
+},
+{
+"key": "a2k_16_5_5",
+"text": "Ертең сұхбат болады",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_16_6_0",
+"text": "Ертең жалақы аламын.",
+"who": "dad",
+"voice": "Yersultan - Casual"
+},
+{
+"key": "a2k_16_6_7",
+"text": "Жалақы аз",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_16_7_4",
+"text": "Мен аспаз болғым келеді",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_16_8_0",
+"text": "Алма, сен кім болғың келеді?",
+"who": "gpa",
+"voice": "Erkebulan - Calm & Friendly"
+},
+{
+"key": "a2k_16_8_5",
+"text": "Мен ұшқыш болғым келеді",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_16_9_1",
+"text": "Менің әкем кеңседе жұмыс істейді. Анам ауруханада дәрігер болып жұмыс істейді.   Атам бұрын құрылысшы болған, қазір зейнеткер. Әжем үйде тамақ пісіреді.   Ал мен әлі оқушымын. Мен дәрігер болғым келеді, анам сияқты!",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_16_9_4",
+"text": "Атам бұрын құрылысшы болған",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_16_10_2",
+"text": "Мен жұмыстан шығамын",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_17_1_0",
+"text": "Табиғат қандай әдемі!",
+"who": "gpa",
+"voice": "Erkebulan - Calm & Friendly"
+},
+{
+"key": "a2k_17_1_6",
+"text": "Біз орманда серуендейміз",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_17_2_0",
+"text": "Бақта гүлдер көп.",
+"who": "gma",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_17_2_7",
+"text": "Мен ағаш отырғызамын",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_17_3_0",
+"text": "Бұл қорықта жабайы аңдар тұрады.",
+"who": "gid",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_17_3_6",
+"text": "Аю орманда тұрады",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_17_4_0",
+"text": "Ауылда біздің сиырымыз бен қойларымыз бар.",
+"who": "gpa",
+"voice": "Erkebulan - Calm & Friendly"
+},
+{
+"key": "a2k_17_4_6",
+"text": "Тауық жұмыртқа салады",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_17_5_1",
+"text": "Теңіз көлден үлкенірек.",
+"who": "gpa",
+"voice": "Erkebulan - Calm & Friendly"
+},
+{
+"key": "a2k_17_5_5",
+"text": "Аю қояннан үлкенірек",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_17_6_0",
+"text": "Бұл — ең биік тау.",
+"who": "gid",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_17_6_5",
+"text": "Ең жылдам аң",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_17_7_3",
+"text": "Бүгін кешегіден жылырақ",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_17_8_0",
+"text": "Табиғатты қорғау керек!",
+"who": "mt",
+"voice": "Yersultan - Casual"
+},
+{
+"key": "a2k_17_8_5",
+"text": "Орманда от жақпа!",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_17_9_1",
+"text": "Жексенбі күні біз атаммен тауға бардық. Тауда ауа таза, қаладан суығырақ.   Біз үлкен сарқырама мен терең көлді көрдік. Орманда қоян мен бұғы жүр екен.   Атам айтты: «Бұл — біздің өлкедегі ең әдемі жер». Біз қоқысты өзімізбен алып кеттік.",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_17_9_4",
+"text": "Қоқысты өзімізбен алып кеттік",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_17_10_2",
+"text": "Тау үйден биігірек",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_18_1_0",
+"text": "Кеше не істедің?",
+"who": "nb",
+"voice": "Yersultan - Casual"
+},
+{
+"key": "a2k_18_1_5",
+"text": "Кеше үйде болдым",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_18_2_0",
+"text": "Біз шолу дөңгелегіне міндік!",
+"who": "alma",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_18_2_7",
+"text": "Біз балмұздақ жедік",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_18_3_0",
+"text": "Біз қайықпен жүздік.",
+"who": "dad",
+"voice": "Yersultan - Casual"
+},
+{
+"key": "a2k_18_3_6",
+"text": "Атам балық аулады",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_18_4_0",
+"text": "Жексенбі күні әжемізге қонаққа бардық.",
+"who": "mom",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_18_4_5",
+"text": "Біз шай іштік",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_18_5_0",
+"text": "Кеше Бананның туған күні болды!",
+"who": "alma",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_18_5_6",
+"text": "Банан бізді шақырды",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_18_6_0",
+"text": "Демалыс қалай өтті?",
+"who": "mom",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_18_6_6",
+"text": "Маған ұнамады",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_18_7_4",
+"text": "Біз кеше доп ойнадық",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_18_8_0",
+"text": "Келіңдер, суретке түсейік!",
+"who": "dad",
+"voice": "Yersultan - Casual"
+},
+{
+"key": "a2k_18_8_4",
+"text": "Біз бірге суретке түстік",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_18_9_1",
+"text": "Сенбі күні біз саябаққа бардық. Шолу дөңгелегіне міндік, балмұздақ жедік.   Сосын көлде қайықпен жүздік. Атам үлкен балық ұстады!   Жексенбі күні әжемізге қонаққа бардық. Әжем дәмді бәліш пісірді. Демалыс өте көңілді өтті!",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_18_9_4",
+"text": "Әжем дәмді бәліш пісірді",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_18_10_2",
+"text": "Кеше біз көлге бардық",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_19_1_0",
+"text": "Банан — менің ең жақсы досым.",
+"who": "alma",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_19_1_5",
+"text": "Ол менің досым",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_19_2_0",
+"text": "Досыма қоңырау шаламын.",
+"who": "alma",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_19_2_6",
+"text": "Анама қоңырау шаламын",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_19_3_0",
+"text": "Саған хабарлама жаздым.",
+"who": "nb",
+"voice": "Yersultan - Casual"
+},
+{
+"key": "a2k_19_3_5",
+"text": "Хабарламаңды күтемін",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_19_4_0",
+"text": "Ертең кездесейік!",
+"who": "nb",
+"voice": "Yersultan - Casual"
+},
+{
+"key": "a2k_19_4_5",
+"text": "Сағат үште кездесейік",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_19_5_0",
+"text": "Банан, маған көмектесші!",
+"who": "alma",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_19_5_5",
+"text": "Сөмке өте ауыр",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_19_6_0",
+"text": "Банан, мен саған ренжідім.",
+"who": "alma",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_19_6_7",
+"text": "Біз татуластық",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_19_7_4",
+"text": "Әкеме сыйлық бердім",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_19_8_0",
+"text": "Сәлеметсіздер ме! Не аласыздар?",
+"who": "qz",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_19_8_5",
+"text": "Маған шай, ал Алмаға шырын",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_19_9_1",
+"text": "Менің ең жақсы досым — Банан. Біз көрші тұрамыз.   Кеше мен оған хабарлама жаздым: «Кездесейік!» Біз кафеде кездестік. Банан маған шырын, ал мен оған балмұздақ алдым.   Кейде біз ренжісеміз, бірақ тез татуласамыз. Дос — бұл үлкен байлық!",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_19_9_4",
+"text": "Банан маған шырын алды",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_19_10_1",
+"text": "Досыма қоңырау шаламын",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_20_1_0",
+"text": "Сауда орталығына барамыз.",
+"who": "mom",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_20_1_6",
+"text": "Бізге не керек?",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_20_2_0",
+"text": "Маған жаңа киім керек.",
+"who": "alma",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_20_2_5",
+"text": "Маған жылы бөрік керек",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_20_3_0",
+"text": "Қандай түсті қалайсыз?",
+"who": "sel",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_20_3_7",
+"text": "Үлкенірек өлшем бар ма?",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_20_4_0",
+"text": "Киіп көруге бола ма?",
+"who": "alma",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_20_4_5",
+"text": "Бұл көйлек тар",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_20_5_0",
+"text": "Қара! Бүгін жеңілдік бар!",
+"who": "alma",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_20_5_6",
+"text": "Жеңілдікпен он мың",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_20_6_0",
+"text": "Азық-түлікке телефон арқылы тапсырыс береміз.",
+"who": "dad",
+"voice": "Yersultan - Casual"
+},
+{
+"key": "a2k_20_6_6",
+"text": "Жеткізу тегін",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_20_7_3",
+"text": "Мен сені күттім",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_20_8_0",
+"text": "Бұл көйлекті ауыстырғым келеді.",
+"who": "alma",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_20_8_5",
+"text": "Бұл көйлекті ауыстырғым келеді",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_20_9_1",
+"text": "Сенбі күні анам екеуміз сауда орталығына бардық. Маған жылы етік пен қызыл бөрік керек болды.   Дүкенде жеңілдік бар екен! Мен етікті киіп көрдім, ол маған дәл келді. Бірақ бөрік үлкен болды, біз кішірек өлшемді алдық.   Кезек ұзын болды, бірақ біз шаршамадық. Кешке әкем азық-түлікке тапсырыс берді.",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_20_9_4",
+"text": "Әкем азық-түлікке тапсырыс берді",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_20_10_2",
+"text": "Тамағым ауырады",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_20_10_4",
+"text": "Ертең теңізге барамыз",
+"who": "narr",
+"voice": "Azhar - Calm & Friendly"
+},
+{
+"key": "a2k_20_10_14",
+"text": "Жарайсың! Сен A2 деңгейін бітірдің!",
+"who": "alma",
+"voice": "Azhar - Calm & Friendly"
 }
 ]

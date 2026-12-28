@@ -7,7 +7,7 @@ A2 = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.
 VOW = 'аеёиоуыэюяАЕЁИОУЫЭЮЯ'
 def stress_of(t):  # '+' before stressed vowel
     return re.sub(r'\+([%s])' % VOW, lambda m: m.group(1) + '\u0301', t)
-def plain(t): return t.replace('+', '')
+def plain(t): return re.sub(r'\+(?=[%s])' % VOW, '', t)
 def sp(x):
     a, b = x.split('~', 1) if '~' in x else (x, x)
     return a.strip(), b.strip()
@@ -27,8 +27,11 @@ CHX = {'doc': ('Дәрігер', 'Врач', 'emo:👩‍⚕️'), 'coach': ('Ж
 
 def parse(path):
     lessons, cur = [], None
-    for raw in open(path, encoding='utf-8'):
+    for ln, raw in enumerate(open(path, encoding='utf-8'), 1):
         line = raw.rstrip('\n')
+        if not line.lstrip().startswith('#'):
+            if re.search(r'\+[^\s\-%s]' % VOW, line): raise ValueError('%s:%d bad stress mark: %s' % (path, ln, line[:80]))
+            if re.search(r'[A-Za-z][А-Яа-яӘәҒғҚқҢңӨөҰұҮүІіЁё]|[А-Яа-яӘәҒғҚқҢңӨөҰұҮүІіЁё][A-Za-z]', line): raise ValueError('%s:%d mixed Latin/Cyrillic: %s' % (path, ln, line[:80]))
         if not line.strip() or line.lstrip().startswith('#'): continue
         if line.startswith('=='):
             p = [x.strip() for x in line[2:].split('|')]
@@ -95,13 +98,15 @@ def build(course, lessons, topic):
                 steps.append(dict(t='pic', q=q['pic'].format(x=tg(opts[0][1])), o=[[opts[k][0], tg(opts[k][1])] for k in order], ok=order.index(0)))
             elif c == 'bld':
                 main, _, extra = r.partition('|'); note_stress(main)
+                if extra.strip() and '~' not in extra and not st['only']: raise ValueError('bld extra needs kk ~ ru: '+lid)
                 ans = tg(main).split(); ex = tg(extra).split() if extra.strip() else []
                 tiles = ans + ex; rnd.shuffle(tiles)
                 if tiles == ans and len(tiles) > 1: tiles = tiles[1:] + tiles[:1]
                 steps.append(dict(t='build', q=q['bld'].format(x=nt(main)), tiles=tiles, ans=ans))
             elif c == 'typ':
                 main, _, alt = r.partition('|'); note_stress(main)
-                ans = [plain(sp(main)[T])] + ([a.strip() for a in sp(alt)[T].split(';') if a.strip()] if alt.strip() else [])
+                altv = (sp(alt)[T] if '~' in alt else (alt if course == 'ru' else '')) if alt.strip() else ''
+                ans = [plain(sp(main)[T])] + [a.strip() for a in altv.split(';') if a.strip()]
                 steps.append(dict(t='type', q=q['typ'].format(x=nt(main)), ans=ans))
             elif c == 'mat':
                 pairs = []
