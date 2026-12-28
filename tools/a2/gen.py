@@ -145,6 +145,7 @@ def main():
               'Object.assign(KK2RU,%s);' % json.dumps(DI, ensure_ascii=False),
               'Object.assign(PH,%s);' % json.dumps(PHR, ensure_ascii=False)]
         if course == 'ru': js.append('Object.assign(STRESS,%s);' % json.dumps(ST, ensure_ascii=False))
+        js.append('window.AUTXT=Object.assign(window.AUTXT||{},%s);' % json.dumps({x['key']: x['text'] for x in AU if x['key'].startswith('b1')}, ensure_ascii=False))
         res[course] = '\n'.join(js + chunks)
         json.dump(AU, open(os.path.join(A2, 'audio_%s.json' % course), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
         print(course, len(chunks), 'lessons,', len(AU), 'audio,', sum(len(a['text']) for a in AU), 'chars')

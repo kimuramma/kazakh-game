@@ -9,6 +9,8 @@ import android.os.Bundle;
 import android.speech.RecognitionListener;
 import android.speech.RecognizerIntent;
 import android.speech.SpeechRecognizer;
+import android.speech.tts.TextToSpeech;
+import java.util.Locale;
 import android.webkit.JavascriptInterface;
 import org.json.JSONObject;
 import java.util.ArrayList;
@@ -22,6 +24,8 @@ public class MainActivity extends Activity {
     private WebView web;
     private SpeechRecognizer sr;
     private String pendingLang;
+    private TextToSpeech tts;
+    private boolean ttsOk = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -38,6 +42,8 @@ public class MainActivity extends Activity {
         s.setTextZoom(100);
         web.setWebViewClient(new WebViewClient());
         web.addJavascriptInterface(new SpeechBridge(), "AndroidSpeech");
+        web.addJavascriptInterface(new TtsBridge(), "AndroidTTS");
+        tts = new TextToSpeech(this, st -> ttsOk = (st == TextToSpeech.SUCCESS));
         setContentView(web);
         hideBars();
         if (savedInstanceState == null) web.loadUrl("file:///android_asset/www/index.html");
@@ -89,6 +95,17 @@ public class MainActivity extends Activity {
     class SpeechBridge {
         @JavascriptInterface public void start(final String lang) { runOnUiThread(() -> startListening(lang)); }
     }
+
+    class TtsBridge {
+        @JavascriptInterface public void speak(final String text, final String lang, final float rate) {
+            runOnUiThread(() -> { if (!ttsOk || tts == null) return; try {
+                String[] p = lang.split("-"); tts.setLanguage(p.length > 1 ? new Locale(p[0], p[1]) : new Locale(p[0]));
+                tts.setSpeechRate(rate > 0 ? rate : 1f); tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "u1"); } catch (Exception e) { } });
+        }
+        @JavascriptInterface public void stop() { runOnUiThread(() -> { if (tts != null) tts.stop(); }); }
+    }
+
+    @Override protected void onDestroy() { if (tts != null) tts.shutdown(); if (sr != null) sr.destroy(); super.onDestroy(); }
 
     private void hideBars() {
         getWindow().getDecorView().setSystemUiVisibility(
