@@ -19,11 +19,12 @@ QS = {'kk': dict(tr='Что значит «{x}»?', rv='Как сказать п
 SPK_UI = {'ru': dict(skip='Қазір сөйлей алмаймын', lis='Тыңдап тұрмын…', nomic='Бұл құрылғыда микрофон жоқ', again='Естімедім. 🎤 басып, қайта айт',
                      heardT='Естігенім: ', badT='Сәл қалды! Тағы айтып көр', wantT='Керегі: ')}
 VOICE = {'kk': dict(default='Azhar - Calm & Friendly', dad='Yersultan - Casual', nb='Yersultan - Casual', mt='Yersultan - Casual', dr='Yersultan - Casual',
-                    coach='Yersultan - Casual', gpa='Erkebulan - Calm & Friendly'),
+                    coach='Yersultan - Casual', gpa='Erkebulan - Conversational', ofc='Yersultan - Casual'),
          'ru': dict(default='Victoria - Warm Female Narrator', alma='Nastya', mom='Kari', dad='Alexander', nb='Omin', gma='Grandma Titina - Relaxed and Reassuring',
-                    gpa='Ivan - New Year Storyteller', qz='Eugene', mt='Ivan - The Educator', dr='Maxim - Conversational & Natural', coach='Maxim - Conversational & Natural')}
+                    gpa='Ivan - New Year Storyteller', qz='Eugene', mt='Ivan - The Educator', dr='Maxim - Conversational & Natural', coach='Maxim - Conversational & Natural', ofc='Eugene')}
 CHX = {'doc': ('Дәрігер', 'Врач', 'emo:👩‍⚕️'), 'coach': ('Жаттықтырушы', 'Тренер', 'emo:🧑‍🏫'), 'sel': ('Сатушы', 'Продавец', 'emo:🧑‍💼'),
-       'kas': ('Кассир', 'Кассир', 'emo:🎫'), 'gid': ('Гид', 'Экскурсовод', 'emo:🧭')}
+       'kas': ('Кассир', 'Кассир', 'emo:🎫'), 'gid': ('Гид', 'Экскурсовод', 'emo:🧭'),
+       'boss': ('Басшы', 'Руководитель', 'emo:👩‍💼'), 'ofc': ('Даяшы', 'Официант', 'emo:🤵'), 'cons': ('Кеңесші', 'Консультант', 'emo:🧑‍💻')}
 
 def parse(path):
     lessons, cur = [], None
@@ -64,7 +65,7 @@ def build(course, lessons, topic):
         for i, st in enumerate(L['steps']):
             if st['only'] and st['only'] != course: continue
             c, r = st['cmd'], st['rest']; q = QS[course]
-            key = ('a2k_' if course == 'kk' else 'a2r_') + lid.replace('-', '_') + '_' + str(i)
+            key = (('a2' if int(lid.split('-')[0]) <= 20 else 'b1') + ('k_' if course == 'kk' else 'r_')) + lid.replace('-', '_') + '_' + str(i)
             if c == 'say':
                 head, _, body = r.partition('|'); hp = head.split(); who = hp[0]; voiced = '*' in hp; face = None
                 if ':' in who: who, face = who.split(':')
