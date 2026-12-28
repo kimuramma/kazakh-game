@@ -94,6 +94,11 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit;background:n
 .les.soon{opacity:.5}
 .les small{display:block;color:var(--mut);font-size:3.2cqw}
 .lst{color:#f5b301;font-size:3.6cqw;margin-left:1.6cqw;letter-spacing:.3cqw;white-space:nowrap}.lst i{color:#d9d2c3;font-style:normal}#rStar .lst{font-size:5cqw;margin:0;display:block}
+.mt{display:flex;gap:3cqw}.mc{flex:1;display:flex;flex-direction:column;gap:2.4cqw}.op.mi{padding:3.2cqw 2cqw;font-size:4cqw;min-height:13cqw}.op.mi.okk{opacity:.45}
+.face.ava.emo{display:flex;align-items:center;justify-content:center;font-size:9cqw;background:#fff3d6}
+.rdau{float:right;display:inline-flex;gap:1.5cqw}.rdau .spk{width:9cqw;height:9cqw;font-size:4.4cqw}
+.mic{display:block;margin:6cqw auto 3cqw;width:24cqw;height:24cqw;border-radius:50%;border:none;background:var(--pink);font-size:11cqw;box-shadow:0 1.4cqw 0 rgba(0,0,0,.15)}.mic.rec{animation:pulse 1s infinite;background:#ff7a7a}
+.heard{text-align:center;color:var(--mut);font-weight:700;min-height:6cqw}.skipb{display:block;margin:3cqw auto 0;border:none;background:none;color:var(--mut);text-decoration:underline;font-size:3.8cqw}
 .les .go{margin-left:auto;font-size:5cqw}
 
 /* ===== lesson ===== */
@@ -253,6 +258,7 @@ body{color:var(--ink)}
 .pill.drp{margin-left:auto;padding:2.4cqw 3.4cqw}
 #hud .pill.r{margin-left:0}
 #hud .pill.drp{margin-left:auto}
+#hudLvB{pointer-events:auto}#hudLvB.sw #hudLv::after{content:' ⇄';font-size:.8em;opacity:.7}
 .pill.drp[style*="none"]+.pill.r2{margin-left:auto}
 
 .pill.mnb{padding:2.4cqw 3.6cqw;font-size:5cqw}
@@ -321,7 +327,7 @@ body{color:var(--ink)}
 <section class="scr" id="map">
   <div id="mScroll"><div id="mImg"><canvas id="fxc"></canvas></div></div>
   <div id="hud">
-    <button class="pill mnb" onclick="openMenu()" aria-label="Меню">☰</button><div class="pill"><div class="av"></div><div>A1<small id="hudL">0 / 100 уроков</small></div></div>
+    <button class="pill mnb" onclick="openMenu()" aria-label="Меню">☰</button><div class="pill" id="hudLvB" onclick="switchLv()"><div class="av"></div><div><span id="hudLv">A1</span><small id="hudL">0 / 100 уроков</small></div></div>
     <button class="pill r drp" onclick="dropInfo()" style="display:none">💧 <span id="hudW">3</span></button><div class="pill r2">🔥 <span id="hudD">0</span></div><div class="pill r streak">⭐ <span id="hudS">0</span></div>
   </div>
   <div id="hint">← листай карту →</div>
@@ -399,19 +405,22 @@ let AC; function tone(f,d=.08,v=.05,t='sine'){try{AC=AC||new(window.AudioContext
 const sfx={tap:()=>tone(620,.05,.04),ok:()=>{tone(880,.1);setTimeout(()=>tone(1175,.14),90)},bad:()=>tone(200,.2,.05,'triangle'),win:()=>[523,659,784,1046].forEach((f,i)=>setTimeout(()=>tone(f,.18,.06),i*110))};
 function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id))}
 window.RP=window.RP||{}; const RPL={};
-function loadPack(id){ const m=/^(\d+)-/.exec(id||''); if(!IS_RU||!m||RPL[m[1]]) return; RPL[m[1]]=1; const sc=document.createElement('script'); sc.src='audio/rpack_'+m[1]+'.js'; sc.onerror=()=>{}; document.head.appendChild(sc); }
-if(IS_RU) setTimeout(()=>{for(let t=1;t<=10;t++) loadPack(t+'-1');},1500);
+function loadPack(id){ const m=/^(\d+)-/.exec(id||''); if(!m||RPL[m[1]]||(!IS_RU&&+m[1]<11)) return; RPL[m[1]]=1; const sc=document.createElement('script'); sc.src='audio/'+(IS_RU?'rpack_':'kpack_')+m[1]+'.js'; sc.onerror=()=>{}; document.head.appendChild(sc); }
+setTimeout(()=>{for(let t=IS_RU?1:11;t<=20;t++) loadPack(t+'-1');},1500);
 (()=>{ const pre=new Image(); pre.src='img/alma_wave_blink.png'; let n=0;
   setInterval(()=>{ const a=document.getElementById('mAlma'); if(!a||document.hidden) return; n++;
     const blink=()=>{ a.src='img/alma_wave_blink.png'; setTimeout(()=>{ a.src='img/alma_wave.png'; },150); };
     blink(); if(n%3===0) setTimeout(blink,350); },3000); })();
-function play(file,alma){ if(!file) return; try{const a=new Audio(RP[file]?'data:audio/mpeg;base64,'+RP[file]:'audio/'+file+'.mp3'); if(alma){a.preservesPitch=false;a.playbackRate=1.15} a.play().catch(()=>{})}catch(e){} }
+let CUR_AU=null; function play(file,alma,rate){ if(!file) return; try{ if(CUR_AU) CUR_AU.pause(); const a=new Audio(RP[file]?'data:audio/mpeg;base64,'+RP[file]:'audio/'+file+'.mp3'); CUR_AU=a; let r=1; if(alma){a.preservesPitch=false;r=1.15} if(rate){ a.preservesPitch=!alma; r*=rate; } a.playbackRate=r; a.play().catch(()=>{})}catch(e){} }
 
 /* ===== course data ===== */
 const TOPICS=[
  ['Магазин у дома','🛒',[485,287]],['Двор и соседи','🏡',[730,290]],['Семья','👨‍👩‍👧',[982,237]],['Мой дом','🛋️',[1274,300]],['Мой день','⏰',[968,487]],
- ['Кафе','☕',[1372,512]],['Парк и погода','🌤️',[1392,708]],['Школа','🎒',[962,797]],['Транспорт','🚌',[518,745]],['Прогулка по городу','🏛️',[628,547]]];
-const TAG_BELOW=[4,6,8]; // подпись текущей темы под кружком, чтобы не закрывать соседнюю
+ ['Кафе','☕',[1372,512]],['Парк и погода','🌤️',[1392,708]],['Школа','🎒',[962,797]],['Транспорт','🚌',[518,745]],['Прогулка по городу','🏛️',[628,547]],
+ ['Мой день','⏰',[305,840]],['Дом и квартира','🏠',[170,575]],['Здоровье','🩺',[292,468]],['Хобби и спорт','⚽',[452,313]],['Путешествие','🚆',[746,318]],
+ ['Профессии','💼',[1145,246]],['Природа','🌲',[1437,283]],['Выходные','🎡',[1173,569]],['Друзья','🤝',[802,522]],['Покупки','🛍️',[544,673]]];
+const TAG_BELOW=[4,6,8,11,17];
+const LV=()=>ST.done>=100?1:0; let VIEW=null; const MAPS=['img/map.jpg','img/map2.jpg']; // подпись текущей темы под кружком, чтобы не закрывать соседнюю
 const T1=['Хлеб','Молоко и айран','Масло и сметана','Яйца','Сыр и курт','Фрукты','Секрет языка','Повторение','SMS от мамы','Тест'];
 const APA={face:'👵',name:'Апа'};
 const CH={apa:['Апа','img/apa_av.jpg'],mom:['Ана','img/mom_av.jpg'],dad:['Әке','img/dad_av.jpg'],gma:['Әже','img/grandma_av.jpg'],gpa:['Ата','img/grandpa_av.jpg'],nb:['Банан','img/nb_av.jpg'],pear:['Көрші апай','img/pear_av.jpg?v=2'],qz:['Қарбыз','img/qarbyz_av.jpg'],or:['Өрік','img/orik_av.jpg'],tv:['Жаңалықтар','img/tv_av.jpg'],mt:['Мұрат ағай','img/teacher_av.jpg'], dr:['Серік ағай','img/driver_av.jpg']};
@@ -1691,6 +1700,22 @@ function trKk(t){ const k=t.toLowerCase(); if(PH[k]) return PH[k]; return k.spli
 const NUMKK={'бір':[1,'один'],'екі':[2,'два'],'үш':[3,'три'],'төрт':[4,'четыре'],'бес':[5,'пять'],'алты':[6,'шесть'],'жеті':[7,'семь'],'сегіз':[8,'восемь'],'тоғыз':[9,'девять'],'он':[10,'десять'],'жиырма':[20,'двадцать'],'отыз':[30,'тридцать'],'қырық':[40,'сорок'],'елу':[50,'пятьдесят'],'алпыс':[60,'шестьдесят'],'жетпіс':[70,'семьдесят'],'сексен':[80,'восемьдесят'],'тоқсан':[90,'девяносто'],'жүз':[100,'сто']};
 const STRESS={};
 const KZW={};
+/*A2-BEGIN*/
+const TN={"10": ["Утро", "Умываюсь", "Одеваюсь", "Завтрак", "Который час?", "В пути", "Секрет языка", "Вечером", "Один день Алмы", "Тест"]};
+Object.assign(CH,{"doc": ["Дәрігер", "emo:👩‍⚕️"], "coach": ["Жаттықтырушы", "emo:🧑‍🏫"], "sel": ["Сатушы", "emo:🧑‍💼"], "kas": ["Кассир", "emo:🎫"], "gid": ["Гид", "emo:🧭"]});
+Object.assign(KK2RU,{"оянамын": "просыпаюсь", "тұрамын": "встаю", "ерте": "рано", "кеш": "поздно", "жуынамын": "умываюсь", "тіс": "зуб", "сабын": "мыло", "сүлгі": "полотенце", "киінемін": "одеваюсь", "асығамын": "спешу", "кешігемін": "опаздываю", "кешікпе": "не опаздывай!", "кілт": "ключ", "сөмке": "сумка", "ботқа": "каша", "дәмді": "вкусно", "тек": "только", "ішемін": "пью", "жеймін": "ем", "аялдама": "остановка", "оқимын": "читаю", "кешке": "вечером", "демаламын": "отдыхаю", "ұйықтаймын": "сплю"});
+Object.assign(PH,{"қайырлы таң": "доброе утро!", "душқа түсемін": "принимаю душ", "тісімді тазалаймын": "чищу зубы", "таңғы ас": "завтрак", "таңғы ас ішемін": "завтракаю", "тамақ әзірлеймін": "готовлю еду", "сағат неше": "который час?", "сағат жеті": "семь часов", "сағат жетіде": "в семь часов", "сағат сегізде": "в восемь", "сағат тоғызда": "в девять", "сағат онда": "в десять", "жеті → жетіде": "семь → в семь", "сабаққа барамын": "иду на урок", "жұмысқа барамын": "иду на работу", "автобусты күтемін": "жду автобус", "оқып жатырмын": "читаю", "мен жуынып жатырмын": "я сейчас умываюсь", "сен киініп жатырсың": "ты сейчас одеваешься", "ол ұйықтап жатыр": "он сейчас спит", "үйге келемін": "прихожу домой", "кешкі ас": "ужин", "қайырлы түн": "спокойной ночи!"});
+L['11-1']=[{"t": "say", "who": "mom", "kk": "Қайырлы таң, Алма! Тұр!", "ru": "Доброе утро, Алма! Вставай!", "a": "a2k_11_1_0"}, {"t": "say", "who": "alma", "kk": "Ой, қазір тұрамын!", "ru": "Ой, сейчас встаю!", "f": "wow"}, {"t": "card", "ic": "☀️", "pairs": [["Қайырлы таң!", "Доброе утро!"], ["Оянамын", "просыпаюсь"], ["Тұрамын", "встаю"]]}, {"t": "choice", "q": "Что значит «Оянамын»?", "o": ["просыпаюсь", "встаю", "сплю", "спешу"], "ok": 0}, {"t": "card", "ic": "⏰", "pairs": [["Ерте", "рано"], ["Кеш", "поздно"]]}, {"t": "pic", "q": "Где <b>ерте</b>?", "o": [["☀️", "күндіз"], ["🌙", "кеш"], ["🌅", "ерте"]], "ok": 2}, {"t": "say", "who": "alma", "kk": "Мен ерте оянамын, бірақ кеш тұрамын 😅", "ru": "Я просыпаюсь рано, но встаю поздно 😅", "f": "think"}, {"t": "listen", "q": "Что ты услышал(а)?", "a": "a2k_11_1_7", "o": ["Встаю рано", "Рано ложусь спать", "Встаю поздно"], "ok": 0}, {"t": "build", "q": "Собери: «Я встаю рано»", "tiles": ["Мен", "ерте", "тұрамын", "кеш"], "ans": ["Мен", "ерте", "тұрамын"]}, {"t": "choice", "q": "Как сказать по-казахски: «Доброе утро!»?", "o": ["Сәлем!", "Қайырлы таң!", "Қайырлы түн!"], "ok": 1}, {"t": "speak", "q": "Скажи вслух", "x": "Қайырлы таң!", "tr": "Доброе утро!"}, {"t": "type", "q": "Напиши по-казахски: <b>встаю</b>", "ans": ["Тұрамын", "тұрамын"]}, {"t": "say", "who": "mom", "kk": "Жарайсың! Енді жуын.", "ru": "Молодец! Теперь умывайся.", "f": "happy"}];
+L['11-2']=[{"t": "say", "who": "alma", "kk": "Алдымен жуынамын.", "ru": "Сначала умываюсь."}, {"t": "card", "ic": "🚿", "pairs": [["Жуынамын", "умываюсь"], ["Душқа түсемін", "принимаю душ"]]}, {"t": "card", "ic": "🪥", "pairs": [["Тіс", "зуб"], ["Тісімді тазалаймын", "чищу зубы"]]}, {"t": "pic", "q": "Где <b>тіс</b>?", "o": [["🪞", "айна"], ["🛏️", "төсек"], ["🦷", "тіс"]], "ok": 2}, {"t": "card", "ic": "🧴", "pairs": [["Сабын", "мыло"], ["Сүлгі", "полотенце"]]}, {"t": "match", "q": "Найди пары", "pairs": [["Сабын", "мыло"], ["Сүлгі", "полотенце"], ["Тіс", "зуб"], ["Төсек", "кровать"]]}, {"t": "say", "who": "dad", "kk": "Алма, сүлгі қайда?", "ru": "Алма, где полотенце?", "a": "a2k_11_2_6"}, {"t": "say", "who": "alma", "kk": "Сүлгі ваннада, әке!", "ru": "Полотенце в ванной, папа!", "f": "wink"}, {"t": "choice", "q": "Что значит «Тісімді тазалаймын»?", "o": ["Умываюсь", "Чищу зубы", "Принимаю душ"], "ok": 1}, {"t": "listen", "q": "Что ты услышал(а)?", "a": "a2k_11_2_9", "o": ["Я умываюсь", "Я сплю", "Я встаю"], "ok": 0}, {"t": "build", "q": "Собери: «Утром я принимаю душ»", "tiles": ["кешке", "түсемін", "душқа", "Таңертең", "мен"], "ans": ["Таңертең", "мен", "душқа", "түсемін"]}, {"t": "speak", "q": "Скажи вслух", "x": "Тісімді тазалаймын", "tr": "Чищу зубы"}, {"t": "type", "q": "Напиши по-казахски: <b>мыло</b>", "ans": ["Сабын"]}];
+L['11-3']=[{"t": "say", "who": "alma", "kk": "Ой, сағат сегіз! Асығамын!", "ru": "Ой, уже восемь! Спешу!", "f": "wow"}, {"t": "card", "ic": "👕", "pairs": [["Киінемін", "одеваюсь"], ["Асығамын", "спешу"]]}, {"t": "card", "ic": "🏃", "pairs": [["Кешігемін", "опаздываю"], ["Кешікпе!", "Не опаздывай!"]]}, {"t": "say", "who": "mom", "kk": "Тез киін! Кешікпе!", "ru": "Быстрее одевайся! Не опаздывай!", "a": "a2k_11_3_3"}, {"t": "choice", "q": "Что значит «Кешігемін»?", "o": ["Опаздываю", "Умываюсь", "Спешу", "Одеваюсь"], "ok": 0}, {"t": "card", "ic": "🔑", "pairs": [["Кілт", "ключ"], ["Сөмке", "сумка"]]}, {"t": "pic", "q": "Где <b>кілт</b>?", "o": [["🪥", "тіс щеткасы"], ["🔑", "кілт"], ["🧴", "сабын"], ["👜", "сөмке"]], "ok": 1}, {"t": "say", "who": "alma", "kk": "Кілтім қайда?", "ru": "Где мой ключ?", "f": "think"}, {"t": "say", "who": "dad", "kk": "Кілтің сөмкеде.", "ru": "Твой ключ в сумке."}, {"t": "listen", "q": "Что ты услышал(а)?", "a": "a2k_11_3_9", "o": ["Я одеваюсь", "Я опаздываю", "Я спешу"], "ok": 1}, {"t": "choice", "q": "Как сказать по-казахски: «Спешу»?", "o": ["Асығамын", "Демаламын", "Оянамын"], "ok": 0}, {"t": "build", "q": "Собери: «Я быстро одеваюсь»", "tiles": ["баяу", "тез", "Мен", "киінемін"], "ans": ["Мен", "тез", "киінемін"]}, {"t": "match", "q": "Найди пары", "pairs": [["Киінемін", "одеваюсь"], ["Асығамын", "спешу"], ["Кешігемін", "опаздываю"], ["Оянамын", "просыпаюсь"]]}, {"t": "speak", "q": "Скажи вслух", "x": "Мен асығамын!", "tr": "Я спешу!"}];
+L['11-4']=[{"t": "say", "who": "mom", "kk": "Таңғы ас дайын!", "ru": "Завтрак готов!", "a": "a2k_11_4_0"}, {"t": "card", "ic": "🥣", "pairs": [["Таңғы ас", "завтрак"], ["Таңғы ас ішемін", "завтракаю"], ["Ботқа", "каша"]]}, {"t": "say", "who": "alma", "kk": "Ботқа! Рақмет, анашым!", "ru": "Каша! Спасибо, мамочка!", "f": "happy"}, {"t": "card", "ic": "🍳", "pairs": [["Тамақ әзірлеймін", "готовлю еду"], ["Дәмді", "вкусно"]]}, {"t": "choice", "q": "Что значит «Дәмді»?", "o": ["Горячо", "Холодно", "Вкусно"], "ok": 2}, {"t": "pic", "q": "Где <b>ботқа</b>?", "o": [["🥣", "ботқа"], ["🍳", "жұмыртқа"], ["🍵", "шай"], ["🍞", "нан"]], "ok": 0}, {"t": "say", "who": "dad", "kk": "Таңертең мен тек шай ішемін.", "ru": "Утром я пью только чай."}, {"t": "card", "ic": "☝️", "pairs": [["Тек", "только"], ["Ішемін", "пью"], ["Жеймін", "ем"]]}, {"t": "listen", "q": "Что ты услышал(а)?", "a": "a2k_11_4_8", "o": ["Я пью чай", "Я ем хлеб", "Я ем кашу"], "ok": 2}, {"t": "build", "q": "Собери: «Я пью чай утром»", "tiles": ["ішемін", "шай", "сүт", "Мен", "таңертең"], "ans": ["Мен", "таңертең", "шай", "ішемін"]}, {"t": "choice", "q": "Как сказать по-казахски: «Завтрак»?", "o": ["Таңғы ас", "Түскі ас", "Кешкі ас"], "ok": 0}, {"t": "speak", "q": "Скажи вслух", "x": "Таңғы ас дайын", "tr": "Завтрак готов"}, {"t": "type", "q": "Напиши по-казахски: <b>каша</b>", "ans": ["Ботқа"]}];
+L['11-5']=[{"t": "say", "who": "alma", "kk": "Сағат неше?", "ru": "Который час?", "f": "think"}, {"t": "card", "ic": "🕖", "pairs": [["Сағат неше?", "Который час?"], ["Сағат жеті", "семь часов"], ["Сағат жетіде", "в семь часов"]]}, {"t": "card", "ic": "clk:8", "pairs": [["Сағат сегізде", "в восемь"], ["Сағат тоғызда", "в девять"], ["Сағат онда", "в десять"]]}, {"t": "card", "ic": "💡", "pairs": [["жеті → жетіде", "семь → в семь"]], "note": "Время «во сколько?» — окончание -да/-де/-та/-те: сағат жетіде, сағат онда."}, {"t": "say", "who": "mom", "kk": "Сағат жетіде тұрамыз.", "ru": "Мы встаём в семь.", "a": "a2k_11_5_5"}, {"t": "choice", "q": "Что значит «Сағат тоғызда»?", "o": ["в восемь", "в семь", "в девять"], "ok": 2}, {"t": "listen", "q": "Что ты услышал(а)?", "a": "a2k_11_5_7", "o": ["В восемь", "В семь", "В десять"], "ok": 0}, {"t": "pic", "q": "Где <b>сағат жеті</b>?", "o": [["clk:7", "сағат жеті"], ["clk:9", "сағат тоғыз"], ["clk:10", "сағат он"]], "ok": 0}, {"t": "build", "q": "Собери: «Я встаю в семь»", "tiles": ["жетіде", "Мен", "сегізде", "сағат", "тұрамын"], "ans": ["Мен", "сағат", "жетіде", "тұрамын"]}, {"t": "choice", "q": "Как сказать по-казахски: «Который час?»?", "o": ["Қайда?", "Сағат неше?", "Қанша тұрады?"], "ok": 1}, {"t": "speak", "q": "Скажи вслух", "x": "Сағат неше?", "tr": "Который час?"}, {"t": "type", "q": "Напиши по-казахски: <b>десять</b>", "ans": ["Сағат он", "он"]}];
+L['11-6']=[{"t": "say", "who": "alma", "kk": "Сағат сегіз! Мектепке барамын!", "ru": "Восемь часов! Иду в школу!", "f": "wow"}, {"t": "card", "ic": "🏫", "pairs": [["Сабаққа барамын", "иду на урок"], ["Жұмысқа барамын", "иду на работу"]]}, {"t": "card", "ic": "🚌", "pairs": [["Аялдама", "остановка"], ["Автобусты күтемін", "жду автобус"]]}, {"t": "say", "who": "nb", "kk": "Сәлем, Алма! Қайда барасың?", "ru": "Привет, Алма! Куда идёшь?", "a": "a2k_11_6_3"}, {"t": "say", "who": "alma", "kk": "Мектепке. Ал сен ше?", "ru": "В школу. А ты?", "f": "happy"}, {"t": "say", "who": "nb", "kk": "Мен жұмысқа барамын.", "ru": "Я иду на работу."}, {"t": "choice", "q": "Что значит «Жұмысқа барамын»?", "o": ["Иду домой", "Иду на работу", "Иду в магазин"], "ok": 1}, {"t": "listen", "q": "Что ты услышал(а)?", "a": "a2k_11_6_7", "o": ["Что ты делаешь?", "Когда ты придёшь?", "Куда ты идёшь?"], "ok": 2}, {"t": "match", "q": "Найди пары", "pairs": [["Аялдама", "остановка"], ["Жұмыс", "работа"], ["Сабақ", "урок"], ["Жол", "дорога"]]}, {"t": "build", "q": "Собери: «Ты идёшь на работу?»", "tiles": ["жұмысқа", "ба?", "Сен", "барасың"], "ans": ["Сен", "жұмысқа", "барасың", "ба?"]}, {"t": "choice", "q": "Как сказать по-казахски: «Жду автобус»?", "o": ["Жаяу барамын", "Автобусты күтемін", "Автобусқа отырамын"], "ok": 1}, {"t": "speak", "q": "Скажи вслух", "x": "Қайда барасың?", "tr": "Куда ты идёшь?"}, {"t": "type", "q": "Напиши по-казахски: <b>работа</b>", "ans": ["Жұмыс"]}];
+L['11-7']=[{"t": "say", "who": "alma", "kk": "Әке, не істеп жатырсың?", "ru": "Папа, что ты сейчас делаешь?", "f": "think"}, {"t": "say", "who": "dad", "kk": "Газет оқып жатырмын.", "ru": "Читаю газету.", "a": "a2k_11_7_1"}, {"t": "card", "ic": "💡", "pairs": [["оқимын", "читаю (обычно)"], ["оқып жатырмын", "читаю (прямо сейчас)"]], "note": "Действие прямо сейчас: глагол + -ып/-іп/-п + жатыр. Жатыр меняется по лицам: жатырмын, жатырсың, жатыр."}, {"t": "card", "ic": "⏳", "pairs": [["Мен жуынып жатырмын", "я сейчас умываюсь"], ["Сен киініп жатырсың", "ты сейчас одеваешься"], ["Ол ұйықтап жатыр", "он(а) сейчас спит"]]}, {"t": "choice", "q": "Что значит «Анам тамақ әзірлеп жатыр»?", "o": ["Мама сейчас ест", "Мама сейчас готовит еду", "Мама обычно готовит еду"], "ok": 1}, {"t": "listen", "q": "Что ты услышал(а)?", "a": "a2k_11_7_5", "o": ["Он сейчас умывается", "Он сейчас спит", "Он сейчас читает"], "ok": 1}, {"t": "build", "q": "Собери: «Я сейчас пью чай»", "tiles": ["ішіп", "шай", "ішемін", "Мен", "жатырмын"], "ans": ["Мен", "шай", "ішіп", "жатырмын"]}, {"t": "choice", "q": "Как сказать по-казахски: «Что ты сейчас делаешь?»?", "o": ["Сен қайда барасың?", "Сен не істеп жатырсың?", "Сен не істейсің?"], "ok": 1}, {"t": "build", "q": "Собери: «Папа сейчас читает газету»", "tiles": ["жатыр", "оқиды", "газет", "Әкем", "оқып"], "ans": ["Әкем", "газет", "оқып", "жатыр"]}, {"t": "type", "q": "Напиши по-казахски: <b>газета</b>", "ans": ["Газет"]}, {"t": "speak", "q": "Скажи вслух", "x": "Мен киініп жатырмын", "tr": "Я сейчас одеваюсь"}, {"t": "match", "q": "Найди пары", "pairs": [["Оянамын", "просыпаюсь"], ["Жуынамын", "умываюсь"], ["Киінемін", "одеваюсь"], ["Асығамын", "спешу"]]}];
+L['11-8']=[{"t": "say", "who": "alma", "kk": "Кешке үйге келемін.", "ru": "Вечером я прихожу домой.", "f": "happy"}, {"t": "card", "ic": "🌆", "pairs": [["Кешке", "вечером"], ["Үйге келемін", "прихожу домой"], ["Кешкі ас", "ужин"]]}, {"t": "card", "ic": "🛋️", "pairs": [["Демаламын", "отдыхаю"], ["Ұйықтаймын", "сплю"], ["Қайырлы түн!", "Спокойной ночи!"]]}, {"t": "say", "who": "gma", "kk": "Кешкі ас дайын, балалар!", "ru": "Ужин готов, дети!", "a": "a2k_11_8_3"}, {"t": "choice", "q": "Что значит «Демаламын»?", "o": ["Работаю", "Отдыхаю", "Сплю"], "ok": 1}, {"t": "pic", "q": "Где <b>түн</b>?", "o": [["🌅", "таң"], ["🌆", "кеш"], ["🌙", "түн"]], "ok": 2}, {"t": "say", "who": "dad", "kk": "Мен кешке кітап оқимын.", "ru": "Вечером я читаю книгу."}, {"t": "listen", "q": "Что ты услышал(а)?", "a": "a2k_11_8_7", "o": ["Спокойной ночи!", "Пока!", "Доброе утро!"], "ok": 0}, {"t": "match", "q": "Найди пары", "pairs": [["Таң", "утро"], ["Кеш", "вечер"], ["Түн", "ночь"], ["Түскі ас", "обед"]]}, {"t": "build", "q": "Собери: «Я ложусь спать в десять»", "tiles": ["Мен", "жетіде", "онда", "ұйықтаймын", "сағат"], "ans": ["Мен", "сағат", "онда", "ұйықтаймын"]}, {"t": "choice", "q": "Как сказать по-казахски: «Прихожу домой»?", "o": ["Үйге келемін", "Үйден шығамын", "Үйде отырмын"], "ok": 0}, {"t": "speak", "q": "Скажи вслух", "x": "Қайырлы түн!", "tr": "Спокойной ночи!"}, {"t": "type", "q": "Напиши по-казахски: <b>ужин</b>", "ans": ["Кешкі ас", "ужин"]}];
+L['11-9']=[{"t": "say", "who": "alma", "kk": "Менің бір күнім туралы оқы!", "ru": "Прочитай про мой день!", "f": "wink"}, {"t": "read", "q": "Послушай и прочитай", "title": "Менің күнім", "kk": "Мен сағат жетіде оянамын. Жуынамын, тісімді тазалаймын. <br> Таңғы ас ішемін: ботқа мен шай. Сағат сегізде сабаққа барамын. <br> Кешке үйге келемін, демаламын. Сағат онда ұйықтаймын.", "ru": "Я просыпаюсь в семь. Умываюсь, чищу зубы. <br> Завтракаю: каша и чай. В восемь иду на урок. <br> Вечером прихожу домой, отдыхаю. В десять ложусь спать.", "a": "a2k_11_9_1"}, {"t": "choice", "q": "Что значит «Сағат жетіде»?", "o": ["В восемь", "В десять", "В семь"], "ok": 2}, {"t": "choice", "q": "Как сказать по-казахски: «Каша и чай»?", "o": ["Жұмыртқа мен шырын", "Нан мен сүт", "Ботқа мен шай"], "ok": 2}, {"t": "listen", "q": "Что ты услышал(а)?", "a": "a2k_11_9_4", "o": ["Ложусь спать в десять", "Встаю в десять", "Прихожу в десять"], "ok": 0}, {"t": "build", "q": "Собери: «В восемь иду на урок»", "tiles": ["барамын", "Сағат", "сабаққа", "үйге", "сегізде"], "ans": ["Сағат", "сегізде", "сабаққа", "барамын"]}, {"t": "match", "q": "Найди пары", "pairs": [["Оянамын", "просыпаюсь"], ["Демаламын", "отдыхаю"], ["Келемін", "прихожу"], ["Барамын", "иду"]]}, {"t": "say", "who": "alma", "kk": "Ал сенің күнің қалай өтеді?", "ru": "А как проходит твой день?", "f": "heart"}];
+L['11-10']=[{"t": "choice", "q": "Что значит «Қайырлы таң!»?", "o": ["Доброе утро!", "Спокойной ночи!", "Привет!"], "ok": 0}, {"t": "choice", "q": "Как сказать по-казахски: «Опаздываю»?", "o": ["Кешігемін", "Асығамын", "Киінемін"], "ok": 0}, {"t": "listen", "q": "Что ты услышал(а)?", "a": "a2k_11_10_2", "o": ["В семь", "В восемь", "В девять"], "ok": 2}, {"t": "pic", "q": "Где <b>тіс</b>?", "o": [["🦷", "тіс"], ["🔑", "кілт"], ["👜", "сөмке"]], "ok": 0}, {"t": "match", "q": "Найди пары", "pairs": [["Ботқа", "каша"], ["Сүлгі", "полотенце"], ["Аялдама", "остановка"], ["Кешкі ас", "ужин"]]}, {"t": "build", "q": "Собери: «Я просыпаюсь рано»", "tiles": ["Мен", "кеш", "ерте", "оянамын"], "ans": ["Мен", "ерте", "оянамын"]}, {"t": "choice", "q": "Что значит «Ол ұйықтап жатыр»?", "o": ["Он сейчас спит", "Он спит (обычно)", "Он проснулся"], "ok": 0}, {"t": "build", "q": "Собери: «Ты идёшь на работу?»", "tiles": ["Сен", "барасың", "жұмысқа", "ба?", "үйге"], "ans": ["Сен", "жұмысқа", "барасың", "ба?"]}, {"t": "choice", "q": "Как сказать по-казахски: «Завтрак»?", "o": ["Түскі ас", "Кешкі ас", "Таңғы ас"], "ok": 2}, {"t": "type", "q": "Напиши по-казахски: <b>отдыхаю</b>", "ans": ["Демаламын", "отдыхаю"]}, {"t": "type", "q": "Напиши по-казахски: <b>мыло</b>", "ans": ["Сабын", "мыло"]}];
+/*A2-END*/
 function ACC(t){ if(!t||!IS_RU||typeof t!=='string') return t; return t.replace(/[А-Яа-яЁё]+/g,w=>{ const r=STRESS[w.toLowerCase()]; if(!r) return w; return (w[0]!==w[0].toLowerCase())? r[0].toUpperCase()+r.slice(1) : r; }); }
 function glossKk(text){ if(noHints()) return ACC(text);
   const re=/[A-Za-zА-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІі]+/g, toks=[]; let m;
@@ -1789,12 +1814,32 @@ function drawCars(c,dt){ CARS.forEach(k=>{ const pa=ROADS[k.r]; if(k.w>0){ k.w-=
   const bob=k.w>0?0:Math.sin(FX.t*.5+k.r)*.6;
   const bx=Math.max(0,Math.max(560-x,x-730)), byy=Math.max(0,Math.max(735-y,y-810)); const ha=(k.r===2)?Math.min(1,Math.hypot(bx,byy)/25):1; if(ha<=0) return;
   c.save(); c.globalAlpha=ha; c.translate(x,y-10+bob); if(!right) c.scale(-1,1); c.rotate(ang); c.drawImage(carImg(k.col),-27,-17,54,34); c.restore(); }); }
+/* ===== A2 map (mountain valley) effects ===== */
+const RIVER2=[[700,175],[760,250],[905,335],[960,400],[1005,450],[960,520],[905,600],[830,660],[790,700]], LAKE2=[640,1600,690,930];
+function addFx2(im){ [[-80,40,260,90],[1400,20,300,100],[560,-10,220,80]].forEach(([x,y,w,h],i)=>im.appendChild(fxEl('sky cloud',x,y,w,h,{animationDelay:(-i*23)+'s'}))); }
+function drawMap2(c,dt){
+  // waterfall streaks
+  if(Math.random()<.9*dt){ for(let i=0;i<3;i++) FX.parts.push({k:'wf2',x:R(672,758),y:R(18,40),vy:R(1.1,1.9),l:R(7,13),a:R(.25,.55)}); }
+  // river & lake sparkles
+  if(Math.random()<.35*dt){ const z=Math.random(); let p; if(z<.45){ const j=Math.floor(R(0,RIVER2.length-1)), a=RIVER2[j], b=RIVER2[j+1], t=Math.random(); p=[a[0]+(b[0]-a[0])*t+R(-14,14),a[1]+(b[1]-a[1])*t+R(-8,8)]; } else p=[R(LAKE2[0],LAKE2[1]),R(LAKE2[2],LAKE2[3])]; FX.tw.push({x:p[0],y:p[1],t:0}); }
+  if(Math.random()<.03*dt) FX.rings.push({x:R(700,1500),y:R(720,920),r:2,a:.6});
+  for(let i=FX.parts.length-1;i>=0;i--){ const p=FX.parts[i]; if(p.k!=='wf2'){ FX.parts.splice(i,1); continue; }
+    p.vy+=.04*dt; p.y+=p.vy*dt; if(p.y>150){ FX.parts.splice(i,1); continue; }
+    c.fillStyle='rgba(255,255,255,'+p.a+')'; c.beginPath(); c.ellipse(p.x,p.y,1.4,p.l,0,0,7); c.fill(); }
+  const g=c.createRadialGradient(712,165,2,712,165,48+Math.sin(FX.t*.07)*6); g.addColorStop(0,'rgba(255,255,255,.55)'); g.addColorStop(1,'rgba(255,255,255,0)'); c.fillStyle=g; c.beginPath(); c.ellipse(712,165,70,26,0,0,7); c.fill();
+  // ferris wheel lights
+  const fw=[1330,458,50]; for(let i=0;i<10;i++){ const a=FX.t*.012+i*Math.PI/5, on=(Math.floor(FX.t/12)+i)%2; c.fillStyle=on?'rgba(255,240,150,.95)':'rgba(255,140,200,.8)'; c.beginPath(); c.arc(fw[0]+Math.cos(a)*fw[2],fw[1]+Math.sin(a)*fw[2],2.6,0,7); c.fill(); }
+  for(let i=FX.rings.length-1;i>=0;i--){ const r=FX.rings[i]; r.r+=.3*dt; r.a-=.01*dt; if(r.a<=0){FX.rings.splice(i,1);continue} c.strokeStyle='rgba(255,255,255,'+r.a+')'; c.lineWidth=1.4; c.beginPath(); c.ellipse(r.x,r.y,r.r,r.r*.42,0,0,7); c.stroke(); }
+  for(let i=FX.tw.length-1;i>=0;i--){ const w=FX.tw[i]; w.t+=dt/40; if(w.t>=1){FX.tw.splice(i,1);continue} const a=Math.sin(w.t*Math.PI), z=2+a*3; c.strokeStyle='rgba(255,255,255,'+a*.9+')'; c.lineWidth=1.2; c.beginPath(); c.moveTo(w.x-z,w.y); c.lineTo(w.x+z,w.y); c.moveTo(w.x,w.y-z); c.lineTo(w.x,w.y+z); c.stroke(); }
+  FX.birds.forEach(b=>{ b.x+=b.v*dt; if(b.x>1720){ b.x=-60; b.y=R(25,120);} const f=Math.sin(FX.t*.25+b.p)*4*b.s, w=9*b.s; c.strokeStyle='rgba(255,255,255,.95)'; c.lineWidth=1.8; c.beginPath(); c.moveTo(b.x-w,b.y-f); c.quadraticCurveTo(b.x-w/2,b.y-f-3,b.x,b.y); c.quadraticCurveTo(b.x+w/2,b.y-f-3,b.x+w,b.y-f); c.stroke(); });
+}
 function fxLoop(now){
   if(!FX.on) return; const cv=$('fxc'); if(!cv||!$('map').classList.contains('on')){ FX.on=false; return; }
   const dt=Math.min(50,now-FX.last)/16.7; FX.last=now; FX.t+=dt;
   const dpr=Math.min(2,window.devicePixelRatio||1), W=cv.clientWidth, H=cv.clientHeight;
   if(cv.width!==Math.round(W*dpr)){ cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); }
   const c=cv.getContext('2d'), k=W/1672*dpr; c.setTransform(k,0,0,k,0,0); c.clearRect(0,0,1672,941);
+  if(FX.map===1){ drawMap2(c,dt); requestAnimationFrame(fxLoop); return; }
   // spawn: waterfall streaks
   if(Math.random()<.7*dt){ for(let i=0;i<2;i++){ const x=R(222,276); FX.parts.push({k:'wf',x,y:R(444,452),vx:R(-.42,-.28),vy:R(.35,.6),l:R(5,8),a:R(.18,.4)}); } }
   // fountain jet
@@ -1843,28 +1888,30 @@ function addFx(im){
   [[-60,300,190,170,'cl1'],[-70,470,170,150,'cl2'],[-90,790,330,190,'cl1'],[1560,840,200,140,'cl2']].forEach(([x,y,w,h,c])=>im.appendChild(fxEl('cloud '+c,x,y,w,h)));
 }
 function openMap(first){
-  show('map'); const im=$('mImg'); im.querySelectorAll('.node,.ntag,#mAlma,.fx').forEach(e=>e.remove()); addFx(im);
+  show('map'); const im=$('mImg'); im.querySelectorAll('.node,.ntag,#mAlma,.fx').forEach(e=>e.remove());
+  if(VIEW===null||VIEW>LV()) VIEW=LV(); im.style.backgroundImage='url('+MAPS[VIEW]+')'; FX.map=VIEW; if(VIEW===0) addFx(im); else addFx2(im);
   const cur=Math.floor(ST.done/10);
-  TOPICS.forEach(([t,ic,[x,y]],i)=>{
+  TOPICS.forEach(([t,ic,[x,y]],i)=>{ if(Math.floor(i/10)!==VIEW) return;
     const n=document.createElement('button'); n.className='node '+(i<cur?'done':i===cur?'cur':'lock');
     n.style.left=(x/1672*100)+'%'; n.style.top=(y/941*100)+'%'; n.textContent=i<cur?'✓':i===cur?ic:'🔒';
     n.onclick=()=>{ sfx.tap(); if(i>cur){ toast('Сначала пройди тему «'+TOPICS[cur][0]+'» 🔒'); return; } openSheet(i); };
     im.appendChild(n);
-    const tg=document.createElement('div'); tg.className='ntag'+(i===cur?'':' l'); tg.textContent=(i+1)+'. '+t;
+    const tg=document.createElement('div'); tg.className='ntag'+(i===cur?'':' l'); tg.textContent=(i%10+1)+'. '+t;
     tg.style.left=(x/1672*100)+'%'; tg.style.top='calc('+(y/941*100)+'% '+(i===cur?(TAG_BELOW.includes(i)?'+ 9cqh':'- 17cqh'):'+ 6cqh')+')'; im.appendChild(tg);
   });
-  const [cx,cy]=TOPICS[Math.min(cur,9)][2];
+  const [cx,cy]=TOPICS[Math.max(VIEW*10,Math.min(cur,VIEW*10+9))][2];
   const a=document.createElement('img'); a.id='mAlma'; a.src='img/alma_wave.png'; a.style.left=(cx/1672*100)+'%'; a.style.top=(cy/941*100)+'%'; im.appendChild(a);
-  $('hudL').textContent=ST.done+' / 100 уроков'; $('hudW').textContent=dropsLeft()>9?'∞':dropsLeft(); $('hudS').textContent=ST.stars; $('hudD').textContent=streakNow();
+  $('hudLv').textContent=VIEW?'A2':'A1'; $('hudLvB').classList.toggle('sw',LV()>0); $('hudL').textContent=Math.max(0,Math.min(100,ST.done-VIEW*100))+' / 100 уроков'; $('hudW').textContent=dropsLeft()>9?'∞':dropsLeft(); $('hudS').textContent=ST.stars; $('hudD').textContent=streakNow();
   requestAnimationFrame(()=>{ const sc=$('mScroll'); sc.scrollLeft=im.offsetWidth*cx/1672-sc.clientWidth/2; });
   $('hint').style.opacity=1; setTimeout(()=>$('hint').style.opacity=0,2500); FX.on=false; setTimeout(fxStart,50);
   if(first) setTimeout(()=>openSheet(0),600);
 }
+function switchLv(){ if(LV()<1) return; sfx.tap(); VIEW=VIEW?0:1; openMap(); }
 function toast(t){ const h=$('hint'); h.textContent=t; h.style.opacity=1; clearTimeout(h._t); h._t=setTimeout(()=>{h.style.opacity=0;setTimeout(()=>h.textContent='← листай карту →',600)},2200); }
 function openSheet(ti){
-  $('shT').textContent=TOPICS[ti][1]+' '+TOPICS[ti][0]; $('shS').textContent='Тема '+(ti+1)+' · 10 уроков';
+  $('shT').textContent=TOPICS[ti][1]+' '+TOPICS[ti][0]; $('shS').textContent=(ti>=10?'A2 · ':'')+'Тема '+(ti%10+1)+' · 10 уроков';
   const box=$('lessons'); box.innerHTML='';
-  const names=ti===0?T1:ti===1?T2:ti===2?T3:ti===3?T4:ti===4?T5:ti===5?T6:ti===6?T7:ti===7?T8:ti===8?T9:ti===9?T10:Array.from({length:10},(_,k)=>k===9?'Тест':'Урок '+(k+1));
+  const names=(typeof TN!=='undefined'&&TN[ti])||[T1,T2,T3,T4,T5,T6,T7,T8,T9,T10][ti]||Array.from({length:10},(_,k)=>k===9?'Тест':'Урок '+(k+1));
   names.forEach((nm,k)=>{ const g=ti*10+k, id=(ti+1)+'-'+(k+1), has=!!L[id];
     const st=g<ST.done?'done':g===ST.done?'next':'';
     const b=document.createElement('button'); b.className='les '+st+(has?'':' soon');
@@ -1891,14 +1938,48 @@ function next(){
       LS.steps.push(...r); }
     else return finish(); }
   setBar(); foot(); const s=LS.steps[LS.i], B=$('lBody'); B.className=''; void B.offsetWidth; B.className='anim'; B.innerHTML='';
-  ({say,card,choice,pic,listen,build,type,read,posCard})[s.t](s,B);
+  ({say,card,choice,pic,listen,build,type,read,posCard,match,speak})[s.t](s,B);
 }
 function adv(){ LS.i++; next(); }
 function whoHtml(s){ const alma=s.who==='alma';
-  const ch=CH[s.who]||CH.apa; const face=alma?`<img class="face" src="img/alma_${s.f||'happy'}.png" alt="">`:`<div class="face ava" style="background:url(${ch[1]}) center/cover"></div>`;
+  const ch=CH[s.who]||CH.apa; const face=alma?`<img class="face" src="img/alma_${s.f||'happy'}.png" alt="">`:ch[1].startsWith('emo:')?`<div class="face ava emo">${ch[1].slice(4)}</div>`:`<div class="face ava" style="background:url(${ch[1]}) center/cover"></div>`;
   return `<div class="who">${face}<div style="flex:1"><div class="nm">${alma?'Алма':ch[0]}</div><div class="bubble"><span class="kk">${glossKk(s.kk)}</span>${s.a?`<button class="spk" onclick="play('${s.a}',${alma})">🔊</button>`:''}${s.ru?`<small>${s.ru}</small>`:''}</div></div></div>`; }
 function say(s,B){ B.innerHTML=whoHtml(s); play(s.a,s.who==='alma'); btn('Понятно 👍',0,'',adv); }
-function read(s,B){ B.innerHTML=`<div class="qt">Прочитай сообщение</div><div class="card" style="background:#eaf6ff;border-color:#bfe3fa"><div class="nm" style="font-weight:900;color:var(--sky);margin-bottom:2cqw">${s.title}</div><div class="kk" style="line-height:1.4">${glossKk(s.kk)}</div><details style="margin-top:3cqw;color:var(--mut);font-size:3.8cqw"><summary>Показать перевод</summary>${s.ru}</details></div>`; btn('Прочитала 👍',0,'',adv); }
+function read(s,B){ B.innerHTML=`<div class="qt">${s.q||'Прочитай сообщение'}</div><div class="card" style="background:#eaf6ff;border-color:#bfe3fa"><div class="nm" style="font-weight:900;color:var(--sky);margin-bottom:2cqw">${s.title}${s.a?`<span class="rdau"><button class="spk" onclick="play('${s.a}')">🔊</button><button class="spk" onclick="play('${s.a}',0,.75)">🐢</button></span>`:''}</div><div class="kk" style="line-height:1.4">${glossKk(s.kk)}</div><details style="margin-top:3cqw;color:var(--mut);font-size:3.8cqw"><summary>Показать перевод</summary>${s.ru}</details></div>`; btn('Прочитала 👍',0,'',adv); }
+function match(s,B){
+  const P=s.pairs.map((p,k)=>({k,a:p[0],b:p[1]})), L1=P.slice().sort(()=>Math.random()-.5), L2=P.slice().sort(()=>Math.random()-.5);
+  B.innerHTML=`<div class="qt">${s.q||'Найди пары'}</div><div class="mt"><div class="mc l"></div><div class="mc r"></div></div>`;
+  const cl=B.querySelector('.mc.l'), cr=B.querySelector('.mc.r'); let sel=null, left=P.length, err=0; btn('Проверить',1,'',()=>{});
+  const mk=(box,list,side)=>list.forEach(p=>{ const b=document.createElement('button'); b.className='op mi'; b.textContent=ACC(side?p.a:p.b); b._p=p; b._s=side; box.appendChild(b);
+    b.onclick=()=>{ if(b.classList.contains('okk')) return; sfx.tap(); if(!sel||sel._s===side){ if(sel) sel.classList.remove('sel'); sel=b; b.classList.add('sel'); if(side&&s.au&&s.au[p.k]) play(s.au[p.k]); return; }
+      const o=sel; sel=null; o.classList.remove('sel');
+      if(o._p===b._p){ o.classList.add('okk'); b.classList.add('okk'); sfx.ok(); if(--left===0) done(); }
+      else { err++; o.classList.add('no'); b.classList.add('no'); sfx.bad(); setTimeout(()=>{o.classList.remove('no');b.classList.remove('no')},600); } }; });
+  mk(cl,L1,0); mk(cr,L2,1);
+  function done(){ const st=LS.steps[LS.i]; if(!st._retry){ LS.checks++; if(err) LS.mist++; } foot('ok',err?'Готово! 👍':'Без ошибок! 🌟','', pickFace(OK_FACES,'ok')); btn('Дальше',0,'ok',adv); }
+}
+function lev(a,b){ const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i]); for(let j=1;j<=n;j++) d[0][j]=j; for(let i=1;i<=m;i++) for(let j=1;j<=n;j++) d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1)); return d[m][n]; }
+const SPEECH_LANG=IS_RU?'ru-RU':'kk-KZ';
+function speechStart(cb){
+  window.onSpeech=r=>{ window.onSpeech=null; cb(r); };
+  if(window.AndroidSpeech){ try{ AndroidSpeech.start(SPEECH_LANG); return; }catch(e){} }
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition; if(!SR){ window.onSpeech({ok:false,err:'none'}); return; }
+  try{ const r=new SR(); r.lang=SPEECH_LANG; r.maxAlternatives=3; r.onresult=e=>window.onSpeech&&window.onSpeech({ok:true,text:[...e.results[0]].map(x=>x.transcript).join('|')}); r.onerror=e=>window.onSpeech&&window.onSpeech({ok:false,err:e.error}); r.onend=()=>setTimeout(()=>window.onSpeech&&window.onSpeech({ok:false,err:'nomatch'}),300); r.start(); }catch(e){ window.onSpeech({ok:false,err:'none'}); }
+}
+function speak(s,B){
+  B.innerHTML=`<div class="qt">${s.q||'Скажи вслух'}</div><div class="card spkc"><div class="kk" style="font-size:6.4cqw;font-weight:900">${ACC(s.x)}${s.a?` <button class="spk" onclick="play('${s.a}')">🔊</button>`:''}</div><small>${s.tr||''}</small></div><button class="mic" id="micB">🎤</button><div class="heard" id="heard"></div><button class="skipb" id="skipB">${s.skip||'Сейчас не могу говорить'}</button>`;
+  let tries=0; const want=norm(s.x.replace(/\u0301/g,''));
+  $('skipB').onclick=()=>{ sfx.tap(); adv(); };
+  $('micB').onclick=()=>{ sfx.tap(); const m=$('micB'); m.classList.add('rec'); $('heard').textContent=s.lis||'Слушаю…';
+    speechStart(r=>{ m.classList.remove('rec');
+      if(!r.ok){ $('heard').textContent=r.err==='none'?(s.nomic||'Микрофон недоступен на этом устройстве'):(s.again||'Не расслышала. Нажми 🎤 и скажи ещё раз'); if(r.err==='none') btn('Дальше',0,'',adv); return; }
+      const alts=r.text.split('|').map(t=>norm(t)); const best=alts.map(t=>1-lev(t,want)/Math.max(want.length,1)).reduce((a,b)=>Math.max(a,b),0);
+      $('heard').textContent=(s.heardT||'Услышала: ')+'«'+r.text.split('|')[0]+'»'; tries++;
+      if(best>=.75){ const st=LS.steps[LS.i]; if(!st._retry) LS.checks++; sfx.ok(); foot('ok',['Отлично сказано! 🎉','Керемет! 🌟','Молодец!'][tries%3],'',pickFace(OK_FACES,'ok')); btn('Дальше',0,'ok',adv); }
+      else { sfx.bad(); foot('bad',s.badT||'Почти! Попробуй ещё раз',(s.wantT||'Нужно: ')+'<b>'+ACC(s.x)+'</b>','think'); if(tries>=2) btn('Дальше',0,'bad',adv); }
+    }); };
+  btn('Дальше',1,'',()=>{});
+}
 function card(s,B){ B.innerHTML=`<div class="card"><div class="ic">${ico(s.ic||'',1)}</div><span class="new">${s.title||'Новое'}</span>${s.pairs.map(([k,r])=>`<div class="pair"><b>${ACC(k)}</b><span>— ${r}</span></div>`).join('')}${s.note?`<div class="note">💡 ${s.note}</div>`:''}</div>`; btn('Понятно 👍',0,'',adv); }
 function judge(ok,correctTxt,why){ const st=LS.steps[LS.i]; if(!st._retry) LS.checks++; if(!ok) LS.redo.push(st); else if(st._retry) LS.fixed++; if(ok){ sfx.ok(); foot('ok',['Верно! 🎉','Отлично!','Молодец!','Так держать!','Керемет! 🌟','Жарайсың! 💪'][LS.i%6],'', pickFace(OK_FACES,'ok')); btn('Дальше',0,'ok',adv); }
   else { if(!st._retry) LS.mist++; sfx.bad(); foot('bad','Не совсем…',(why?why+'<br>':'')+'Правильно: <b>'+ACC(correctTxt)+'</b>','think'); btn('Понятно',0,'bad',adv); } }
@@ -1934,7 +2015,7 @@ const MQP=IS_RU?'rmq_':'mq_';
 function starStr(n){ return n?'<span class="lst">'+'★'.repeat(n)+'<i>'+'★'.repeat(3-n)+'</i></span>':''; }
 function finish(){
   setBar(); sfx.win(); const perfect=LS.mist===0, isTest=/-10$/.test(LS.id), earn=isTest?50:10+(perfect?5:0);
-  const firstTime=LS.g===ST.done; if(firstTime){ ST.done++; ST.stars+=earn; useDrop(); } const sc=LS.mist===0?3:LS.mist<=2?2:1; if(!ST.ls[LS.id]||ST.ls[LS.id]<sc) ST.ls[LS.id]=sc; const newDay=bumpStreak(); save();
+  const firstTime=LS.g===ST.done; if(firstTime){ ST.done++; if(ST.done===100) VIEW=1; ST.stars+=earn; useDrop(); } const sc=LS.mist===0?3:LS.mist<=2?2:1; if(!ST.ls[LS.id]||ST.ls[LS.id]<sc) ST.ls[LS.id]=sc; const newDay=bumpStreak(); save();
   const acc=LS.checks?Math.round((LS.checks-LS.mist)/LS.checks*100):100;
   $('rT').textContent=perfect?'Идеально! 🌟':'Урок пройден! 🎉';
   $('rS').textContent=(ST.name?ST.name+', ':'')+(perfect?'ни одной ошибки!':'ты исправил(а) все ошибки 💪 Так и учатся!');
@@ -1944,7 +2025,7 @@ function finish(){
   $('rImg').src='img/alma_'+pickFace(END_FACES,'end')+'.png'; show('result'); confetti();
   $('rNext').onclick=()=>{ sfx.tap(); openMap(); };
 }
-function openMenu(){ try{sfx.tap()}catch(e){} $('mnName').textContent=ST.name||'Алма'; $('mnProg').textContent=ST.done+' / 100 уроков · ⭐ '+ST.stars;
+function openMenu(){ try{sfx.tap()}catch(e){} $('mnName').textContent=ST.name||'Алма'; $('mnProg').textContent=(ST.done>=100?'A2 · '+(ST.done-100):ST.done)+' / 100 уроков · ⭐ '+ST.stars;
   $('mnMq').textContent=Math.min(ST.done,MAQAL.length)+' / '+MAQAL.length; 
   $('menu').classList.add('on'); }
 function closeMenu(){ $('menu').classList.remove('on'); }

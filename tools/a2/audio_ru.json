@@ -1,0 +1,116 @@
+[
+{
+"key": "a2r_11_1_0",
+"text": "Доброе утро, Алма! Вставай!",
+"who": "mom",
+"voice": "Kari"
+},
+{
+"key": "a2r_11_1_7",
+"text": "Встаю рано",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_11_2_6",
+"text": "Алма, где полотенце?",
+"who": "dad",
+"voice": "Alexander"
+},
+{
+"key": "a2r_11_2_9",
+"text": "Я умываюсь",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_11_3_3",
+"text": "Быстрее одевайся! Не опаздывай!",
+"who": "mom",
+"voice": "Kari"
+},
+{
+"key": "a2r_11_3_9",
+"text": "Я опаздываю",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_11_4_0",
+"text": "Завтрак готов!",
+"who": "mom",
+"voice": "Kari"
+},
+{
+"key": "a2r_11_4_8",
+"text": "Я ем кашу",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_11_5_5",
+"text": "Мы встаём в семь.",
+"who": "mom",
+"voice": "Kari"
+},
+{
+"key": "a2r_11_5_7",
+"text": "В восемь",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_11_6_3",
+"text": "Привет, Алма! Куда идёшь?",
+"who": "nb",
+"voice": "Omin"
+},
+{
+"key": "a2r_11_6_7",
+"text": "Куда ты идёшь?",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_11_7_12",
+"text": "Читаю газету.",
+"who": "dad",
+"voice": "Alexander"
+},
+{
+"key": "a2r_11_7_16",
+"text": "Ты просыпаешься рано?",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_11_8_3",
+"text": "Ужин готов, дети!",
+"who": "gma",
+"voice": "Grandma Titina - Relaxed and Reassuring"
+},
+{
+"key": "a2r_11_8_7",
+"text": "Спокойной ночи!",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_11_9_1",
+"text": "Я просыпаюсь в семь. Умываюсь, чищу зубы.   Завтракаю: каша и чай. В восемь иду на урок.   Вечером прихожу домой, отдыхаю. В десять ложусь спать.",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_11_9_4",
+"text": "Ложусь спать в десять",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+},
+{
+"key": "a2r_11_10_2",
+"text": "В девять",
+"who": "narr",
+"voice": "Victoria - Warm Female Narrator"
+}
+]
