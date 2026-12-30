@@ -537,7 +537,7 @@ function judge(s,ok,right,why){
   const u=U(), isHook=s.kind==='hook', test=LS.b.test;
   if(!isHook&&!s._redo){ LS.checks++; if(!ok){ LS.mist++; } LS.results.push({skill:s.skill,ok}); }
   if(!isHook) srs(s,ok);
-  if(isHook){ ok?sfx.ok():sfx.tap(); foot(ok?'ok':'bad',ok?u.hookOk:u.hookNo,(ok?'':u.right+'<b>'+right+'</b><br>')+why,ok?'wow':'think'); btn(u.next,0,ok?'ok':'',adv); return; }
+  if(isHook){ ok?sfx.ok():sfx.tap(); foot(ok?'ok':'bad',ok?u.hookOk:u.hookNo,(ok||(s._t&&s._t.tol)?'':u.right+'<b>'+right+'</b><br>')+why,ok?'wow':'think'); btn(u.next,0,ok?'ok':'',adv); return; }
   if(ok){ sfx.ok(); LS.streak++; LS.miss2=0; foot('ok',pickA(u.ok),why,pickA(OK_FACES)); if(LS.streak>=3) harder(); }
   else { sfx.bad(); LS.streak=0; LS.miss2++; if(!s._redo&&!test) LS.redo.push(s); foot('bad',u.bad,u.right+'<b>'+right+'</b><br>'+why,'think'); if(LS.miss2>=2) easier(); }
   btn(ok?u.next:u.got,0,ok?'ok':'bad',adv);
