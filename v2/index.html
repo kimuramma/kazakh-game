@@ -2111,7 +2111,7 @@ function addFx(im){
 }
 function openMap(first){
   show('map'); const im=$('mImg'); im.querySelectorAll('.node,.ntag,#mAlma,.fx').forEach(e=>e.remove());
-  if(VIEW===null||VIEW>LV()) VIEW=LV(); im.style.backgroundImage='url('+MAPS[VIEW]+')'; FX.map=VIEW; if(VIEW===0) addFx(im); else if(VIEW===1) addFx2(im); else if(typeof addFx3==='function') addFx3(im);
+  if(VIEW===null||VIEW>LVN.length-1) VIEW=LV(); im.style.backgroundImage='url('+MAPS[VIEW]+')'; FX.map=VIEW; if(VIEW===0) addFx(im); else if(VIEW===1) addFx2(im); else if(typeof addFx3==='function') addFx3(im);
   const cur=Math.floor(ST.done/10);
   TOPICS.forEach(([t,ic,[x,y]],i)=>{ if(Math.floor(i/10)!==VIEW) return;
     const n=document.createElement('button'); n.className='node '+(i<cur?'done':i===cur?'cur':'lock');
@@ -2129,9 +2129,10 @@ function openMap(first){
   if(first) setTimeout(()=>openSheet(0),600);
 }
 function switchLv(){ openMenu(); }
-function goLv(i){ if(i>LV()){ try{sfx.tap()}catch(e){} toast(i>=LVN.length?L_NAMES[i]+' — скоро':'Сначала пройдите 100 уроков '+LVN[i-1]); return; } sfx.tap(); VIEW=i; closeMenu(); openMap(); }
+function goLv(i){ if(i>LVU()){ try{sfx.tap()}catch(e){} toast(i>=LVN.length?L_NAMES[i]+' — скоро':'Сначала пройдите 100 уроков '+LVN[i-1]); return; } sfx.tap(); VIEW=i; closeMenu(); openMap(); }
 const L_NAMES=['A1','A2','B1','B2'];
-function renderLv(){ const L=L_NAMES, cur=VIEW===null?LV():VIEW; $('lvRow').innerHTML=L.map((n,i)=>{ const lock=i>LV()||i>=LVN.length, cls='lt'+(i===cur?' cur':'')+(lock?' lock':''), sub=lock?'🔒':(i<LV()?'✓':''); return (i?'<span class="ar'+(lock?' off':'')+'">➜</span>':'')+'<button class="'+cls+'" onclick="goLv('+i+')">'+n+(sub?'<i>'+sub+'</i>':'')+'</button>'; }).join(''); }
+function LVU(){ return LVN.length-1; } // карты всех готовых уровней открыты для просмотра, уроки — по прогрессу
+function renderLv(){ const L=L_NAMES, cur=VIEW===null?LV():VIEW, U=LVU(); $('lvRow').innerHTML=L.map((n,i)=>{ const lock=i>U||i>=LVN.length, cls='lt'+(i===cur?' cur':'')+(lock?' lock':''), sub=lock?'🔒':(i<LV()?'✓':''); return (i?'<span class="ar'+(lock?' off':'')+'">➜</span>':'')+'<button class="'+cls+'" onclick="goLv('+i+')">'+n+(sub?'<i>'+sub+'</i>':'')+'</button>'; }).join(''); }
 function toast(t){ const h=$('hint'); h.textContent=t; h.style.opacity=1; clearTimeout(h._t); h._t=setTimeout(()=>{h.style.opacity=0;setTimeout(()=>h.textContent='← листай карту →',600)},2200); }
 function openSheet(ti){
   $('shT').textContent=TOPICS[ti][1]+' '+TOPICS[ti][0]; $('shS').textContent=(ti>=10?LVN[Math.floor(ti/10)]+' · ':'')+'Тема '+(ti%10+1)+' · 10 уроков';
