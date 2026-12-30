@@ -65,7 +65,7 @@
   <div class="st2"><span>🔥 <b id="hD">0</b></span><span>⭐ <b id="hS">0</b></span></div>
   <img src="img/alma_happy.png" alt="">
   <h2 id="hT"></h2>
-  <div class="tp"><small id="hLv"></small><b id="hL"></b><span id="hN" style="color:var(--mut);font-size:3.8cqw"></span><div class="bar"><i id="hBar"></i></div></div>
+  <div class="tp" onclick="openList()"><small id="hLv"></small><b id="hL"></b><span id="hN" style="color:var(--mut);font-size:3.8cqw"></span><div class="bar"><i id="hBar"></i></div></div>
   <div class="bot"><button class="btn" id="hGo" onclick="startNext()"></button></div>
 </div></section>
 
@@ -103,8 +103,7 @@
   <div class="mh"><div style="font-size:9cqw">🧮</div><div><b id="mnT"></b><small id="mnProg"></small></div></div>
   <button class="mi" onclick="closeMenu();openList()"><span>📚</span><i id="mnL" style="font-style:normal"></i></button>
   <button class="mi" onclick="closeMenu();show('mlang')"><span>🌐</span><i id="mnLang" style="font-style:normal"></i></button>
-  <button class="mi" onclick="switchCourse()"><span>🔁</span><i id="mnC" style="font-style:normal"></i></button>
-  <div class="lvb"><small id="mnLv"></small><div id="lvRow"></div></div>
+  <div class="lvb"><small id="mnLv"></small><div id="subRow"><button class="sb" onclick="subTap('kk')"><span>🇰🇿</span>Қазақ тілі</button><button class="sb" onclick="subTap('ru')"><span>🇷🇺</span>Русский язык</button><button class="sb cur" onclick="closeMenu()"><span>🧮</span>Математика</button></div></div>
   <div class="mv" onclick="devTap()">SHEBY STUDIO</div>
 </div></div>
 <div id="hint" style="opacity:0"></div>
@@ -130,7 +129,7 @@ const UI={
   tfT:'Верно',tfF:'Неверно',ordHint:'Нажимайте по порядку',typeHere:'?',skip:'Пропустить',
   resT:'Урок пройден!',stars:'ЗВЁЗДЫ',acc:'ТОЧНОСТЬ',testOk:'Проверка пройдена!',testNo:'Почти! Попробуем ещё раз',again:'Ещё раз ▶',weak:'Повторите правила:',
   exitT:'Выйти из урока?',exitS:'Прогресс этого урока не сохранится.',stay:'Продолжить',leave:'Выйти',
-  list:'Все уроки',lang:'Язык: Русский',course:'Сменить курс',lvl:'Уровень',levelN:'Уровень',soon:'скоро',locked:'Сначала пройдите предыдущие уроки',
+  list:'Все уроки',lang:'Язык: Русский',course:'Сменить курс',lvl:'Уровень',subj:'Что изучаю',levelN:'Уровень',soon:'скоро',locked:'Сначала пройдите предыдущие уроки',
   title:'Математика и логика',done:'уроков пройдено',allDone:'Все готовые уроки пройдены! Новые темы — скоро',redo:'Исправляем ошибки',
   types:{review:'🔁 Повторение',big:'🔁 Большое повторение',test:'✅ Проверка'},dev:['🧪 Режим теста: все уроки открыты','Режим теста выключен'],drop:'Капли на сегодня закончились'},
  kk:{check:'Тексеру',next:'Әрі қарай',got:'Түсінікті 👍',start:'Сабақты бастау',cont:'Жалғастыру ▶',nextL:'Келесі сабақ ▶',home:'Басты бетке',lesson:'Сабақ',of:'/',
@@ -139,7 +138,7 @@ const UI={
   tfT:'Дұрыс',tfF:'Дұрыс емес',ordHint:'Ретімен басыңыз',typeHere:'?',skip:'Өткізіп жіберу',
   resT:'Сабақ аяқталды!',stars:'ЖҰЛДЫЗДАР',acc:'ДӘЛДІК',testOk:'Тексеру сәтті өтті!',testNo:'Сәл қалды! Тағы байқап көрейік',again:'Тағы бір рет ▶',weak:'Ережелерді қайталаңыз:',
   exitT:'Сабақтан шығасыз ба?',exitS:'Бұл сабақтың нәтижесі сақталмайды.',stay:'Жалғастыру',leave:'Шығу',
-  list:'Барлық сабақтар',lang:'Тіл: Қазақша',course:'Курсты ауыстыру',lvl:'Деңгей',levelN:'Деңгей',soon:'жақында',locked:'Алдымен алдыңғы сабақтарды өтіңіз',
+  list:'Барлық сабақтар',lang:'Тіл: Қазақша',course:'Курсты ауыстыру',lvl:'Деңгей',subj:'Не үйренемін',levelN:'Деңгей',soon:'жақында',locked:'Алдымен алдыңғы сабақтарды өтіңіз',
   title:'Математика және логика',done:'сабақ өтілді',allDone:'Дайын сабақтардың бәрі өтілді! Жаңа тақырыптар — жақында',redo:'Қателерді түзетеміз',
   types:{review:'🔁 Қайталау',big:'🔁 Үлкен қайталау',test:'✅ Тексеру'},dev:['🧪 Тест режимі: барлық сабақ ашық','Тест режимі өшірілді'],drop:'Бүгінгі тамшылар бітті'}};
 const U=()=>UI[LANG||'ru'];
@@ -269,13 +268,11 @@ function ruleOf(id){ for(const t of M.TOPICS) for(const l of t.lessons) if(l.ski
 function askExit(){ sfx.tap(); const u=U(); $('dT').textContent=u.exitT; $('dS').textContent=u.exitS; $('dStay').textContent=u.stay; $('dLeave').textContent=u.leave; $('dlg').classList.add('on'); }
 
 /* ---------- меню и список ---------- */
-function openMenu(){ sfx.tap(); const u=U(); $('mnT').textContent=u.title; $('mnProg').textContent=ST.done+' '+u.done+' · ⭐ '+ST.stars; $('mnL').textContent=u.list; $('mnLang').textContent=u.lang; $('mnC').textContent=u.course; $('mnLv').innerHTML=u.lvl;
-  const cur=M.TOPICS[ALL[Math.min(ST.done,ALL.length-1)].ti].level, has=new Set(M.TOPICS.map(t=>t.level));
-  $('lvRow').innerHTML=[0,1,2,3].map(i=>(i?'<span class="ar'+(has.has(i)?'':' off')+'">➜</span>':'')+`<button class="lt${i===cur?' cur':''}${has.has(i)?'':' lock'}" onclick="lvTap(${i})">${i}${has.has(i)?'':'<i>🔒</i>'}</button>`).join('');
+function openMenu(){ sfx.tap(); const u=U(); $('mnT').textContent=u.title; $('mnProg').textContent=ST.done+' '+u.done+' · ⭐ '+ST.stars; $('mnL').textContent=u.list; $('mnLang').textContent=u.lang; $('mnLv').innerHTML=u.subj;
   $('menu').classList.add('on'); }
 function closeMenu(){ $('menu').classList.remove('on'); }
 function lvTap(i){ sfx.tap(); if(!M.TOPICS.some(t=>t.level===i)){ toast(tx(M.LEVELS[i])+' — '+U().soon); return; } closeMenu(); openList(); }
-function switchCourse(){ try{localStorage.removeItem('alma_course')}catch(e){} location.replace('index.html'); }
+function subTap(c){ sfx.tap(); try{localStorage.setItem('alma_course',c)}catch(e){} location.replace(c==='ru'?'ru.html':'index.html'); }
 function openList(){ const u=U(); show('mlist'); $('mlT').textContent=u.list; let h='', lv=-1;
   M.TOPICS.forEach((t,ti)=>{ if(t.level!==lv){ lv=t.level; h+=`<div class="lvh">${LVT(lv)} · ${tx(M.LEVELS[lv])}</div>`; } h+=`<h3>${t.id} ${tx(t.title)}</h3>`;
     t.lessons.forEach((l,li)=>{ const g=ALL.findIndex(a=>a.ti===ti&&a.li===li), lock=g>ST.done&&!dev(), st=ST.ls[ALL[g].id]||0;

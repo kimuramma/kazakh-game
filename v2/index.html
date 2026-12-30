@@ -277,6 +277,8 @@ body{color:var(--ink)}
 #menu .mi.pro{background:linear-gradient(90deg,#fff3c4,#ffe08a)}
 #menu .mi em{margin-left:auto;font-style:normal;font-size:3.6cqw;color:var(--mut)}
 #menu .lvb{position:absolute;left:4cqw;right:4cqw;bottom:11cqw;background:rgba(255,255,255,.55);border-radius:4cqw;padding:3cqw}
+#subRow{display:flex;gap:2cqw}#subRow .sb{flex:1;background:#fff;border-radius:3.6cqw;padding:2.4cqw 1cqw;font-weight:900;font-size:2.9cqw;color:var(--lavT);box-shadow:0 1cqw 0 var(--lav);line-height:1.15;display:flex;flex-direction:column;align-items:center;gap:1cqw}#subRow .sb span{font-size:6cqw}#subRow .sb.cur{background:var(--pink,#ff7aa8);color:#fff;box-shadow:0 1cqw 0 #c94f7c}
+#lvDlg{position:absolute;inset:0;background:rgba(20,20,50,.45);display:none;align-items:flex-start;justify-content:center;z-index:35;padding-top:20cqw}#lvDlg.on{display:flex}#lvDlg .c{width:84%;background:var(--mbg,#B9E3A8);border-radius:5cqw;padding:4cqw;animation:pop .3s}#lvDlg small{display:block;font-size:3.4cqw;color:var(--mut);font-weight:900;margin-bottom:2.4cqw}
 #menu .lvb small{display:block;font-size:3.2cqw;color:var(--mut);font-weight:900;margin-bottom:2cqw}
 #lvRow{display:flex;align-items:center;justify-content:space-between}
 #lvRow .lt{flex:none;width:11.5cqw;height:12cqw;border-radius:3.6cqw;background:#fff;color:var(--lavT);font-weight:900;font-size:4.6cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 1cqw 0 var(--lav);line-height:1.05}
@@ -349,11 +351,10 @@ body{color:var(--ink)}
     <div class="mh" onclick="editName()"><div class="av"></div><div><b><span id="mnName">Алма</span> <span class="ed">✏️</span></b><small id="mnProg"></small></div></div>
     <button class="mi" id="mnMqB" onclick="closeMenu();openMaq()"><span>📜</span>Мақалдар<em id="mnMq"></em></button>
     <button class="mi pro" onclick="closeMenu();openPro()"><span>👑</span>Подписка Premium<em>скоро</em></button>
-    <button class="mi" onclick="switchCourse()"><span>🌐</span>Сменить язык</button>
     <button class="mi" onclick="closeMenu();openSet()"><span>⚙️</span>Настройки</button>
     <button class="mi" onclick="closeMenu();toast('Политика конфиденциальности — скоро')"><span>🔒</span>Конфиденциальность</button>
     <button class="mi" onclick="closeMenu();toast('Напишите нам — скоро')"><span>✉️</span>Написать нам</button>
-    <div class="lvb"><small>Уровень</small><div id="lvRow"></div></div>
+    <div class="lvb"><small>Что изучаю</small><div id="subRow"><button class="sb" data-c="kk" onclick="subTap('kk')"><span>🇰🇿</span>Қазақ тілі</button><button class="sb" data-c="ru" onclick="subTap('ru')"><span>🇷🇺</span>Русский язык</button><button class="sb" data-c="math" onclick="subTap('math')"><span>🧮</span>Математика</button></div></div>
     <div class="mv" onclick="devTap()">SHEBY STUDIO</div>
   </div></div>
 </section>
@@ -385,6 +386,7 @@ body{color:var(--ink)}
   <div class="bot"><button class="btn sun" id="rNext">Дальше</button></div>
 </section>
 
+<div id="lvDlg" onclick="if(event.target===this)this.classList.remove('on')"><div class="c"><small>Уровень</small><div id="lvRow"></div></div></div>
 <div id="tip"></div>
 <div id="dlgN" class="dlgW" onclick="if(event.target===this)this.classList.remove('on')"><div class="c">
   <img src="img/alma_wave.png" alt="">
@@ -2129,8 +2131,9 @@ function openMap(first){
   $('hint').style.opacity=1; setTimeout(()=>$('hint').style.opacity=0,2500); FX.on=false; setTimeout(fxStart,50);
   if(first) setTimeout(()=>openSheet(0),600);
 }
-function switchLv(){ openMenu(); }
-function goLv(i){ if(i>LVU()){ try{sfx.tap()}catch(e){} toast(i>=LVN.length?L_NAMES[i]+' — скоро':'Сначала пройдите 100 уроков '+LVN[i-1]); return; } sfx.tap(); VIEW=i; closeMenu(); openMap(); }
+function switchLv(){ try{sfx.tap()}catch(e){} renderLv(); $('lvDlg').classList.add('on'); }
+function subTap(c){ try{sfx.tap()}catch(e){} if(c===(IS_RU?'ru':'kk')){ closeMenu(); return; } chooseCourse(c); }
+function goLv(i){ if(i>LVU()){ try{sfx.tap()}catch(e){} toast(i>=LVN.length?L_NAMES[i]+' — скоро':'Сначала пройдите 100 уроков '+LVN[i-1]); return; } sfx.tap(); VIEW=i; closeMenu(); $('lvDlg').classList.remove('on'); openMap(); }
 const L_NAMES=['A1','A2','B1','B2'];
 function LVU(){ return LVN.length-1; } // карты всех готовых уровней открыты для просмотра, уроки — по прогрессу
 function renderLv(){ const L=L_NAMES, cur=VIEW===null?LV():VIEW, U=LVU(); $('lvRow').innerHTML=L.map((n,i)=>{ const lock=i>U||i>=LVN.length, cls='lt'+(i===cur?' cur':'')+(lock?' lock':''), sub=lock?'🔒':(i<LV()?'✓':''); return (i?'<span class="ar'+(lock?' off':'')+'">➜</span>':'')+'<button class="'+cls+'" onclick="goLv('+i+')">'+n+(sub?'<i>'+sub+'</i>':'')+'</button>'; }).join(''); }
@@ -2252,7 +2255,7 @@ function finish(){
   $('rImg').src='img/alma_'+pickFace(END_FACES,'end')+'.png'; show('result'); confetti();
   $('rNext').onclick=()=>{ sfx.tap(); openMap(); };
 }
-function openMenu(){ try{sfx.tap()}catch(e){} renderLv(); $('mnName').textContent=ST.name||'Алма'; $('mnProg').textContent=(ST.done>=100?LVN[LV()]+' · '+(ST.done-LV()*100):ST.done)+' / 100 уроков · ⭐ '+ST.stars;
+function openMenu(){ try{sfx.tap()}catch(e){} document.querySelectorAll('#subRow .sb').forEach(b=>b.classList.toggle('cur',b.dataset.c===(IS_RU?'ru':'kk'))); $('mnName').textContent=ST.name||'Алма'; $('mnProg').textContent=(ST.done>=100?LVN[LV()]+' · '+(ST.done-LV()*100):ST.done)+' / 100 уроков · ⭐ '+ST.stars;
   $('mnMq').textContent=Math.min(ST.done,MAQAL.length)+' / '+MAQAL.length; 
   $('menu').classList.add('on'); }
 function closeMenu(){ $('menu').classList.remove('on'); }
