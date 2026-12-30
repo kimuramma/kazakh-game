@@ -136,7 +136,7 @@ def build(course, lessons, topic):
                 opts = parts[1:]; order = list(range(len(opts))); rnd.shuffle(order)
                 steps.append(dict(t='choice', q=tg(parts[0]), o=[tg(opts[k]) for k in order], ok=order.index(0)))
             else: raise ValueError('unknown cmd %s in %s' % (c, lid))
-        out.append("L['%s']=%s;" % (lid, json.dumps(steps, ensure_ascii=False)))
+        out.append((lid, steps))
     for a in audio:
         v = VOICE[course]; a['voice'] = v.get(a['who'], v['default'])
     return out, names, stress, dic, ph, audio
@@ -152,6 +152,14 @@ def main():
             chunks += out; TN[n - 1] = names; ST.update(stress); AU += audio
             for k, v in dic.items(): DI.setdefault(k, v)
             for k, v in ph.items(): PHR.setdefault(k, v)
+        # «Скажи вслух»: give a 🔊 sample when the same phrase is already recorded somewhere
+        def nk(t): return re.sub(r'[^\w\s]', '', plain(t).replace('\u0301', '')).strip().lower()
+        rec = {}
+        for a in AU: rec.setdefault(nk(a['text']), a['key'])
+        for lid, steps in chunks:
+            for o in steps:
+                if o['t'] == 'speak' and 'a' not in o and nk(o['x']) in rec: o['a'] = rec[nk(o['x'])]
+        chunks = ["L['%s']=%s;" % (lid, json.dumps(steps, ensure_ascii=False)) for lid, steps in chunks]
         ch = {k: [v[0] if course == 'kk' else v[1], v[2]] for k, v in CHX.items()}
         js = ['const TN=%s;' % json.dumps({str(k): v for k, v in TN.items()}, ensure_ascii=False),
               'Object.assign(CH,%s);' % json.dumps(ch, ensure_ascii=False),
