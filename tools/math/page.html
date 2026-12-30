@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Математика и логика</title>
+<!--STYLE-->
+<style>
+/* ===== математика ===== */
+#mlang,#home{background:linear-gradient(180deg,var(--lav) 0%,var(--yel) 60%)}
+#mlang .in,#home .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:12cqw 7cqw 8cqw;text-align:center}
+#mlang img,#home img{width:38cqw;animation:bob 3s ease-in-out infinite}
+#mlang h2,#home h2{font-size:6.6cqw;margin:4cqw 0 1cqw;color:var(--lavT)}
+#mlang h2 small,#home h2 small{display:block;font-size:4cqw;color:var(--mut);margin-top:1.5cqw}
+#mlang .btn{margin-top:4cqw}
+#home .tp{margin-top:6cqw;width:100%;background:#fff;border-radius:6cqw;padding:5cqw;box-shadow:0 1.6cqw 0 var(--lav)}
+#home .tp small{display:block;color:var(--mut);font-size:3.6cqw;font-weight:900;letter-spacing:.04em;text-transform:uppercase}
+#home .tp b{display:block;font-size:6cqw;margin:2cqw 0;color:var(--lavT)}
+#home .tp .bar{height:3cqw;border-radius:2cqw;background:#e9e4b8;overflow:hidden;margin-top:3cqw}
+#home .tp .bar i{display:block;height:100%;background:linear-gradient(#c9dc7c,var(--pis))}
+#home .bot{position:absolute;left:7cqw;right:7cqw;bottom:9cqw}
+#home .mnb{position:absolute;left:4cqw;top:4cqw;width:12cqw;height:12cqw;border-radius:4cqw;background:#fff;font-size:6cqw;box-shadow:0 1cqw 0 var(--lav)}
+#home .st2{position:absolute;right:4cqw;top:4cqw;display:flex;gap:2cqw}
+#home .st2 span{background:#fff;border-radius:4cqw;padding:2.4cqw 3.4cqw;font-weight:900;font-size:4.2cqw;box-shadow:0 1cqw 0 var(--lav)}
+.mq{font-size:7.4cqw;font-weight:900;text-align:center;margin:3cqw 0 5cqw;color:var(--lavT);line-height:1.25;word-break:break-word}
+.mq.long{font-size:5.4cqw;text-align:left}
+.tag{display:inline-block;font-size:3.2cqw;font-weight:900;letter-spacing:.05em;text-transform:uppercase;padding:1cqw 3cqw;border-radius:3cqw;margin-bottom:3cqw;background:var(--lav);color:var(--lavT)}
+.tag.lg{background:#ffe0b8;color:#8a4b00}.tag.fe{background:#ffd5d5;color:#9b2c2c}.tag.old{background:#dcefc0;color:#4d6b12}.tag.hk{background:#fff2a8;color:#7a6000}
+.ansbox{min-height:16cqw;border-radius:4cqw;background:#fff;border:0.6cqw solid var(--line);font-size:8cqw;font-weight:900;display:flex;align-items:center;justify-content:center;letter-spacing:.04em;color:var(--lavT)}
+.ansbox.empty{color:#c9c3dc}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4cqw;margin-top:4cqw}
+.kp button{height:12.5cqw;border-radius:3.6cqw;background:#fff;font-size:6.4cqw;font-weight:900;color:var(--lavT);box-shadow:0 1cqw 0 var(--lav)}
+.kp button:active{transform:translateY(1cqw);box-shadow:none}
+.tfb{display:flex;gap:3cqw}.tfb .op{flex:1;text-align:center}
+.ord{display:flex;flex-wrap:wrap;gap:2.4cqw;min-height:14cqw;padding:2.4cqw;border-radius:4cqw;border:0.6cqw dashed var(--lavD);margin-bottom:4cqw}
+.ord .op,.ordb .op{padding:3cqw 3.6cqw;font-size:4.8cqw}
+.ordb{display:flex;flex-wrap:wrap;gap:2.4cqw}
+.ordb .op.used{visibility:hidden}
+.op.fe{text-align:left;font-size:4.4cqw}
+.mcard{background:#fff;border-radius:6cqw;padding:6cqw 5cqw;box-shadow:0 1.6cqw 0 var(--lav),0 3cqw 5cqw rgba(80,70,140,.12);font-size:5.6cqw;font-weight:900;line-height:1.45;color:var(--lavT);text-align:center;animation:pop .4s}
+.mcard .ic{font-size:13cqw;margin-bottom:2cqw}
+#lFoot #fbS{display:block;margin-top:1cqw}
+.skip{display:block;margin:0 auto 3cqw;color:var(--mut);font-weight:900;font-size:3.8cqw;padding:2cqw}
+#mlist{background:var(--yel);overflow-y:auto}
+#mlist .top{position:sticky;top:0;background:var(--yel);display:flex;align-items:center;gap:3cqw;padding:4cqw;z-index:2}
+#mlist .top button{width:11cqw;height:11cqw;border-radius:3.6cqw;background:#fff;font-size:6cqw;box-shadow:0 1cqw 0 var(--lav)}
+#mlist h3{margin:4cqw 5cqw 2cqw;color:var(--lavT);font-size:5cqw}
+#mlist .ls{display:flex;align-items:center;gap:3cqw;margin:0 5cqw 2.4cqw;background:#fff;border-radius:4cqw;padding:3.4cqw;box-shadow:0 1cqw 0 var(--lav);width:calc(100% - 10cqw);text-align:left;font-weight:900;font-size:4.2cqw;color:var(--lavT)}
+#mlist .ls .n{flex:none;width:9cqw;height:9cqw;border-radius:50%;background:var(--lav);display:flex;align-items:center;justify-content:center;font-size:4cqw}
+#mlist .ls.lock{opacity:.5}
+#mlist .ls small{display:block;color:var(--mut);font-size:3.2cqw}
+#mlist .lvh{margin:6cqw 5cqw 0;color:var(--mut);font-size:3.6cqw;font-weight:900;text-transform:uppercase;letter-spacing:.05em}
+.weak{margin:3cqw 8cqw 0;text-align:left;background:#fff;border-radius:4cqw;padding:3cqw 4cqw;font-size:3.8cqw;color:var(--ink);font-weight:700;line-height:1.45}
+</style>
+</head><body><div id="wrap"><div id="app">
+
+<section class="scr" id="mlang"><div class="in">
+  <img src="img/alma_wave.png" alt="">
+  <h2>Математика және логика<small>Математика и логика</small></h2>
+  <div style="flex:1"></div>
+  <button class="btn" onclick="setLang('kk')">Қазақша</button>
+  <button class="btn" onclick="setLang('ru')">Русский</button>
+</div></section>
+
+<section class="scr" id="home"><div class="in">
+  <button class="mnb" onclick="openMenu()">☰</button>
+  <div class="st2"><span>🔥 <b id="hD">0</b></span><span>⭐ <b id="hS">0</b></span></div>
+  <img src="img/alma_happy.png" alt="">
+  <h2 id="hT"></h2>
+  <div class="tp"><small id="hLv"></small><b id="hL"></b><span id="hN" style="color:var(--mut);font-size:3.8cqw"></span><div class="bar"><i id="hBar"></i></div></div>
+  <div class="bot"><button class="btn" id="hGo" onclick="startNext()"></button></div>
+</div></section>
+
+<section class="scr" id="lesson">
+  <div id="lTop"><button id="lX" onclick="askExit()">✕</button><div id="lBar"><i></i></div></div>
+  <div id="lBody"></div>
+  <div id="lFoot">
+    <div id="fb"><img id="fbI" src="img/alma_happy.png" alt=""><div><b id="fbT"></b><span id="fbS"></span></div></div>
+    <button class="btn" id="lBtn"></button>
+  </div>
+</section>
+
+<section class="scr" id="result">
+  <img id="rImg" src="img/alma_jump.png" alt="">
+  <h1 id="rT"></h1>
+  <p id="rS"></p>
+  <div class="stats">
+    <div class="stat" style="border-color:var(--sun)"><small style="background:var(--sun);color:#5a3d00" id="rStarS"></small><b id="rStar"></b></div>
+    <div class="stat" style="border-color:var(--ok)"><small style="background:var(--ok);color:#3f4220" id="rAccS"></small><b id="rAcc"></b></div>
+  </div>
+  <div id="rWeak"></div>
+  <div class="bot"><button class="btn sun" id="rNext"></button><button class="skip" id="rHome" onclick="goHome()"></button></div>
+</section>
+
+<section class="scr" id="mlist"><div class="top"><button onclick="goHome()">←</button><b id="mlT" style="font-size:5cqw;color:var(--lavT)"></b></div><div id="mlB"></div></section>
+
+<div id="dlg"><div class="c">
+  <img src="img/alma_think.png" alt="">
+  <h3 id="dT"></h3><p id="dS"></p>
+  <button class="btn" id="dStay" onclick="$('dlg').classList.remove('on')"></button>
+  <button class="lv" id="dLeave" onclick="$('dlg').classList.remove('on');goHome()"></button>
+</div></div>
+
+<div id="menu" onclick="if(event.target===this)closeMenu()"><div class="pan">
+  <div class="mh"><div style="font-size:9cqw">🧮</div><div><b id="mnT"></b><small id="mnProg"></small></div></div>
+  <button class="mi" onclick="closeMenu();openList()"><span>📚</span><i id="mnL" style="font-style:normal"></i></button>
+  <button class="mi" onclick="closeMenu();show('mlang')"><span>🌐</span><i id="mnLang" style="font-style:normal"></i></button>
+  <button class="mi" onclick="switchCourse()"><span>🔁</span><i id="mnC" style="font-style:normal"></i></button>
+  <div class="lvb"><small id="mnLv"></small><div id="lvRow"></div></div>
+  <div class="mv" onclick="devTap()">SHEBY STUDIO</div>
+</div></div>
+<div id="hint" style="opacity:0"></div>
+</div></div>
+
+<script src="math/skills.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const M=window.MATH;
+let LANG=null; try{LANG=localStorage.getItem('alma_mlang')}catch(e){}
+const store={get(k,d){try{const v=localStorage.getItem('m_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('m_'+k,JSON.stringify(v))}catch(e){}}};
+let AC; function tone(f,d=.08,v=.05,t='sine'){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.stop(AC.currentTime+d)}catch(e){}}
+const sfx={tap:()=>tone(620,.05,.04),ok:()=>{tone(880,.1);setTimeout(()=>tone(1175,.14),90)},bad:()=>tone(200,.2,.05,'triangle'),win:()=>[523,659,784,1046].forEach((f,i)=>setTimeout(()=>tone(f,.18,.06),i*110))};
+const OK_FACES=['happy','wink','clap','heart','yes','stars','peace','thumbs','ok'],END_FACES=['jump','trophy','confetti','dance','star','medal'];
+const pickA=a=>a[Math.floor(Math.random()*a.length)];
+
+/* ---------- тексты интерфейса ---------- */
+const UI={
+ ru:{check:'Проверить',next:'Дальше',got:'Понятно 👍',start:'Начать урок',cont:'Продолжить ▶',nextL:'Следующий урок ▶',home:'На главную',lesson:'Урок',of:'из',
+  ok:['Верно! 🎉','Отлично!','Молодец!','Так держать!','Точно! 🌟'],bad:'Не совсем…',right:'Правильно: ',hookT:'Угадайте!',hookOk:'Угадали! 🎉',hookNo:'Интересно, правда?',
+  tag:{old:'Повторяем',logic:'Логика',logic3:'Загадка',fe:'Найдите ошибку',hard:'Посложнее',new:'Новое',topic:'Тема'},card:'Объяснение',
+  tfT:'Верно',tfF:'Неверно',ordHint:'Нажимайте по порядку',typeHere:'?',skip:'Пропустить',
+  resT:'Урок пройден!',stars:'ЗВЁЗДЫ',acc:'ТОЧНОСТЬ',testOk:'Проверка пройдена!',testNo:'Почти! Попробуем ещё раз',again:'Ещё раз ▶',weak:'Повторите правила:',
+  exitT:'Выйти из урока?',exitS:'Прогресс этого урока не сохранится.',stay:'Продолжить',leave:'Выйти',
+  list:'Все уроки',lang:'Язык: Русский',course:'Сменить курс',lvl:'Уровень',levelN:'Уровень',soon:'скоро',locked:'Сначала пройдите предыдущие уроки',
+  title:'Математика и логика',done:'уроков пройдено',allDone:'Все готовые уроки пройдены! Новые темы — скоро',redo:'Исправляем ошибки',
+  types:{review:'🔁 Повторение',big:'🔁 Большое повторение',test:'✅ Проверка'},dev:['🧪 Режим теста: все уроки открыты','Режим теста выключен'],drop:'Капли на сегодня закончились'},
+ kk:{check:'Тексеру',next:'Әрі қарай',got:'Түсінікті 👍',start:'Сабақты бастау',cont:'Жалғастыру ▶',nextL:'Келесі сабақ ▶',home:'Басты бетке',lesson:'Сабақ',of:'/',
+  ok:['Дұрыс! 🎉','Керемет!','Жарайсыз!','Осылай жалғастырыңыз!','Дәл! 🌟'],bad:'Дәл емес…',right:'Дұрысы: ',hookT:'Болжап көріңіз!',hookOk:'Таптыңыз! 🎉',hookNo:'Қызық, иә?',
+  tag:{old:'Қайталаймыз',logic:'Логика',logic3:'Жұмбақ',fe:'Қатені табыңыз',hard:'Күрделірек',new:'Жаңа',topic:'Тақырып'},card:'Түсіндірме',
+  tfT:'Дұрыс',tfF:'Дұрыс емес',ordHint:'Ретімен басыңыз',typeHere:'?',skip:'Өткізіп жіберу',
+  resT:'Сабақ аяқталды!',stars:'ЖҰЛДЫЗДАР',acc:'ДӘЛДІК',testOk:'Тексеру сәтті өтті!',testNo:'Сәл қалды! Тағы байқап көрейік',again:'Тағы бір рет ▶',weak:'Ережелерді қайталаңыз:',
+  exitT:'Сабақтан шығасыз ба?',exitS:'Бұл сабақтың нәтижесі сақталмайды.',stay:'Жалғастыру',leave:'Шығу',
+  list:'Барлық сабақтар',lang:'Тіл: Қазақша',course:'Курсты ауыстыру',lvl:'Деңгей',levelN:'Деңгей',soon:'жақында',locked:'Алдымен алдыңғы сабақтарды өтіңіз',
+  title:'Математика және логика',done:'сабақ өтілді',allDone:'Дайын сабақтардың бәрі өтілді! Жаңа тақырыптар — жақында',redo:'Қателерді түзетеміз',
+  types:{review:'🔁 Қайталау',big:'🔁 Үлкен қайталау',test:'✅ Тексеру'},dev:['🧪 Тест режимі: барлық сабақ ашық','Тест режимі өшірілді'],drop:'Бүгінгі тамшылар бітті'}};
+const U=()=>UI[LANG||'ru'];
+const tx=o=>o?(LANG==='kk'?o.kk:o.ru):'';
+const LVT=n=>LANG==='kk'?n+'-деңгей':'Уровень '+n;
+const LST=(n,of)=>LANG==='kk'?n+'-сабақ'+(of?' / '+of:''):'Урок '+n+(of?' из '+of:'');
+
+/* ---------- прогресс ---------- */
+const DAY=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+const ALL=[]; M.TOPICS.forEach((t,ti)=>t.lessons.forEach((l,li)=>ALL.push({ti,li,id:t.id+'.'+(li+1)})));
+let ST={done:0,stars:0,ls:{},sk:{},lc:0,streak:0,last:-1};
+function load(){ ST=Object.assign(ST,store.get('st',{})); }
+function save(){ store.set('st',ST); }
+const DROPS_PER_DAY=3, DROPS_ON=false; // капли временно выключены, как и в языковых курсах
+const dev=()=>store.get('dev',false);
+function dropsLeft(){ if(!DROPS_ON||dev()) return 99; const d=store.get('drops',{day:-1,used:0}); return d.day===DAY()?Math.max(0,DROPS_PER_DAY-d.used):DROPS_PER_DAY; }
+function useDrop(){ const t=DAY(), d=store.get('drops',{day:-1,used:0}); store.set('drops',d.day===t?{day:t,used:d.used+1}:{day:t,used:1}); }
+
+/* ---------- экраны ---------- */
+function show(id){ document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id)); }
+function toast(t){ const h=$('hint'); h.textContent=t; h.style.opacity=1; clearTimeout(h._t); h._t=setTimeout(()=>h.style.opacity=0,2200); }
+function setLang(l){ sfx.tap(); LANG=l; try{localStorage.setItem('alma_mlang',l)}catch(e){} document.documentElement.lang=l; if(ST.done===0&&!store.get('started',false)){ store.set('started',true); startNext(); } else goHome(); }
+function goHome(){
+  const u=U(); show('home'); $('hD').textContent=ST.streak; $('hS').textContent=ST.stars;
+  const nx=ALL[Math.min(ST.done,ALL.length-1)], tp=M.TOPICS[nx.ti], ls=tp.lessons[nx.li];
+  $('hT').textContent=u.title; $('hLv').textContent=LVT(tp.level)+' · '+tx(M.LEVELS[tp.level])+' · '+tp.id+' '+tx(tp.title);
+  $('hL').textContent=(u.types[ls.type]?u.types[ls.type].split(' ')[0]+' ':'')+tx(ls.title);
+  $('hN').textContent=LST(nx.li+1,10);
+  $('hBar').style.width=(ST.done/ALL.length*100)+'%';
+  $('hGo').textContent=ST.done>=ALL.length?u.allDone:u.start; $('hGo').disabled=ST.done>=ALL.length&&!dev();
+}
+function startNext(){ if(ST.done>=ALL.length){ goHome(); toast(U().allDone); return; } startLesson(ST.done); }
+
+/* ---------- урок ---------- */
+let LS=null;
+function startLesson(g){
+  sfx.tap(); if(dropsLeft()<=0){ toast(U().drop); goHome(); return; }
+  const a=ALL[g], b=M.build(a.ti,a.li,ST,DAY(),LANG);
+  const steps=[];
+  if(b.ls.hook) steps.push({kind:'hook',h:b.ls.hook});
+  if(b.ls.cards) b.ls.cards.forEach(c=>steps.push({kind:'card',c}));
+  // после крючка и объяснений: первое задание на старое — разминка
+  b.tasks.forEach(t=>steps.push(t));
+  LS={g,b,steps,i:0,checks:0,mist:0,first:{},streak:0,miss2:0,redo:[],inRedo:false,results:[]};
+  show('lesson'); nextStep();
+}
+function foot(state,t,s,face){ const f=$('lFoot'); f.className=state||''; $('fbT').textContent=t||''; $('fbS').innerHTML=s||''; if(face) $('fbI').src='img/alma_'+face+'.png'; }
+function btn(text,dis,cls,fn){ const b=$('lBtn'); b.textContent=text; b.disabled=!!dis; b.className='btn'+(cls?' '+cls:''); b.onclick=()=>{ sfx.tap(); fn(); }; }
+function bar(){ const n=LS.steps.length; $('lBar').querySelector('i').style.width=Math.min(100,LS.i/n*100)+'%'; }
+function nextStep(){
+  bar(); foot(''); const B=$('lBody'); B.classList.remove('anim'); void B.offsetWidth; B.classList.add('anim');
+  if(LS.i>=LS.steps.length){ if(LS.redo.length&&!LS.inRedo){ LS.inRedo=true; LS.steps=LS.steps.concat(LS.redo.map(t=>Object.assign(M.again(t,LANG),{_redo:true}))); LS.redo=[]; } else return finish(); }
+  const s=LS.steps[LS.i]; LS.locked=false;
+  if(s.kind==='card') return card(s,B);
+  render(s,B);
+}
+function adv(){ LS.i++; nextStep(); }
+function card(s,B){ B.innerHTML=`<div><span class="tag">${U().card}</span></div><div class="mcard"><div class="ic">💡</div>${tx(s.c)}</div>`; btn(U().got,0,'',adv); }
+function tagOf(s){ const u=U(); if(s.kind==='hook') return `<span class="tag hk">${u.hookT}</span>`; if(s._redo) return `<span class="tag fe">${u.redo}</span>`;
+  const r=s.role||'new', c={logic:'lg',logic3:'lg',fe:'fe',old:'old'}[r]||''; return `<span class="tag ${c}">${u.tag[r]||u.tag.new}</span>`; }
+function qHtml(q){ const long=q.length>38; return `<div class="mq${long?' long':''}">${q}</div>`; }
+function render(s,B){
+  const u=U(); let t=s;
+  if(s.kind==='hook'){ const h=s.h; t=h.kind==='input'?{kind:'input',q:tx(h),ans:String(h.ans),tol:h.tol,why:LANG==='kk'?h.wkk:h.wru}:{kind:'choice',q:tx(h),opts:LANG==='kk'?h.okk:h.oru,ok:0,why:LANG==='kk'?h.wkk:h.wru}; if(t.kind==='choice'&&!t._sh){ const o=t.opts.map((x,i)=>({x,i})).sort(()=>Math.random()-.5); t.ok=o.findIndex(z=>z.i===0); t.opts=o.map(z=>z.x); } s._t=t; }
+  const head=tagOf(s)+qHtml(t.q), logic3=s.role==='logic3'&&!s._redo;
+  const skip=logic3?`<button class="skip" onclick="skipLogic()">${u.skip}</button>`:'';
+  if(t.kind==='choice'){
+    B.innerHTML=`<div>${head}</div><div class="opts"></div>${skip}`; const box=B.querySelector('.opts'); let sel=-1;
+    t.opts.forEach((o,k)=>{ const b=document.createElement('button'); b.className='op'+(t.fe?' fe':''); b.innerHTML=o; b.onclick=()=>{ if(LS.locked) return; sfx.tap(); sel=k; box.querySelectorAll('.op').forEach((x,j)=>x.classList.toggle('sel',j===k)); btn(u.check,0,'',()=>{ LS.locked=true; const els=box.querySelectorAll('.op'); els[sel].classList.remove('sel'); els[t.ok].classList.add('okk'); if(sel!==t.ok) els[sel].classList.add('no'); judge(s,sel===t.ok,t.opts[t.ok],t.why); }); }; box.appendChild(b); });
+    btn(u.check,1,'',()=>{});
+  } else if(t.kind==='tf'){
+    B.innerHTML=`<div>${head}</div><div class="tfb"><button class="op" data-v="1">✅ ${u.tfT}</button><button class="op" data-v="0">❌ ${u.tfF}</button></div>${skip}`; let sel=null;
+    const els=[...B.querySelectorAll('.tfb .op')];
+    els.forEach(b=>b.onclick=()=>{ if(LS.locked) return; sfx.tap(); sel=b.dataset.v==='1'; els.forEach(x=>x.classList.toggle('sel',x===b)); btn(u.check,0,'',()=>{ LS.locked=true; const ok=sel===t.ans; els.forEach(x=>x.classList.remove('sel')); els[t.ans?0:1].classList.add('okk'); if(!ok) els[t.ans?1:0].classList.add('no'); judge(s,ok,t.ans?u.tfT:u.tfF,t.why); }); });
+    btn(u.check,1,'',()=>{});
+  } else if(t.kind==='input'){
+    B.innerHTML=`<div>${head}</div><div class="ansbox empty" id="ab">${u.typeHere}</div><div class="kp">${[1,2,3,4,5,6,7,8,9,'⌫',0,'C'].map(k=>`<button data-k="${k}">${k}</button>`).join('')}</div>${skip}`;
+    let v=''; const ab=$('ab'), upd=()=>{ ab.textContent=v?M.fmt(+v):u.typeHere; ab.classList.toggle('empty',!v); btn(u.check,!v,'',check); };
+    B.querySelectorAll('.kp button').forEach(b=>b.onclick=()=>{ if(LS.locked) return; sfx.tap(); const k=b.dataset.k; if(k==='⌫') v=v.slice(0,-1); else if(k==='C') v=''; else if(v.length<12) v=(v==='0'?'':v)+k; upd(); });
+    function check(){ LS.locked=true; let ok=v===t.ans; if(t.tol){ ok=+v>=t.tol[0]&&+v<=t.tol[1]; } judge(s,ok,M.fmt(+t.ans),t.why); }
+    upd(); document.onkeydown=e=>{ if(LS.locked||$('lesson').classList.contains('on')===false) return; if(/^[0-9]$/.test(e.key)&&v.length<12){ v=(v==='0'?'':v)+e.key; upd(); } else if(e.key==='Backspace'){ v=v.slice(0,-1); upd(); } else if(e.key==='Enter'&&v) $('lBtn').click(); };
+  } else if(t.kind==='order'){
+    B.innerHTML=`<div>${head}</div><div class="ord"></div><div class="ordb"></div><p style="color:var(--mut);font-size:3.6cqw;font-weight:700">${u.ordHint}</p>`;
+    const top=B.querySelector('.ord'), bank=B.querySelector('.ordb'), picked=[];
+    const draw=()=>{ top.innerHTML=''; picked.forEach((k,i)=>{ const b=document.createElement('button'); b.className='op'; b.textContent=t.items[k]; b.onclick=()=>{ if(LS.locked) return; sfx.tap(); picked.splice(i,1); draw(); }; top.appendChild(b); }); bank.querySelectorAll('.op').forEach((b,k)=>b.classList.toggle('used',picked.includes(k))); btn(u.check,picked.length<t.items.length,'',()=>{ LS.locked=true; const got=picked.map(k=>t.items[k]); judge(s,got.join('|')===t.ans.join('|'),t.ans.join(' < '),t.why); }); };
+    t.items.forEach((x,k)=>{ const b=document.createElement('button'); b.className='op'; b.textContent=x; b.onclick=()=>{ if(LS.locked||picked.includes(k)) return; sfx.tap(); picked.push(k); draw(); }; bank.appendChild(b); });
+    draw();
+  }
+}
+function skipLogic(){ sfx.tap(); adv(); }
+function judge(s,ok,right,why){
+  const u=U(), isHook=s.kind==='hook', test=LS.b.test;
+  if(!isHook&&!s._redo){ LS.checks++; if(!ok){ LS.mist++; } LS.results.push({skill:s.skill,ok}); }
+  if(!isHook) srs(s,ok);
+  if(isHook){ ok?sfx.ok():sfx.tap(); foot(ok?'ok':'bad',ok?u.hookOk:u.hookNo,(ok?'':u.right+'<b>'+right+'</b><br>')+why,ok?'wow':'think'); btn(u.next,0,ok?'ok':'',adv); return; }
+  if(ok){ sfx.ok(); LS.streak++; LS.miss2=0; foot('ok',pickA(u.ok),why,pickA(OK_FACES)); if(LS.streak>=3) harder(); }
+  else { sfx.bad(); LS.streak=0; LS.miss2++; if(!s._redo&&!test) LS.redo.push(s); foot('bad',u.bad,u.right+'<b>'+right+'</b><br>'+why,'think'); if(LS.miss2>=2) easier(); }
+  btn(ok?u.next:u.got,0,ok?'ok':'bad',adv);
+}
+// 3 верных подряд — следующее задание той же темы труднее; 2 ошибки подряд — легче и ещё раз объяснение
+function harder(){ const j=LS.steps.findIndex((x,k)=>k>LS.i&&x.skill&&(x.role==='new'||x.role==='topic')&&!x._up); if(j>0){ const r=LS.steps[j].role; const t=M.make(LS.steps[j].skill,3,LANG,[LS.steps[j].key]); t.role=r; t._up=1; LS.steps[j]=t; } LS.streak=0; }
+function easier(){ LS.miss2=0; const j=LS.steps.findIndex((x,k)=>k>LS.i&&x.skill&&(x.role==='new'||x.role==='topic'||x.role==='hard')); if(j>0){ const r=LS.steps[j].role; const t=M.make(LS.steps[j].skill,1,LANG,[LS.steps[j].key]); t.role=r; LS.steps[j]=t; }
+  const cards=LS.b.ls.cards; if(cards&&cards.length&&!LS.recard){ LS.recard=1; LS.steps.splice(LS.i+1,0,{kind:'card',c:cards[cards.length-1]}); } }
+function srs(s,ok){ if(!s.skill||!M.SK[s.skill]||M.SK[s.skill].logic) return; const d=DAY(); const k=ST.sk[s.skill]||(ST.sk[s.skill]={step:0,due:d,last:-1,err:0,ex:[]});
+  k.last=ST.lc; k.ex=(k.ex||[]).concat(s.key).slice(-20); if(ok){ k.step=Math.min(k.step+1,M.INTERVALS.length-1); k.due=d+M.INTERVALS[k.step]; k.err=0; } else { k.step=0; k.due=d+1; k.err=1; } }
+function finish(){
+  const u=U(), b=LS.b, right=LS.results.filter(r=>r.ok).length, n=LS.results.length, acc=n?Math.round(right/n*100):100;
+  show('result'); document.querySelector('#result .stats').style.display=''; $('rStarS').textContent=u.stars; $('rAccS').textContent=u.acc; $('rAcc').textContent=acc+'%'; $('rWeak').innerHTML=''; $('rHome').textContent=u.home;
+  if(b.test&&right<8&&!dev()){
+    sfx.bad(); $('rImg').src='img/alma_think.png'; $('rT').textContent=u.testNo; $('rS').textContent=right+' / '+n; $('rStar').textContent='—';
+    const weak=[...new Set(LS.results.filter(r=>!r.ok&&r.skill&&M.SK[r.skill]&&!M.SK[r.skill].logic).map(r=>r.skill))].slice(0,2);
+    document.querySelector('#result .stats').style.display='none';
+    if(weak.length){ $('rWeak').innerHTML=`<div class="weak"><b>${u.weak}</b><br>`+weak.map(w=>'• '+tx(M.SK[w].name)+(ruleOf(w)?': '+ruleOf(w):'')).join('<br>')+'</div>'; }
+    weak.forEach(w=>{ const k=ST.sk[w]; if(k){ k.due=DAY(); k.err=1; } }); save();
+    $('rNext').textContent=u.again; $('rNext').onclick=()=>startLesson(LS.g); return;
+  }
+  const sc=LS.mist<=1?3:LS.mist<=3?2:1, first=LS.g===ST.done;
+  if(first){ ST.done++; ST.stars+=sc*5; useDrop(); }
+  if(!ST.ls[ALL[LS.g].id]||ST.ls[ALL[LS.g].id]<sc) ST.ls[ALL[LS.g].id]=sc;
+  const d=DAY(); if(ST.last!==d){ ST.streak=ST.last===d-1?ST.streak+1:1; ST.last=d; }
+  ST.lc++; save(); sfx.win();
+  $('rImg').src='img/alma_'+pickA(END_FACES)+'.png'; $('rT').textContent=b.test?u.testOk:u.resT; $('rS').textContent=tx(b.ls.sum);
+  $('rStar').innerHTML='★'.repeat(sc)+'<span style="color:#d9d2c3">'+'★'.repeat(3-sc)+'</span>';
+  $('rNext').textContent=ST.done<ALL.length?u.nextL:u.home; $('rNext').onclick=()=>{ if(ST.done<ALL.length) startNext(); else goHome(); };
+}
+function ruleOf(id){ for(const t of M.TOPICS) for(const l of t.lessons) if(l.skills&&l.skills[0]===id&&l.cards) return tx(l.cards[0]).replace(/<br>/g,' '); return ''; }
+function askExit(){ sfx.tap(); const u=U(); $('dT').textContent=u.exitT; $('dS').textContent=u.exitS; $('dStay').textContent=u.stay; $('dLeave').textContent=u.leave; $('dlg').classList.add('on'); }
+
+/* ---------- меню и список ---------- */
+function openMenu(){ sfx.tap(); const u=U(); $('mnT').textContent=u.title; $('mnProg').textContent=ST.done+' '+u.done+' · ⭐ '+ST.stars; $('mnL').textContent=u.list; $('mnLang').textContent=u.lang; $('mnC').textContent=u.course; $('mnLv').innerHTML=u.lvl;
+  const cur=M.TOPICS[ALL[Math.min(ST.done,ALL.length-1)].ti].level, has=new Set(M.TOPICS.map(t=>t.level));
+  $('lvRow').innerHTML=[0,1,2,3].map(i=>(i?'<span class="ar'+(has.has(i)?'':' off')+'">➜</span>':'')+`<button class="lt${i===cur?' cur':''}${has.has(i)?'':' lock'}" onclick="lvTap(${i})">${i}${has.has(i)?'':'<i>🔒</i>'}</button>`).join('');
+  $('menu').classList.add('on'); }
+function closeMenu(){ $('menu').classList.remove('on'); }
+function lvTap(i){ sfx.tap(); if(!M.TOPICS.some(t=>t.level===i)){ toast(tx(M.LEVELS[i])+' — '+U().soon); return; } closeMenu(); openList(); }
+function switchCourse(){ try{localStorage.removeItem('alma_course')}catch(e){} location.replace('index.html'); }
+function openList(){ const u=U(); show('mlist'); $('mlT').textContent=u.list; let h='', lv=-1;
+  M.TOPICS.forEach((t,ti)=>{ if(t.level!==lv){ lv=t.level; h+=`<div class="lvh">${LVT(lv)} · ${tx(M.LEVELS[lv])}</div>`; } h+=`<h3>${t.id} ${tx(t.title)}</h3>`;
+    t.lessons.forEach((l,li)=>{ const g=ALL.findIndex(a=>a.ti===ti&&a.li===li), lock=g>ST.done&&!dev(), st=ST.ls[ALL[g].id]||0;
+      h+=`<button class="ls${lock?' lock':''}" onclick="listTap(${g})"><span class="n">${g<ST.done?'✓':lock?'🔒':li+1}</span><span>${u.types[l.type]?u.types[l.type].split(' ')[0]+' ':''}${tx(l.title)}<small>${LST(li+1)} · ${'★'.repeat(st)}${'☆'.repeat(3-st)}</small></span></button>`; }); });
+  $('mlB').innerHTML=h; }
+function listTap(g){ if(g>ST.done&&!dev()){ sfx.bad(); toast(U().locked); return; } startLesson(g); }
+let _dvT=0,_dvN=0; function devTap(){ const t=Date.now(); if(t-_dvT>1500) _dvN=0; _dvT=t; if(++_dvN>=7){ _dvN=0; const on=!dev(); store.set('dev',on); toast(U().dev[on?0:1]); } }
+
+/* ---------- запуск: сразу урок ---------- */
+load();
+if(!LANG){ show('mlang'); } else { document.documentElement.lang=LANG; if(ST.done<ALL.length) startNext(); else goHome(); }
+</script>
+</body></html>
