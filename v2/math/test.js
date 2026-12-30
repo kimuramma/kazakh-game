@@ -24,11 +24,21 @@ for (let i = 0; i < 20000; i++) {
   if (parseWords(M.ruWords(n)) !== n) bad('ru words ' + n, M.ruWords(n));
   if (parseWords(M.kkWords(n)) !== n) bad('kk words ' + n, M.kkWords(n));
 }
+
+// общий вычислитель записей вида «выражение = выражение» (+ − × :), эмодзи считаются как количество
+function norm(e) { return e.replace(/((?:\p{Extended_Pictographic}\uFE0F?)+)/gu, m => String([...m.replace(/\uFE0F/g, '')].length)).replace(/[\s\u00a0]/g, '').replace(/−/g, '-').replace(/×/g, '*').replace(/:/g, '/'); }
+function evx(e) { if (!/^[\d+\-*/()]+$/.test(e)) return NaN; try { return Function('return (' + e + ')')(); } catch (x) { return NaN; } }
+function eqCheck(q, ans) { // q: "... = ?" или с «?» внутри; ans — число
+  const m = q.match(/([\d\s\u00a0+\-−×:()?\p{Extended_Pictographic}\uFE0F]+=[\d\s\u00a0+\-−×:()?\p{Extended_Pictographic}\uFE0F]+)\s*$/u); if (!m) return null;
+  const [l, r] = norm(m[1].replace(/^[^\d?(\p{Extended_Pictographic}]+/u, '')).replace(/\?/g, '(' + ans + ')').split('=');
+  const a = evx(l), b = evx(r); if (isNaN(a) || isNaN(b)) return null; return a === b;
+}
 const OPS = { '+': (a, b) => a + b, '−': (a, b) => a - b, '×': (a, b) => a * b, ':': (a, b) => a / b };
 const N = '([\\d\\s\\u00a0]+?)';
 // проверяет одну запись-утверждение; возвращает true/false или null, если формат не распознан
 function evalStmt(s) {
   let m;
+  if (/^[\d\s\u00a0+\-−×:()]+=[\d\s\u00a0+\-−×:()]+$/.test(s)) { const [l, r] = norm(s).split('='); const a = evx(l), b = evx(r); if (!isNaN(a) && !isNaN(b)) return a === b; }
   if ((m = s.match(new RegExp(`^${N} ([+−×:]) ${N} = ${N}$`)))) return OPS[m[2]](num(m[1]), num(m[3])) === num(m[4]);
   if ((m = s.match(/^([\d\s\u00a0+]+) = ([\d\s\u00a0]+)$/))) return m[1].split('+').reduce((a, x) => a + num(x), 0) === num(m[2]);
   if ((m = s.match(new RegExp(`^${N} ([<>]) ${N}$`)))) return m[2] === '>' ? num(m[1]) > num(m[3]) : num(m[1]) < num(m[3]);
@@ -47,7 +57,10 @@ function checkTask(t, ctx) {
     if (!(t.ok >= 0 && t.ok < t.opts.length)) bad('bad ok ' + ctx, t);
     if (t.fe) { const v = t.opts.map(evalStmt); if (v.includes(null)) bad('fe unparsed ' + ctx, t); else if (v.filter(x => !x).length !== 1 || v[t.ok] !== false) bad('fe not exactly one wrong ' + ctx, t); return; }
     let m;
-    if ((m = t.q.match(new RegExp(`^${N} ([+−×:]) ${N} = \\?$`)))) { const c = OPS[m[2]](num(m[1]), num(m[3])); t.opts.forEach((o, i) => { if ((num(o) === c) !== (i === t.ok)) bad('arith choice ' + ctx, t); }); }
+    if (/= \?$/.test(t.q) && eqCheck(t.q, 0) !== null) { t.opts.forEach((o, i) => { if (eqCheck(t.q, num(o)) !== (i === t.ok)) bad('eq choice ' + ctx, t); }); }
+    if (t.skill === 'lg_tall') { let R2 = [...t.q.matchAll(/(\S+) выше, чем (\S+?)\./g)].map(x => [x[1], x[2]]); if (!R2.length) R2 = [...t.q.matchAll(/(\S+?)(?:ның|нің|тың|тің|дың|дің) бойы (\S+?)(?:нан|нен|тан|тен|дан|ден) ұзын/g)].map(x => [x[1], x[2]]);
+      if (R2.length !== 2 || R2[0][1] !== R2[1][0]) bad('tall parse ' + ctx, t); else { const ord = [R2[0][0], R2[0][1], R2[1][1]], want = /самый высокий|ең ұзын/.test(t.q) ? ord[0] : /самый низкий|ең қысқа/.test(t.q) ? ord[2] : ord[1]; if (t.opts[t.ok] !== want) bad('tall ' + ctx, t); } }
+    if (t.skill === 'lg_pat') { const seq = [...(t.q.match(/[?:] (.+) …$/) || ['', ''])[1].replace(/\s/g, '')].filter(x => x !== '\uFE0F'); let ok = false; for (let u = 1; u <= 3 && !ok; u++) { if (seq.every((x, i) => x === seq[i % u]) && seq.length >= 2 * u) ok = seq[seq.length % u] === t.opts[t.ok]; } if (!ok) bad('pat ' + ctx, t); }
     if ((m = t.q.match(new RegExp(`^${N} ○ ${N}$`)))) { const a = num(m[1]), b = num(m[2]), r = a > b ? '>' : a < b ? '<' : '='; if (t.opts[t.ok] !== r) bad('cmp ' + ctx, t); }
     if ((m = t.q.match(/«(.+)»\?$/)) && /цифрами|Цифрмен/.test(t.q)) { const v = parseWords(m[1]); t.opts.forEach((o, i) => { if ((num(o) === v) !== (i === t.ok)) bad('w2n ' + ctx, t); }); }
     if ((m = t.q.match(new RegExp(`(?:число|^)\\s*${N}(?: саны)? (?:читается|қалай оқылады)`)))) { const v = num(m[1]); t.opts.forEach((o, i) => { if ((parseWords(o) === v) !== (i === t.ok)) bad('n2w ' + ctx, t); }); }
@@ -59,6 +72,9 @@ function checkTask(t, ctx) {
   if (t.kind === 'input') {
     if (!/^-?\d+$/.test(t.ans)) bad('input ans not int ' + ctx, t);
     let m;
+    const g = eqCheck(t.q, num(t.ans)); if (g === false) bad('eq input ' + ctx, t);
+    if ((m = t.q.match(/(?:Известно|Белгілі): (.+?=.+?)\. (?:Сколько будет )?([\d\s+−]+?)(?: неше болады)?\?$/))) { const k = eqCheck(m[1].replace(/\?/g, ''), 0); if (k !== true) bad('given ' + ctx, t); if (evx(norm(m[2])) !== num(t.ans)) bad('given ans ' + ctx, t); }
+    if ((m = t.q.match(/На сколько (\d+) (больше|меньше), чем (\d+)|(\d+) саны (\d+) санынан қаншаға (артық|кем)/))) { const a = +(m[1] || m[4]), b = +(m[3] || m[5]); if (Math.abs(a - b) !== num(t.ans) || (/больше|артық/.test(m[2] || m[6]) ? a < b : a > b)) bad('diff ' + ctx, t); }
     if ((m = t.q.match(new RegExp(`^${N} ([+−×:]) ${N} = \\?$`)))) { if (OPS[m[2]](num(m[1]), num(m[3])) !== num(t.ans)) bad('arith in ' + ctx, t); }
     else if ((m = t.q.match(new RegExp(`^${N} ([+−×:]) \\? = ${N}$`)))) { if (OPS[m[2]](num(m[1]), num(t.ans)) !== num(m[3])) bad('missing ' + ctx, t); }
     else if ((m = t.q.match(/^([\d\s\u00a0+]+) = \?$/))) { if (m[1].split('+').reduce((a, x) => a + num(x), 0) !== num(t.ans)) bad('compose ' + ctx, t); }
@@ -96,7 +112,7 @@ for (const L of ['ru', 'kk']) for (let run = 0; run < 150; run++) {
   const S = { sk: {}, lc: 0 }; let day = 100;
   M.TOPICS.forEach((tp, ti) => tp.lessons.forEach((ls, li) => {
     const b = M.build(ti, li, S, day, L);
-    if (b.tasks.length !== 10) bad('len ' + ti + '.' + li, b.tasks.length);
+    if (b.tasks.length !== (tp.level === 0 ? 8 : 10)) bad('len ' + ti + '.' + li, b.tasks.length);
     const ks = b.tasks.map(t => t.key); if (new Set(ks).size !== ks.length) bad('dup example in lesson ' + li, ks);
     for (let i = 2; i < b.tasks.length; i++) if (b.tasks[i].kind === b.tasks[i - 1].kind && b.tasks[i].kind === b.tasks[i - 2].kind) triples++;
     b.tasks.forEach(t => { checkTask(t, `lesson${li + 1}/${L}`); checkTask(M.again(t, L), `again${li + 1}/${L}`); });
