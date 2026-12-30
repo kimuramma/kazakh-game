@@ -13,9 +13,9 @@ def sp(x):
     return a.strip(), b.strip()
 
 QS = {'kk': dict(tr='Что значит «{x}»?', rv='Как сказать по-казахски: «{x}»?', pic='Где <b>{x}</b>?', lis='Что ты услышал(а)?',
-                 bld='Собери: «{x}»', typ='Напиши по-казахски: <b>{x}</b>', mat='Найди пары', spk='Скажи вслух', txt='Послушай и прочитай'),
+                 bld='Собери: «{x}»', typ='Напиши по-казахски: <b>{x}</b>', mat='Найди пары', spk='Скажи вслух', txt='Послушай и прочитай', rd='Прочитай'),
       'ru': dict(tr='«{x}» деген не?', rv='Орысша қалай айтады: «{x}»?', pic='<b>{x}</b> қайда?', lis='Не естідің?',
-                 bld='Құрастыр: «{x}»', typ='Орысша жаз: <b>{x}</b>', mat='Жұбын тап', spk='Дауыстап айт', txt='Тыңда да оқы')}
+                 bld='Құрастыр: «{x}»', typ='Орысша жаз: <b>{x}</b>', mat='Жұбын тап', spk='Дауыстап айт', txt='Тыңда да оқы', rd='Оқы')}
 SPK_UI = {'ru': dict(skip='Қазір сөйлей алмаймын', lis='Тыңдап тұрмын…', nomic='Бұл құрылғыда микрофон жоқ', again='Естімедім. 🎤 басып, қайта айт',
                      heardT='Естігенім: ', badT='Сәл қалды! Тағы айтып көр', wantT='Керегі: ')}
 VOICE = {'kk': dict(default='Azhar - Calm & Friendly', dad='Yersultan - Casual', nb='Yersultan - Casual', mt='Yersultan - Casual', dr='Yersultan - Casual',
@@ -31,7 +31,7 @@ def parse(path):
     for ln, raw in enumerate(open(path, encoding='utf-8'), 1):
         line = raw.rstrip('\n')
         if not line.lstrip().startswith('#'):
-            if re.search(r'\+[^\s\-%s]' % VOW, line): raise ValueError('%s:%d bad stress mark: %s' % (path, ln, line[:80]))
+            if re.search(r'\+[^\s\-%s]' % VOW, re.sub(r'^((kk|ru)>\s*)?\+', '', line)): raise ValueError('%s:%d bad stress mark: %s' % (path, ln, line[:80]))
             if re.search(r'[A-Za-z][А-Яа-яӘәҒғҚқҢңӨөҰұҮүІіЁё]|[А-Яа-яӘәҒғҚқҢңӨөҰұҮүІіЁё][A-Za-z]', line): raise ValueError('%s:%d mixed Latin/Cyrillic: %s' % (path, ln, line[:80]))
         if not line.strip() or line.lstrip().startswith('#'): continue
         if line.startswith('=='):
@@ -41,7 +41,10 @@ def parse(path):
         m = re.match(r'^(kk|ru)>\s*', line)
         if m: only = m.group(1); line = line[m.end():]
         cmd, _, rest = line.partition(' ')
-        cur['steps'].append(dict(cmd=cmd, rest=rest.strip(), only=only))
+        extra = cmd.startswith('+')
+        if extra: cmd = cmd[1:]
+        if extra and (cmd == 'lis' or (cmd == 'say' and '*' in rest.split('|')[0])): raise ValueError('%s:%d extra steps must be silent: %s' % (path, ln, line[:80]))
+        cur['steps'].append(dict(cmd=cmd, rest=rest.strip(), only=only, extra=extra))
     return lessons
 
 def build(course, lessons, topic):
@@ -62,7 +65,11 @@ def build(course, lessons, topic):
     for L in lessons:
         names.append(L['name'][N] if course == 'kk' else L['name'][0])  # UI language name
         steps = []; lid = L['id']
-        for i, st in enumerate(L['steps']):
+        oi = -1; xi = 0
+        for st in L['steps']:
+            # audio keys use the index among ORIGINAL steps only, so added (+) steps never shift recorded audio
+            if st['extra']: i = 'x%d' % xi; xi += 1
+            else: oi += 1; i = oi
             if st['only'] and st['only'] != course: continue
             c, r = st['cmd'], st['rest']; q = QS[course]
             key = (('a2' if int(lid.split('-')[0]) <= 20 else 'b1') + ('k_' if course == 'kk' else 'r_')) + lid.replace('-', '_') + '_' + str(i)
@@ -107,7 +114,7 @@ def build(course, lessons, topic):
             elif c == 'typ':
                 main, _, alt = r.partition('|'); note_stress(main)
                 altv = (sp(alt)[T] if '~' in alt else (alt if course == 'ru' else '')) if alt.strip() else ''
-                ans = [plain(sp(main)[T])] + [a.strip() for a in altv.split(';') if a.strip()]
+                ans = [plain(sp(main)[T])] + [plain(a.strip()) for a in altv.split(';') if a.strip()]
                 steps.append(dict(t='type', q=q['typ'].format(x=nt(main)), ans=ans))
             elif c == 'mat':
                 pairs = []
@@ -119,9 +126,15 @@ def build(course, lessons, topic):
                 steps.append(o)
             elif c == 'txt':
                 title, _, body = r.partition('|'); note_stress(body)
-                o = dict(t='read', q=q['txt'], title=tg(title), kk=tg(body).replace('//', '<br>'), ru=nt(body).replace('//', '<br>'), a=key)
-                audio.append(dict(key=key, text=plain(sp(body)[T]).replace('//', ' '), who='narr'))
+                o = dict(t='read', q=q['txt'] if not st['extra'] else q['rd'], title=tg(title), kk=tg(body).replace('//', '<br>'), ru=nt(body).replace('//', '<br>'))
+                if not st['extra']:
+                    o['a'] = key; audio.append(dict(key=key, text=plain(sp(body)[T]).replace('//', ' '), who='narr'))
                 steps.append(o)
+            elif c == 'qa':   # reading comprehension, all in target language: question | right | wrong | wrong
+                parts = [x.strip() for x in r.split('|') if x.strip()]
+                for x in parts: note_stress(x)
+                opts = parts[1:]; order = list(range(len(opts))); rnd.shuffle(order)
+                steps.append(dict(t='choice', q=tg(parts[0]), o=[tg(opts[k]) for k in order], ok=order.index(0)))
             else: raise ValueError('unknown cmd %s in %s' % (c, lid))
         out.append("L['%s']=%s;" % (lid, json.dumps(steps, ensure_ascii=False)))
     for a in audio:
